@@ -76,6 +76,17 @@ rep("R.set(p,{x:e.right-n.left,y:e.top-n.top+e.height*.12})", "R.set(p,{x:d.curr
 # a scrolled position after a reload, which kept the name blank, so the home page always opens
 # at the top. (Don't lower the threshold: the white loader overlay's fade-out depends on it.)
 rep("</head>", '<script>try{history.scrollRestoration="manual"}catch(e){}addEventListener("load",()=>{const t=()=>{if(scrollY)scrollTo(0,0)};t();setTimeout(t,150);setTimeout(t,500)})</script></head>', ["site/index.html"])
+# No intro: the white loader overlay (which holds the two welcome bubbles) is hidden, and the
+# hero entrance, timed to start after the bubbles (3.3-3.6s), starts right away instead.
+rep("</head>", "<style>.framer-1vsgitp{display:none!important}</style></head>", ["site/index.html"])
+rep("skewX:0,skewY:0,transition:{delay:3.3,duration:.4,", "skewX:0,skewY:0,transition:{delay:0,duration:0,", HOME[1:])
+rep("children:p(Gt,{delay:3.3,duration:.1,", "children:p(Gt,{delay:0,duration:0,", HOME[1:])
+rep("repeat:!1,startDelay:3.3,target:{ref:e},threshold:1,tokenization:`character`", "repeat:!1,startDelay:0,target:{ref:e},threshold:1,tokenization:`character`", HOME[1:])
+rep("repeat:!1,startDelay:3.5,threshold:.5,tokenization:`line`", "repeat:!1,startDelay:.2,threshold:.5,tokenization:`line`", HOME[1:])
+rep("Pr={delay:3.5,duration:.4,", "Pr={delay:.2,duration:.4,", HOME[1:])
+rep("Ir={delay:3.6,duration:.4,", "Ir={delay:.3,duration:.4,", HOME[1:])
+rep("angle:180,color:`var(--token-4f4ed186-9023-4858-830a-5202d69249c1, rgb(17, 18, 18))`,delay:3.4,duration:5,",
+    "angle:180,color:`var(--token-4f4ed186-9023-4858-830a-5202d69249c1, rgb(17, 18, 18))`,delay:.1,duration:5,", HOME[1:])
 rep("tel:+123456789", "https://briefly.briefa.net")
 
 # Services hero intro shares its text with the footer; change it first.
