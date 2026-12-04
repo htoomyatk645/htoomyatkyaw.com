@@ -44,7 +44,16 @@
    Framer CMS data, so drop it from the page as soon as it is rendered. */
 (() => {
   const SEL = 'a[href$="case-study/homestead"]';
+  const hidden = new Set();
   const drop = () => {
+    // Framer reuses DOM nodes when it re-renders a list; never leave a node hidden
+    // once it no longer holds the removed card.
+    hidden.forEach((el) => {
+      if (!el.isConnected || !el.querySelector(SEL)) {
+        el.style.removeProperty("display");
+        hidden.delete(el);
+      }
+    });
     document.querySelectorAll(SEL).forEach((a) => {
       let item = a;
       while (item.parentElement && item.parentElement !== document.body) {
@@ -54,6 +63,7 @@
         item = p;
       }
       item.style.setProperty("display", "none", "important");
+      hidden.add(item);
     });
   };
   drop();
