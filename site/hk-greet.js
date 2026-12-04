@@ -39,3 +39,23 @@
     shown.set(a, v);
   }, 80);
 })();
+
+/* The "Seven Slides a Day" case study was removed. Its card is still part of the
+   Framer CMS data, so drop it from the page as soon as it is rendered. */
+(() => {
+  const SEL = 'a[href$="case-study/homestead"]';
+  const drop = () => {
+    document.querySelectorAll(SEL).forEach((a) => {
+      let item = a;
+      while (item.parentElement && item.parentElement !== document.body) {
+        const p = item.parentElement;
+        const others = [...p.querySelectorAll('a[href*="case-study/"]')].some((x) => !x.matches(SEL));
+        if (others) break;
+        item = p;
+      }
+      item.style.setProperty("display", "none", "important");
+    });
+  };
+  drop();
+  new MutationObserver(drop).observe(document.documentElement, { childList: true, subtree: true });
+})();
