@@ -294,7 +294,7 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # of rendering the template page client-side.
 SITE_JS = r"""(()=>{
 const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
-const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/homestead":"/seven-slides-a-day","/case-study/meridian-health":"https://briefly.briefa.net"};
+const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/meridian-health":"https://briefly.briefa.net"};
 const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://briefly.briefa.net",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};
