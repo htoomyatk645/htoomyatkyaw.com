@@ -311,7 +311,7 @@ document.addEventListener("click",e=>{
   if(tg.closest(".framer-119y192-container")){e.preventDefault();e.stopImmediatePropagation();copy(EMAIL).then(()=>note("Email Copied"));return}
   if(tg.closest(".framer-1yzdk2p-container")){e.preventDefault();e.stopImmediatePropagation();open(BRIEFLY);return}
   const a=tg.closest("a[href]");if(!a)return;
-  const u=new URL(a.getAttribute("href"),location.href);
+  const u=new URL(a.getAttribute("href").replace(/^\.\//,"/"),location.href);
   if(u.origin!==location.origin||!SOON.test(u.pathname))return;
   e.preventDefault();e.stopImmediatePropagation();
   const to=target(u);if(to)return open(to);

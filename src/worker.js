@@ -61,6 +61,12 @@ export default {
     // Serve one if it exists. Otherwise the four template case-study slugs
     // (still linked from the cards) go to their standalone write-ups, and any
     // other slug goes back to its index page.
+    // Framer writes nav links as "./case-study", which resolve under the
+    // current folder on a journal post or case study (/blog/case-study).
+    // Send those to the top-level page instead of the index's fallback.
+    const nested = url.pathname.match(/^\/(?:case-study|blog)\/(about|blog|case-study|services|contact|play-ground)\/?$/);
+    if (nested) return Response.redirect(`${url.origin}/${nested[1]}`, 301);
+
     const detail = url.pathname.match(/^\/(case-study|blog)\/([^/]+)\/?$/);
     if (detail) {
       const page = await env.ASSETS.fetch(request);
