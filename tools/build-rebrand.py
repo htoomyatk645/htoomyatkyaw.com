@@ -116,10 +116,10 @@ rep("Motion Design", "Brand Systems", HOME)
 rep("This is a showcase of what happens when curiosity drives the process.", "Here's a sneak peek of the surface level behind the scenes")
 
 # ---------------------------------------------------------------- about
-rep("a product designer in Chicago who gets excited", "a first-generation QuestBridge Scholar studying Cognitive and Brain Science and Computer Science at Tufts, who gets excited", ABOUT)
+rep("a product designer in Chicago who gets excited", "a first-generation QuestBridge Scholar studying Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, who gets excited", ABOUT)
 rep("about making complicated things simple", "about neurotechnology and consumer products built around the mind", ABOUT)
 rep("I spend my days designing for healthcare platforms, booking systems, and other products where 'just figure it out' isn't an option. The people using these tools are busy, stressed, and have actual work to do. My job is to get out of their way.",
-    "I study Cognitive and Brain Science alongside Computer Science at Tufts, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life.")
+    "I major in Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life.")
 rep("I've worked on teams of two and teams of twenty. I've had access to endless user research and I've had to make educated guesses with limited data. I've worked within strict component libraries and I've built design systems from scratch. What stays consistent is asking good questions, collaborating with people who know more than me, and shipping things that actually help",
     "I'm the co-founder of Briefly, a short-form, audio-only podcast app. I lead product UI/UX design, organic marketing, and day-to-day operations with a team of three, and I direct AI coding agents and review their code, so I stay close to how an idea becomes a product.")
 rep("Currently, I'm at Meridian Health working on experiences for mental health clinicians and administrators. Before that, I spent almost two years at StyleBook helping salons manage their businesses (and discovering that stylists have very strong opinions about scheduling interfaces, which I deeply respect). ",
@@ -375,7 +375,7 @@ for f in ["fLhqLc1Zfa1vomoVNhwjalzo.jpg", "wjwqrOUY5j7XeCzEQHXDiOX9dE.png", "ZMW
 rep("/_ext/", ASSET_PREFIX)
 
 cfg = {"profile": {"name": "Htoo Myat Kyaw", "role": "Co-founder of Briefly (UI/UX, product design, strategy)",
-                   "school": "Tufts University, Cognitive Brain Science + Computer Science", "contact_form_inbox": "htoo.m.kyaw645@gmail.com",
+                   "school": "Tufts University, Cognitive and Brain Science (minors: Computer Science, Legal Studies)", "contact_form_inbox": "htoo.m.kyaw645@gmail.com",
                    "public_email": "Htoo.Kyaw@tufts.edu", "source": "Replacement copy: Briefly only (Oct 10, 2026)"},
        "replacements": R}
 json.dump(cfg, open("tools/rebrand.json", "w"), indent=2, ensure_ascii=False)

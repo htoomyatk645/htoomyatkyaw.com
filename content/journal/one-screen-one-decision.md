@@ -5,7 +5,7 @@ category: cognitive-science
 deck: Cut what taught nothing. Add what helped people act.
 summary: Briefly's app tour speaks like an iMessage thread. Here is what I cut, what I added, and how watching people think aloud showed me which was which.
 ---
-I study Cognitive and Brain Science alongside Computer Science, and I design a consumer app. The app tour in Briefly is the place where those two subjects meet most clearly. It speaks like a text thread. This post explains why, one decision at a time: what I cut, what I added, and how I check each choice by watching real people use it.
+I major in Cognitive and Brain Science with a Computer Science minor, and I design a consumer app. The app tour in Briefly is the place where those two subjects meet most clearly. It speaks like a text thread. This post explains why, one decision at a time: what I cut, what I added, and how I check each choice by watching real people use it.
 
 ## Why a text thread
 

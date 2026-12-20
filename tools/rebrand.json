@@ -2,7 +2,7 @@
   "profile": {
     "name": "Htoo Myat Kyaw",
     "role": "Co-founder of Briefly (UI/UX, product design, strategy)",
-    "school": "Tufts University, Cognitive Brain Science + Computer Science",
+    "school": "Tufts University, Cognitive and Brain Science (minors: Computer Science, Legal Studies)",
     "contact_form_inbox": "htoo.m.kyaw645@gmail.com",
     "public_email": "Htoo.Kyaw@tufts.edu",
     "source": "Replacement copy: Briefly only (Oct 10, 2026)"
@@ -344,7 +344,7 @@
     },
     {
       "find": "a product designer in Chicago who gets excited",
-      "replace": "a first-generation QuestBridge Scholar studying Cognitive and Brain Science and Computer Science at Tufts, who gets excited",
+      "replace": "a first-generation QuestBridge Scholar studying Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, who gets excited",
       "only": [
         "site/about.html",
         "ebcPKwnxLArQv7NWmWepjkjnomHrDSOje0je1g8Eyp0"
@@ -360,7 +360,7 @@
     },
     {
       "find": "I spend my days designing for healthcare platforms, booking systems, and other products where 'just figure it out' isn't an option. The people using these tools are busy, stressed, and have actual work to do. My job is to get out of their way.",
-      "replace": "I study Cognitive and Brain Science alongside Computer Science at Tufts, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life."
+      "replace": "I major in Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life."
     },
     {
       "find": "I've worked on teams of two and teams of twenty. I've had access to endless user research and I've had to make educated guesses with limited data. I've worked within strict component libraries and I've built design systems from scratch. What stays consistent is asking good questions, collaborating with people who know more than me, and shipping things that actually help",
