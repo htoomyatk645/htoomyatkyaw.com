@@ -147,7 +147,7 @@ save(crop("IMG_4383.jpg", (1269, 1270), 0.40, 0.50, 0.56), "BpemFTgeHqmOEbavaTet
 # Case study card covers (3:2, shown cover-cropped at several aspects, so the
 # subject sits in the middle).
 save(logo_card("briefly-dark.png", (2400, 1603), 0.46), "veyOMFLFvf4bfZJKXrpyPNzQWiw.jpg")  # Briefly: All Things Podcasts
-save(fit_card("briefly/app-icon-tags.png", 0.88), "Hp4sdb6mgJqCAExV0ytS7gljgkA.jpg")  # The Briefly Look
+save(Image.open(ROOT / "brand/recursion/cover.png").convert("RGB"), "Hp4sdb6mgJqCAExV0ytS7gljgkA.jpg")  # Recursion: v2 Today and Review screens (card 02, was The Briefly Look)
 save(fan_card("briefly/seven-slides-fan.png"), "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg")  # Seven Slides a Day: three example slides
 save(bleed_card("bionic-redr/cover.webp"), "77vnsoqQ0X6oMVSzYgh7nMkdh0.jpg")  # Bionic Redr (Under the Hood)
 

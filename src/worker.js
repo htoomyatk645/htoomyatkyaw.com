@@ -73,7 +73,7 @@ export default {
       if (page.status !== 404) return page;
       const live = {
         "north-light": `${url.origin}/under-the-hood`,
-        stylebook: `${url.origin}/the-briefly-look`,
+        stylebook: `${url.origin}/case-study/recursion`,
         "meridian-health": `${url.origin}/case-study/briefly`,
       }[detail[1] === "case-study" ? detail[2] : ""];
       return Response.redirect(live || `${url.origin}/${detail[1]}`, 302);

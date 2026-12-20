@@ -232,20 +232,20 @@ for o, n in FAQ: rep(o, n)
 # ---------------------------------------------------------------- case-study cards (HTML side; CMS edited by cms-edit.mjs)
 rep("dateStyle:`medium`,timeZone:`UTC`", "year:`numeric`,timeZone:`UTC`", DATE_MODULES)
 for o in ["Mar 19, 2026", "Mar 2, 2026", "Jan 2, 2025"]: rep(f">{o}<", ">2026<", CARDS_HTML)
-CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "The Briefly Look"), ("Homestead", "Seven Slides a Day"), ("North Light",  "Bionic Redr"),
+CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "Recursion"), ("Homestead", "Seven Slides a Day"), ("North Light",  "Bionic Redr"),
              ("When therapists spend less time clicking, they have more time for patients.", "Podcasts briefs that stay audio."),
-             ("From 'I hate this system' to 'Can we show other salons?", "Dark, minimal, and quiet enough to let the voice lead."),
+             ("From 'I hate this system' to 'Can we show other salons?", "A study app that turns lecture slides into spaced-repetition decks."),
              ("Helping first-time homebuyers actually understand what they're looking at.", "How a small team builds an audience on Instagram, one carousel at a time."),
              ("Getting seven stakeholders to agree on what they're actually building.", "A Chrome extension that makes any web page easier to read, on device.")]
 for o, n in CARD_TEXT: rep(o, n, CARDS_HTML + ["searchIndex"])
-for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Brand"), ("Transformation", "UI/UX"), ("Proptech", "Content"), ("0 -&gt; 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI"), ("Product Designer", "Co-founder")]:
+for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Product"), ("Transformation", "Brand"), ("Proptech", "Content"), ("0 -&gt; 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI"), ("Product Designer", "Co-founder")]:
     rep(f">{o}<", f">{n}<", CARDS_HTML)
 
 # The page's embedded "handover" data (what the client hydrates from) holds the
 # same CMS values as quoted JSON strings.
 for o in ["2026-03-19T00:00:00.000Z", "2026-03-02T00:00:00.000Z", "2025-01-02T00:00:00.000Z"]:
     rep(f'"{o}"', '"2026-05-01T00:00:00.000Z"', CARDS_HTML)
-for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Brand"), ("Transformation", "UI/UX"), ("Proptech", "Content"), ("0 -> 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI")]:
+for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Product"), ("Transformation", "Brand"), ("Proptech", "Content"), ("0 -> 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI")]:
     rep(f'"{o}"', f'"{n}"', CARDS_HTML)
 
 rep("random shot", "on my way to reply", ["site/contact.html", "BtP3pvF_fYTo_Pg8rSB-HB_aaFqbK-TxzQyB0k7Exy4"])
@@ -294,7 +294,7 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # of rendering the template page client-side.
 SITE_JS = r"""(()=>{
 const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
-const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/meridian-health":"/case-study/briefly"};
+const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/case-study/recursion","/case-study/meridian-health":"/case-study/briefly"};
 const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://briefly.briefa.net",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};
@@ -332,7 +332,7 @@ const topbar=()=>{
   top.style.right=Math.round(innerWidth-r.left+12)+"px";top.style.top=Math.round(r.top+(r.height-32)/2)+"px";top.classList.add("on");
 };
 const pill=()=>{const w=document.querySelector(".framer-1ukjnmv"),p=document.querySelector(".framer-rmz83s");if(!w||!p)return;const r=w.getBoundingClientRect();p.classList.toggle("hk-away",r.bottom<innerHeight-40||r.top>innerHeight*.6)};
-const patch=()=>{relabel();framework();topbar();pill()};
+const patch=()=>{relabel();topbar();pill()};
 let pq=0;const soon=()=>{if(pq)return;pq=1;setTimeout(()=>{pq=0;patch()},150)};
 let sq=0;addEventListener("scroll",()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;pill()})},{passive:true});
 addEventListener("resize",soon);

@@ -75,7 +75,7 @@
 (() => {
   const META = {
     "meridian-health": [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
-    stylebook: [["Role", "Brand designer"], ["Team", "Briefly co-founders"], ["When", "Jun to Oct 2026"], ["Outcome", "Brand book 2.0, used across app, site and socials"]],
+    stylebook: [["Role", "Product + brand designer"], ["Team", "Solo, with Claude"], ["When", "2026, in progress"], ["Outcome", "Brand system, v1 and v2 for iPhone, iPad and Mac"]],
     "north-light": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
   };
   const css = document.createElement("style");
