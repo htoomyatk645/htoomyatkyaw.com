@@ -27,6 +27,19 @@
     }
   },
   "contact": {
+    "emailTitle": "or just email me",
+    "emails": [
+      {
+        "label": "School",
+        "address": "htoo.kyaw@tufts.edu",
+        "color": "cyan"
+      },
+      {
+        "label": "Personal",
+        "address": "htoomyatk645@gmail.com",
+        "color": "yellow"
+      }
+    ],
     "startersTitle": "not sure where to start?",
     "starters": [
       {

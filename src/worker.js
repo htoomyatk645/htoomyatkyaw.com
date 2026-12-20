@@ -74,7 +74,7 @@ export default {
       const live = {
         "north-light": `${url.origin}/under-the-hood`,
         stylebook: `${url.origin}/the-briefly-look`,
-        "meridian-health": "https://briefly.briefa.net",
+        "meridian-health": `${url.origin}/case-study/briefly`,
       }[detail[1] === "case-study" ? detail[2] : ""];
       return Response.redirect(live || `${url.origin}/${detail[1]}`, 302);
     }

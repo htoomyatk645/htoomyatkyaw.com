@@ -344,6 +344,7 @@ const bookBlock = `<div class="hk-book" id="book" data-book>
 <div class="hk-bk-done" data-done hidden><span class="hk-hand">${esc(bk.doneTitle)}</span><p class="hk-bk-sum" data-done-sum></p><p>${esc(bk.doneText)}</p></div>
 </div><noscript><p>Booking needs JavaScript. You can use the form above instead.</p></noscript></div>`;
 const contactBlock = `<section class="hk hk-contact" data-contact>
+<div class="hk-ct-row" data-rise><p class="hk-hand">${esc(ct.emailTitle)}</p><div class="hk-ct-mail">${ct.emails.map((m) => `<div class="hk-mail c-${m.color}"><span class="hk-mono">${esc(m.label)}</span><a href="mailto:${esc(m.address)}">${esc(m.address)}</a><button type="button" data-copy="${esc(m.address)}" aria-label="Copy ${esc(m.address)}">Copy</button></div>`).join("")}</div></div>
 <div class="hk-ct-row" data-rise><p class="hk-hand">${esc(ct.startersTitle)}</p><div class="hk-ct-chips">${ct.starters.map((c) => c.href
     ? `<a class="hk-chip c-${c.color}" href="${esc(c.href)}">${esc(c.label)} <i>→</i></a>`
     : `<button type="button" class="hk-chip c-${c.color}" data-starter="${esc(c.text)}">${esc(c.label)}</button>`).join("")}</div></div>

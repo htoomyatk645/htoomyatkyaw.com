@@ -503,3 +503,11 @@
   .hk-bk-form input,.hk-bk-form textarea{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.hk .hk-bk-slots button,.hk-bk-done{animation:none}}
+/* Contact: copyable email addresses */
+.hk-ct-mail{display:flex;flex-wrap:wrap;gap:12px}
+.hk-mail{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 16px;border:1px solid var(--hk-ink,#111212);background:var(--c);min-width:0}
+.hk-mail .hk-mono{font-size:12px;text-transform:uppercase;opacity:.7}
+.hk-mail a{color:inherit;font:500 16px/1.2 Inter,system-ui,sans-serif;text-decoration:none;word-break:break-all}
+.hk-mail a:hover{text-decoration:underline}
+.hk-mail button{font:500 12px/1 'DM Mono',ui-monospace,monospace;text-transform:uppercase;padding:8px 10px;border:1px solid var(--hk-ink,#111212);background:#fff;color:#111212;cursor:pointer;transition:transform .15s}
+.hk-mail button:hover{background:#111212;color:#fff}.hk-mail button:active{transform:scale(.95)}

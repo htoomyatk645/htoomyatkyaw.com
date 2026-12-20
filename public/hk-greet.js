@@ -69,3 +69,34 @@
   drop();
   new MutationObserver(drop).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Case-study cards: add role, team, timeframe and outcome under each tagline,
+   and drop the template's "Image.jpg" label from the card images. */
+(() => {
+  const META = {
+    "meridian-health": [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
+    stylebook: [["Role", "Brand designer"], ["Team", "Briefly co-founders"], ["When", "Jun to Oct 2026"], ["Outcome", "Brand book 2.0, used across app, site and socials"]],
+    "north-light": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
+  };
+  const css = document.createElement("style");
+  css.textContent = ".framer-4g5dgx,.framer-nzuz47{display:none!important}"
+    + ".hk-card-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font:400 13px/1.35 'DM Mono',ui-monospace,monospace;letter-spacing:-.01em;color:inherit;opacity:.85}"
+    + ".hk-card-meta dt{text-transform:uppercase;opacity:.6}.hk-card-meta dd{margin:0}";
+  document.head.appendChild(css);
+  const add = () => {
+    for (const [slug, rows] of Object.entries(META)) {
+      document.querySelectorAll(`a[href$="case-study/${slug}"]`).forEach((a) => {
+        const card = a.closest(".framer-zqpo5p");
+        if (!card || card.querySelector(".hk-card-meta")) return;
+        const tag = card.querySelector(".framer-4rnzul");
+        if (!tag) return;
+        const dl = document.createElement("dl");
+        dl.className = "hk-card-meta";
+        dl.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+        tag.after(dl);
+      });
+    }
+  };
+  add();
+  new MutationObserver(add).observe(document.documentElement, { childList: true, subtree: true });
+})();

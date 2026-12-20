@@ -223,7 +223,7 @@ FAQ = [("Does Bejaman design websites, or only digital products?", "How much doe
         "Product design, UI/UX redesigns, and consulting on app and product development, mostly for consumer apps."),
        ("What does the Product Design process look like?", "What have you built yourself?"),
        ("Four pillars: User Research to find the real problem, Interaction Design to shape the flow, Prototyping to test ideas fast, and Motion Design to polish the experience. Meridian Health and StyleBook are good examples of this in action.",
-        "Briefly, a short-form, audio-only podcast app I co-founded. It launched on the iOS App Store in October 2026 and works with CarPlay."),
+        "Briefly, a short-form, audio-only podcast app I co-founded. It launched on the App Store on December 9, 2026 and works with CarPlay."),
        ("What does Creative Direction mean here?", "Is the college admissions help really free?"),
        ("It's guiding the overall visual identity, tone, and experience across a project, making sure every design decision (color, motion, storytelling) stays consistent and serves the client's business goals.",
         "Yes. It is for first-generation, low-income students. Fill out the short survey on this page and I will do my best to help.")]
@@ -294,7 +294,7 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # of rendering the template page client-side.
 SITE_JS = r"""(()=>{
 const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
-const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/meridian-health":"https://briefly.briefa.net"};
+const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/meridian-health":"/case-study/briefly"};
 const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://briefly.briefa.net",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};
@@ -318,7 +318,7 @@ document.addEventListener("click",e=>{
   if(same(u)&&!u.hash){scrollTo({top:0,behavior:"smooth"});return}
   location.assign(u.href);
 },true);
-const relabel=()=>document.querySelectorAll('a[href$="case-study/meridian-health"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project","View Product")});
+const relabel=()=>document.querySelectorAll('a[href$="case-study/meridian-health"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project","Read Case Study")});
 const swap=(el,a,b)=>{const w=document.createTreeWalker(el,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()===a)n.nodeValue=n.nodeValue.replace(a,b)};
 const framework=()=>document.querySelectorAll('a[href$="case-study/stylebook"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c)return;if(c.nextElementSibling&&c.nextElementSibling.dataset.framework)return;const n=c.cloneNode(true);n.dataset.framework="1";const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",FRAMEWORK);l.removeAttribute("target");swap(n,"View Project","View My Framework");c.after(n)});
 const RESUME="/Htoo_Myat_Kyaw_Resume.pdf",LINKEDIN="https://www.linkedin.com/in/htoo-myat-kyaw-ny/";
