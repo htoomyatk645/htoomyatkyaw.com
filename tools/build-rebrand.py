@@ -98,21 +98,21 @@ rep("Open to contract work, full-time roles, and interesting conversations about
 rep("COntact me", "Contact me")
 
 # ---------------------------------------------------------------- home
-rep("Currently at Meridian Health", "Co-founder at Briefly")
-rep("Previously at Searchless AI", "Leading UI/UX, Product design, and Strategy")
-rep("Available for thoughtful projects", "Launched October 2026")
+rep("Currently at Meridian Health", "Tufts '29, Cognitive & Brain Science")
+rep("Previously at Searchless AI", "Co-founder and product designer of Briefly")
+rep("Available for thoughtful projects", "Open to design + research internships")
 rep("I design ", "I'm building ", ["site/index.html"])
 rep("`I design", "`I'm building", HOME[1:])
 rep("outstanding digital products", "a better way to listen")
-rep("Product designer", "Cognitive Science centered builder & designer")
+rep("Product designer", "Product design, UX research, neurotech")
 rep("Chicago, IL", "Boston, MA")
 rep("what's up", "wassup")
 rep("my workspace", "my app")
 rep("I'm Bejaman", "I'm Htoo a.k.a Zaid,", HOME)
-rep("a product designer in Chicago who gets excited", "founder, operator, and a lifelong student who gets excited", HOME)
-rep("about making complicated things simple", "about making consumer products easy to use and scaling them worldwide", HOME)
+rep("a product designer in Chicago who gets excited", "a Tufts student, Briefly co-founder, and research assistant in the HRI & Trustworthy AI Lab who gets excited", HOME)
+rep("about making complicated things simple", "about designing products around how attention and memory actually work", HOME)
 rep("Interaction Design", "Product Interaction Design", HOME)
-rep("Motion Design", "Scaling 🌏", HOME)
+rep("Motion Design", "Brand Systems", HOME)
 rep("This is a showcase of what happens when curiosity drives the process.", "Here's a sneak peek of the surface level behind the scenes")
 
 # ---------------------------------------------------------------- about
