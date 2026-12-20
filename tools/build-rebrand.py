@@ -152,7 +152,7 @@ rep("A dive into my work", "This is my approach to Briefly", ABOUT, near="framer
 TL = [
     ("Meridian Health", "Briefly Apps Inc.", "Sep 2025 - Current", "Mar 2026 - Present",
      "Designing across scheduling, case management, treatment planning, and clinical documentation for mental health practices. The challenge is balancing what clinicians need with what administrators need—often very different things—while keeping everything HIPAA-compliant and actually usable. ",
-     "Co-Founder & Member of Technical Staff. Co-founded a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. I co-built the AI pipeline and recommendation engine, lead product and UI/UX design, and grew our social presence organically to 2,700 followers and 1.5M+ views. "),
+     "Co-Founder & Member of Technical Staff. Co-founded a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. I co-built the AI pipeline and recommendation engine, lead product and UI/UX design, and ran user research with 50 beta testers, and grew our social presence organically to 2,600+ followers and about 1.5M views. "),
     ("StyleBook", "Tufts HRI Lab", "Mar 2024 - aug 2025", "Sep 2026 - Present",
      "Redesigned everything from appointment booking to inventory management for a salon management platform. Worked directly with salon owners and stylists to understand their workflows, then rebuilt features to match how they actually work instead of how we thought they worked.",
      "Paid Research Assistant in the Human-Robot Interaction & Trustworthy AI Lab. I recruit participants, support IRB-compliant HRI studies, and analyze trust and usability data in R with ggplot2."),
