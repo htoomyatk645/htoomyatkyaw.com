@@ -316,7 +316,7 @@ for (const c of cases) {
   const block = `<article class="hk hk-case">${draftBar(c)}
 <header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
 <dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
-<div class="hk-case-body">${body}</div></article>`;
+<div class="hk-case-body">${body}</div>${c.announce ? `<div class="hk-announce" role="status" data-announce><span class="hk-announce-k">${esc(c.announceLabel || "Heads up")}</span><p>${inline(c.announce)}</p><button type="button" data-announce-close>Got it</button></div>` : ""}</article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",
     title: `${c.title} | Htoo Myat Kyaw`, description: c.tagline || "", url: `/case-study/${c.slug}`, noindex: c.draft,

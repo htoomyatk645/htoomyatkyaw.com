@@ -7,6 +7,7 @@ role: Founder. Hardware prototyping, brand identity and design
 timeline: 2026, in progress
 team: Early stage
 industry: Healthcare operations
+announce: A winter break project. I'm using Rekursio to learn hardware and electronics from scratch: circuits, microcontrollers, sensors and computer vision.
 ---
 :::decision In progress
 This venture is still being built. I'm keeping the solution quiet for now, and more info is coming soon.
