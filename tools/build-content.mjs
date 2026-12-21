@@ -86,6 +86,7 @@ function markdown(src) {
       else if (name === "tabs") { flush(); parts.push({ block: tabs(arg, inner) }); }
       else if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
       else if (name === "thread") { flush(); parts.push({ block: thread(inner) }); }
+      else if (name === "screens") { flush(); parts.push({ block: screenGallery(inner) }); }
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
       else if (name === "lab") { flush(); parts.push({ block: lab(inner, arg) }); }
@@ -251,9 +252,33 @@ function tabs(label, inner) {
   const id = `hk-tabs-${++tabsN}`;
   const body = (p) => markdown(p.lines.join("\n")).map((x) => x.html ? `<div class="hk-prose">${x.html}</div>` : x.block).join("");
   return `<section class="hk-tabs" data-tabs data-rise aria-label="${esc(label || "Tabs")}">
-<div class="hk-tabs-list" role="tablist" aria-label="${esc(label || "Tabs")}">${panels.map((p, i) => `<button type="button" role="tab" class="c-${esc(p.color)}" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${String(i + 1).padStart(2, "0")}</small>${esc(p.name)}</button>`).join("")}</div>
+<div class="hk-tabs-list" role="tablist" aria-label="${esc(label || "Tabs")}">${panels.map((p, i) => `<button type="button" role="tab" data-anchor="${slugify(p.name)}" class="c-${esc(p.color)}" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${String(i + 1).padStart(2, "0")}</small>${esc(p.name)}</button>`).join("")}</div>
 ${panels.map((p, i) => `<div class="hk-tab-panel c-${esc(p.color)}" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"><h3 class="hk-tab-h">${esc(p.name)}</h3>${body(p)}</div>`).join("\n")}
 </section>`;
+}
+
+// :::screens — light screenshots from the Briefly launch build.
+function screenGallery(lines) {
+  const cards = lines.filter(l => l.trim()).map(line => {
+    const [name, note] = line.split("|").map(x => x.trim());
+    const src = `/media/briefly-final/light-${slugify(name)}.jpg`;
+    return `<figure>
+      <a href="${src}" data-name="${esc(name)}">
+        <img width="660" height="1435" src="${src}" alt="Enlarge ${esc(name)} screen">
+      </a>
+      <figcaption><strong>${esc(name)}</strong>${esc(note)}</figcaption>
+    </figure>`;
+  });
+  return `<section class="hk-gallery" aria-label="Briefly screenshots">
+    <div class="hk-gallery-bar"><span>iOS / December 2026</span><span>Tap to enlarge ↗</span></div>
+    <div class="hk-shots">${cards.join("")}</div>
+    <dialog aria-label="Briefly screen viewer">
+      <div class="hk-gallery-bar"><span>Briefly / iOS</span><button type="button" data-close aria-label="Close viewer">✕</button></div>
+      <img alt="">
+      <div class="hk-gallery-bar"><button type="button" data-prev aria-label="Previous screen">←</button>
+      <span aria-live="polite"></span><button type="button" data-next aria-label="Next screen">→</button></div>
+    </dialog>
+  </section>`;
 }
 
 // :::phones            Phone screenshots side by side, each with a caption.
@@ -530,5 +555,20 @@ const playBlock = `<a class="hk hk-pg-jump" href="#mind-games" data-jump>${esc(p
 <div class="hk-game-stage" data-stage aria-live="polite"><button type="button" class="hk-game-go" data-go>Play</button></div>
 <p class="hk-game-lesson" data-lesson hidden>${g.brain ? `<span class="hk-game-brain">${esc(g.brain)}</span>` : ""}${esc(g.lesson)}</p></article>`).join("")}</div></section>`;
 write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnmk7", place: "before", block: playBlock }));
+
+// Apply the same browser theme to standalone pages and generated entries.
+for (const dir of [SITE, path.join(SITE, "blog"), path.join(SITE, "case-study")]) {
+  for (const file of fs.readdirSync(dir).filter(name => name.endsWith(".html"))) {
+    const dest = path.join(dir, file);
+    const html = read(dest);
+    let light = html
+        .replace(/^[ \t]*<link [^>]*rel="icon" media="\(prefers-color-scheme: dark\)">\n/gm, "")
+        .replace(' media="(prefers-color-scheme: light)"', "");
+    if (!light.includes('name="color-scheme"')) {
+      light = light.replace("<head>", '<head>\n<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>');
+    }
+    if (light !== html) fs.writeFileSync(dest, light);
+  }
+}
 
 console.log(`journal: ${posts.length} post(s)${DRAFTS ? " (drafts included)" : ""}; case studies: ${cases.length}; services: client form (${cli.survey.questions.length} questions), admissions survey (${adm.survey.questions.length})`);
