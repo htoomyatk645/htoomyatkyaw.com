@@ -143,9 +143,9 @@ const media = (src, alt) => /\.html$/i.test(src)
   ? `<video src="${esc(src)}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
   : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
 
-// Rekursio: one sealed box per line, with no hidden solution details.
+// OnHand: one sealed box per line, with no hidden solution details.
 function solutions(lines) {
-  return `<link rel="stylesheet" href="/media/rekursio/solutions.css">
+  return `<link rel="stylesheet" href="/media/onhand/solutions.css">
 <div class="rk-solutions">${lines.filter(line => line.trim()).map((label, i) => `
   <div class="rk-box" data-rise style="--i:${i * 2}">
     <h3>${esc(label)}</h3>
@@ -482,9 +482,9 @@ const NAV_RULES = [
   [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
   [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
   [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
-  [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
+  [/bridge/, "Bridge", "sparkle"], [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
   [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
-  [/private|privacy/, "Privacy", "lock"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
+  [/private|privacy/, "Privacy", "lock"], [/^why/, "Why", "sparkle"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
 ];
 function sectionNav(body) {
   const items = [...body.matchAll(/<h2 data-n="\d+" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => {
@@ -584,7 +584,7 @@ write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnm
 // mirrored React bundles that rebuild cards when the viewport changes.
 const routes = {
   "meridian-health": "briefly", "north-light": "bionic-redr",
-  stylebook: "recursion", homestead: "rekursio",
+  stylebook: "recursion", homestead: "onhand",
 };
 const mirror = path.join(SITE, "_ext/framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU");
 for (const name of fs.readdirSync(mirror)) {

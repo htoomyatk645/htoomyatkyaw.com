@@ -234,7 +234,7 @@ for o, n in FAQ: rep(o, n)
 # ---------------------------------------------------------------- case-study cards (HTML side; CMS edited by cms-edit.mjs)
 rep("dateStyle:`medium`,timeZone:`UTC`", "year:`numeric`,timeZone:`UTC`", DATE_MODULES)
 for o in ["Mar 19, 2026", "Mar 2, 2026", "Jan 2, 2025"]: rep(f">{o}<", ">2026<", CARDS_HTML)
-CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "Recursion"), ("Homestead", "Rekursio"), ("North Light",  "Bionic Redr"),
+CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "Recursion"), ("Homestead", "OnHand"), ("North Light",  "Bionic Redr"),
              ("When therapists spend less time clicking, they have more time for patients.", "Podcasts briefs that stay audio."),
              ("From 'I hate this system' to 'Can we show other salons?", "A study app I'm designing for students. Send your lecture slides to Claude, get flashcards and diagrams back, and review them on a spaced repetition schedule across iPhone, iPad and Mac."),
              ("Helping first-time homebuyers actually understand what they're looking at.", "My own venture in healthcare operations, in inception. Hospital teams lose time every shift looking for equipment they already own. More info coming soon."),
@@ -304,7 +304,7 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # and leftover playground widgets.
 SITE_JS = r"""(()=>{
 const SOON=/^\//;
-const LIVE={"/case-study/north-light":"/case-study/bionic-redr","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/rekursio","/case-study/meridian-health":"/case-study/briefly"};
+const LIVE={"/case-study/north-light":"/case-study/bionic-redr","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/onhand","/case-study/meridian-health":"/case-study/briefly"};
 const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://getbriefly.co",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};

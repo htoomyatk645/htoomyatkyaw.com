@@ -148,7 +148,7 @@ save(crop("IMG_4383.jpg", (1269, 1270), 0.40, 0.50, 0.56), "BpemFTgeHqmOEbavaTet
 # subject sits in the middle).
 save(logo_card("briefly-dark.png", (2400, 1603), 0.46), "veyOMFLFvf4bfZJKXrpyPNzQWiw.jpg")  # Briefly: All Things Podcasts
 save(Image.open(ROOT / "brand/recursion/cover.png").convert("RGB"), "Hp4sdb6mgJqCAExV0ytS7gljgkA.jpg")  # Recursion: centred app icon (card 02; brand/recursion/cover.html renders it)
-save(Image.open(ROOT / "brand/rekursio/cover.png").convert("RGB"), "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg")  # Rekursio: the emblem on Ghost White (card 03, was Seven Slides a Day)
+save(Image.open(ROOT / "brand/onhand/cover.png").convert("RGB"), "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg")  # OnHand: the emblem on Ghost White (card 03, was Seven Slides a Day)
 save(bleed_card("bionic-redr/cover.webp"), "77vnsoqQ0X6oMVSzYgh7nMkdh0.jpg")  # Bionic Redr (Under the Hood)
 
 # "my app" polaroid on the home page: the Briefly app screenshot, full height
