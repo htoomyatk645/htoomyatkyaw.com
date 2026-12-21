@@ -46,6 +46,7 @@
     $$("[data-progress]").forEach(progress);
     $$("[data-canvas]").forEach(canvas);
     $$("[data-survey]").forEach(survey);
+    $$("[data-announce]").forEach(announce);
     // Videos marked data-autoplay play while on screen and pause when they leave.
     if (!reduce && "IntersectionObserver" in window) {
       var vio = new IntersectionObserver(function (es) {
@@ -532,6 +533,24 @@
     }
     function start() { lesson.hidden = true; ({ stroop: stroop, span: span, react: react, flanker: flanker, nback: nback, gonogo: gonogo })[kind](); }
     $("[data-go]", card).addEventListener("click", start);
+  }
+
+  // ------------------------------------------------------------- announcement
+  // A note that slides up when the page opens (a case study's "announce:"),
+  // until the visitor closes it.
+  function announce(el) {
+    document.body.appendChild(el);
+    var btn = el.querySelector("[data-announce-close]");
+    var esc = function (e) { if (e.key === "Escape") close(); };
+    var close = function () {
+      el.classList.remove("is-on");
+      el.setAttribute("aria-hidden", "true");
+      setTimeout(function () { el.hidden = true; }, reduce ? 0 : 400);
+      document.removeEventListener("keydown", esc);
+    };
+    btn.addEventListener("click", close);
+    document.addEventListener("keydown", esc);
+    setTimeout(function () { el.classList.add("is-on"); }, reduce ? 0 : 700);
   }
 
   // ------------------------------------------------------------ scroll reveal

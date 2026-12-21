@@ -150,13 +150,16 @@ function framed(kind, src, inner) {
   return `<figure class="hk-framed" data-rise>${HANDLES}${tag}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
-// :::anim /media/journal/x.html 16:9      A coded animation (its own small HTML
+// :::anim /media/journal/x.html 16:9 [interactive]   A coded animation (its own small HTML
 // Caption text                               page) in a frame of that shape.
 // :::
+// Add "interactive" after the ratio for a page the visitor can use (a 3D model
+// they can spin): the frame then takes the pointer and keyboard focus.
 function anim(arg, inner) {
-  const [src, ratio = "16:9"] = arg.trim().split(/\s+/);
+  const [src, ratio = "16:9", mode] = arg.trim().split(/\s+/);
+  const live = mode === "interactive";
   const caption = inner.join(" ").trim();
-  return `<figure class="hk-framed hk-anim-fig" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy" tabindex="-1" scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="hk-framed hk-anim-fig${live ? " hk-anim-live" : ""}" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy"${live ? "" : ' tabindex="-1"'} scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::thread            A text-message thread that plays as it scrolls into view.
@@ -456,7 +459,7 @@ for (const c of cases) {
   const block = `<article class="hk hk-case">${draftBar(c)}
 <header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
 <dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
-<div class="hk-case-body">${body}</div>${sectionNav(body)}</article>`;
+<div class="hk-case-body">${body}</div>${sectionNav(body)}${c.announce ? `<div class="hk-announce" role="status" data-announce><span class="hk-announce-k">${esc(c.announceLabel || "Heads up")}</span><p>${inline(c.announce)}</p><button type="button" data-announce-close>Got it</button></div>` : ""}</article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",
     title: `${c.title} | Htoo Myat Kyaw`, description: c.tagline || "", url: `/case-study/${c.slug}`, noindex: c.draft,
