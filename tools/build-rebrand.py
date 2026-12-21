@@ -47,7 +47,9 @@ rep(" - Nudge - Premium Portfolio Template", " | Htoo Myat Kyaw")
 rep("Nudge - Premium Portfolio Template", "Networking with Professionals | Htoo Myat Kyaw", ["play-ground.html"])
 rep("Nudge - Premium Portfolio Template", "Htoo Myat Kyaw | Co-founder of Briefly")
 rep("Nudge is a bold, personality-driven portfolio template for product designers who want to stand out. Built for storytelling, not just showcasing.",
-    "Htoo Myat Kyaw is co-founder of Briefly, an audio-native short form podcast discovery app. He leads UI/UX and product design.")
+    "Product designer and co-founder of Briefly, a short-form podcast app on the App Store. Cognitive & Brain Science at Tufts, open to internships.")
+# Share title (og:/twitter:title only; the tab title stays short).
+rep('content="Htoo Myat Kyaw | Co-founder of Briefly"', 'content="Htoo Myat Kyaw | Product designer, co-founder of Briefly"')
 rep(" - My Framer Site", " | Briefly by Htoo Myat Kyaw")
 rep("Page Not Found | Framer", "Page Not Found | Htoo Myat Kyaw")
 rep("Create a free website with Framer, the website builder loved by startups, designers and agencies.", "Htoo Myat Kyaw")
@@ -381,7 +383,8 @@ rep("Bejaman", "Htoo Myat Kyaw")
 
 # New URLs for the icons and the share image so browsers and link-preview
 # caches (iMessage, LinkedIn, Slack...) pick up the portrait versions.
-for f in ["fLhqLc1Zfa1vomoVNhwjalzo.jpg", "wjwqrOUY5j7XeCzEQHXDiOX9dE.png", "ZMWEi8bXq0UHyMgEUcSAtJsVRKg.jpg", "/brand/favicon-dark.png"]:
+rep("fLhqLc1Zfa1vomoVNhwjalzo.jpg", "fLhqLc1Zfa1vomoVNhwjalzo.jpg?v=redline")  # Redline share card, Dec 2026
+for f in ["wjwqrOUY5j7XeCzEQHXDiOX9dE.png", "ZMWEi8bXq0UHyMgEUcSAtJsVRKg.jpg", "/brand/favicon-dark.png"]:
     rep(f, f + "?v=portrait2")
 rep("/_ext/", ASSET_PREFIX)
 
