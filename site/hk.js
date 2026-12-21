@@ -55,6 +55,7 @@
     }
     $$("[data-thread]").forEach(threadBlock);
     $$("[data-lab]").forEach(labBlock);
+    $$("[data-tabs]").forEach(tabsBlock);
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);
     $$("[data-game]").forEach(game);
@@ -84,6 +85,35 @@
     }
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); show(0); } }, { threshold: 0.35 });
     io.observe(el);
+  }
+
+  // -------------------------------------------------------------------- tabs
+  // Without JS every panel shows, one after another. With JS only the chosen
+  // one does; arrow keys, Home and End move between tabs (WAI-ARIA pattern).
+  function tabsBlock(el) {
+    var tabs = $$("[role=tab]", el), panels = $$("[role=tabpanel]", el);
+    el.classList.add("js");
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) { var on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (focus) tabs[i].focus();
+      var p = panels[i]; p.classList.remove("enter"); void p.offsetWidth; if (!reduce) p.classList.add("enter");
+      $$("video[data-autoplay]", p).forEach(function (v) { var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        pick(i);
+        // Keep the tab row in view when a long panel is swapped for a short one.
+        var top = el.getBoundingClientRect().top;
+        if (top < 0) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (j !== undefined) { e.preventDefault(); pick(j, true); }
+      });
+    });
+    var start = 0, h = location.hash.slice(1);
+    tabs.forEach(function (t, i) { if (h && t.textContent.toLowerCase().replace(/^\d+/, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") === h) start = i; });
+    pick(start);
   }
 
   // -------------------------------------------------------- cut-and-add lab

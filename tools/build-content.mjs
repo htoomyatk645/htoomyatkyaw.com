@@ -74,9 +74,16 @@ function markdown(src) {
     const fence = line.match(/^:::(\w+)\s*(.*)$/);
     if (fence) {
       const inner = [];
-      while (++i < lines.length && lines[i].trim() !== ":::") inner.push(lines[i]);
+      // Fences can nest (a :::tabs panel can hold :::phones), so count depth.
+      for (let depth = 0; ++i < lines.length;) {
+        if (lines[i].trim() === ":::") { if (!depth--) break; }
+        else if (/^:::\w/.test(lines[i])) depth++;
+        inner.push(lines[i]);
+      }
       const [, name, arg] = fence;
-      if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
+      if (name === "quotes") { flush(); parts.push({ block: quotes(inner, arg) }); }
+      else if (name === "tabs") { flush(); parts.push({ block: tabs(arg, inner) }); }
+      else if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
       else if (name === "thread") { flush(); parts.push({ block: thread(inner) }); }
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
@@ -100,6 +107,14 @@ function markdown(src) {
       html += `<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join("")}</${tag}>`;
       continue;
     }
+    if (line.trim().startsWith("|")) {
+      const rows = [];
+      for (; i < lines.length && lines[i].trim().startsWith("|"); i++) rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      i--;
+      const [headRow, ...rest] = rows, bodyRows = rest.filter((r) => !r.every((c) => /^:?-+:?$/.test(c)));
+      html += `<table><thead><tr>${headRow.map((c) => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${bodyRows.map((r) => `<tr>${r.map((c, k) => `<td data-th="${esc(headRow[k] || "")}">${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      continue;
+    }
     if (line.startsWith(">")) {
       const quote = [];
       for (; i < lines.length && lines[i].startsWith(">"); i++) quote.push(lines[i].replace(/^>\s?/, ""));
@@ -108,7 +123,7 @@ function markdown(src) {
       continue;
     }
     const para = [];
-    for (; i < lines.length && lines[i].trim() && !/^(#{2,3}\s|:::|>|\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) para.push(lines[i].trim());
+    for (; i < lines.length && lines[i].trim() && !/^(#{2,3}\s|:::|>|\s*\||\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) para.push(lines[i].trim());
     i--;
     html += `<p>${inline(para.join(" "))}</p>`;
   }
@@ -150,6 +165,53 @@ function anim(arg, inner) {
 function thread(inner) {
   const lines = inner.map((l) => l.match(/^\s*([<>])\s*(.*)$/)).filter(Boolean);
   return `<div class="hk-thread" data-thread role="group" aria-label="Text thread"><span class="hk-thread-top">Text thread</span>${lines.map((m) => `<p class="hk-b ${m[1] === ">" ? "in" : "out"}">${inline(m[2])}</p>`).join("")}<span class="hk-typing" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+}
+
+// :::quotes Caption under the cards (optional)
+// Name | Who they are | The quote, word for word
+// Name | Who they are | 4.5 | /media/photo.jpg | The quote   (stars out of 5, halves allowed)
+// :::
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+function stars(r) {
+  const n = Math.max(0, Math.min(5, Number(r)));
+  let out = "";
+  for (let i = 0; i < 5; i++) {
+    const fill = Math.max(0, Math.min(1, n - i));
+    out += `<span class="hk-star" style="--f:${fill * 100}%">${STAR}${STAR}</span>`;
+  }
+  return `<span class="hk-stars" role="img" aria-label="${n} out of 5 stars">${out}</span>`;
+}
+function quotes(inner, caption) {
+  const items = inner.filter((l) => l.trim()).map((l) => l.split("|").map((x) => x.trim()));
+  const tones = ["yellow", "cyan", "pink", "green", "violet"];
+  const card = (f, i) => {
+    let [name, who, ...q] = f;
+    let rating = "", photo = "";
+    if (/^\d(\.5)?$/.test(q[0] || "")) { rating = q.shift(); if (/^\/media\//.test(q[0] || "")) photo = q.shift(); }
+    return `<blockquote class="hk-quote c-${tones[i % tones.length]}" style="--i:${i}">${rating ? stars(rating) : ""}<p>${inline(q.join(" | "))}</p><footer>${photo ? `<img src="${esc(photo)}" alt="" width="40" height="40" loading="lazy">` : ""}<span class="hk-quote-who"><b>${esc(name)}</b>${who ? `<span>${esc(who)}</span>` : ""}</span></footer></blockquote>`;
+  };
+  return `<figure class="hk-quotes" data-rise><div class="hk-quotes-row">${items.map(card).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::tabs Label for screen readers
+// == Tab name | color        starts a panel (color: yellow, pink, cyan, green, violet)
+// Markdown for the panel, including other blocks such as :::phones.
+// :::
+// Panels are all visible without JavaScript; hk.js turns them into tabs.
+let tabsN = 0;
+function tabs(label, inner) {
+  const panels = [];
+  for (const l of inner) {
+    const m = l.match(/^==\s*(.*)$/);
+    if (m) { const [name, color] = m[1].split("|").map((x) => x.trim()); panels.push({ name, color: color || "yellow", lines: [] }); }
+    else if (panels.length) panels[panels.length - 1].lines.push(l);
+  }
+  const id = `hk-tabs-${++tabsN}`;
+  const body = (p) => markdown(p.lines.join("\n")).map((x) => x.html ? `<div class="hk-prose">${x.html}</div>` : x.block).join("");
+  return `<section class="hk-tabs" data-tabs data-rise aria-label="${esc(label || "Tabs")}">
+<div class="hk-tabs-list" role="tablist" aria-label="${esc(label || "Tabs")}">${panels.map((p, i) => `<button type="button" role="tab" class="c-${esc(p.color)}" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${String(i + 1).padStart(2, "0")}</small>${esc(p.name)}</button>`).join("")}</div>
+${panels.map((p, i) => `<div class="hk-tab-panel c-${esc(p.color)}" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"><h3 class="hk-tab-h">${esc(p.name)}</h3>${body(p)}</div>`).join("\n")}
+</section>`;
 }
 
 // :::phones            Phone screenshots side by side, each with a caption.

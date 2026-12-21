@@ -516,3 +516,61 @@
 .hk-social{margin:14px 0 0}.hk-social a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--hk-ink);color:var(--hk-ink);text-decoration:none;font-family:var(--hk-mono);font-size:13px;letter-spacing:-.03em;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .18s}.hk-social a:hover{background:var(--hk-ink);color:#fff}.hk-social a:active{transform:scale(.94)}.hk-social svg{width:16px;height:16px}
 .hk-ph-note{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:6px 8px;background:rgba(16,16,16,.82);color:#fff;font:500 10.5px/1.35 var(--hk-mono);letter-spacing:-.01em;text-align:center;pointer-events:none}
 .hk-anim-fig .hk-anim{aspect-ratio:var(--ar);height:auto}
+
+/* -------------------------------------------------------- case study: tabs */
+.hk-tabs{max-width:960px;margin:0 auto 64px}
+.hk-tabs-list{display:none}
+.hk-tabs.js .hk-tabs-list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:4px 4px 0;margin:0 -4px;scroll-snap-type:x proximity}
+.hk-tabs-list::-webkit-scrollbar{display:none}
+.hk-tabs-list [role=tab]{flex:none;scroll-snap-align:start;display:inline-flex;align-items:center;gap:8px;padding:12px 14px 11px;min-height:44px;background:#fff;border:1.5px solid var(--hk-ink);border-bottom:0;font-family:var(--hk-mono);font-size:13px;line-height:1;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;transform-origin:50% 100%;transition:background .25s var(--hk-out),transform .35s var(--hk-spring)}
+.hk-tabs-list [role=tab]::before{content:"";width:8px;height:8px;background:var(--c)}
+.hk-tabs-list [role=tab] small{font-size:11px;color:var(--hk-mute)}
+.hk-tabs-list [role=tab]:hover{transform:translateY(-2px)}
+.hk-tabs-list [role=tab]:active{transform:translateY(1px) scale(.98)}
+.hk-tabs-list [role=tab][aria-selected=true]{background:var(--ct)}
+.hk-tabs-list [role=tab][aria-selected=true] small{color:var(--hk-ink)}
+.hk-tab-panel{position:relative;padding:36px 40px 40px;background:#fff;border:1.5px solid var(--hk-ink);box-shadow:6px 6px 0 var(--ct);margin-bottom:28px}
+.hk-tabs.js .hk-tab-panel{margin-bottom:0}
+.hk-tab-panel[hidden]{display:none}
+.hk-tab-panel>.hk-prose{max-width:720px}
+.hk-tab-panel>.hk-prose:last-child>:last-child{margin-bottom:0}
+.hk-tab-h{margin:0 0 18px;font-family:var(--hk-mono);font-size:13px;font-weight:500;text-transform:uppercase;letter-spacing:-.02em;color:var(--hk-mute)}
+.hk-tab-panel.enter{animation:hk-tab-in .45s var(--hk-out) both}
+@keyframes hk-tab-in{from{opacity:0;transform:translateY(8px)}}
+.hk-tab-panel .hk-phones{justify-content:flex-start}
+.hk-tab-panel table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;line-height:1.4}
+.hk-tab-panel th,.hk-tab-panel td{text-align:left;vertical-align:top;padding:12px 14px;border:1px solid var(--hk-ink)}
+.hk-tab-panel th{font-family:var(--hk-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:-.02em;background:var(--ct)}
+@media (max-width:809.98px){.hk-tab-panel{padding:24px 18px 26px;box-shadow:4px 4px 0 var(--ct)}.hk-tab-panel table,.hk-tab-panel tbody,.hk-tab-panel tr,.hk-tab-panel td{display:block}.hk-tab-panel thead{display:none}.hk-tab-panel tr{margin-bottom:12px;border:1px solid var(--hk-ink)}.hk-tab-panel td{border:0;padding:8px 12px}.hk-tab-panel td::before{content:attr(data-th);display:block;margin-bottom:4px;font-family:var(--hk-mono);font-size:11px;text-transform:uppercase;color:var(--hk-mute)}}
+@media (prefers-reduced-motion:reduce){.hk-tab-panel.enter{animation:none}}
+/* The opening row of final screens on a case study is the first thing people see: show it larger. */
+.hk-case-body>.hk-prose:first-child+.hk-phones figure{max-width:236px;flex-basis:180px}
+.hk-case-body>.hk-prose:first-child+.hk-phones{gap:24px;max-width:1080px;margin-left:auto;margin-right:auto}
+/* Blocks inside a tab panel show at once when the tab opens (the panel has its own entrance). */
+.hk-js .hk-tab-panel [data-rise]{opacity:1;transform:none}
+/* On phones, screenshots sit two to a row instead of one long column. */
+@media (max-width:809.98px){
+  .hk-case-body .hk-phones:has(figure:nth-of-type(2)){display:grid;grid-template-columns:1fr 1fr;gap:16px 12px;justify-items:stretch}
+  .hk-case-body .hk-phones:has(figure:nth-of-type(2)) figure{max-width:none}
+  .hk-case-body .hk-phones:has(figure:nth-of-type(2)) figcaption{font-size:10.5px}
+}
+
+/* -------------------------------------------------- case study: user quotes */
+.hk-quotes{max-width:1080px;margin:0 auto 64px}
+.hk-quotes-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.hk-quote{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px 18px 16px;background:#fff;border:1.5px solid var(--hk-ink);box-shadow:5px 5px 0 var(--ct);transition:transform .35s var(--hk-spring),box-shadow .35s var(--hk-out)}
+.hk-quote:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ct)}
+.hk-quote p{margin:0;flex:1;font-size:17px;line-height:1.35;letter-spacing:-.01em}
+.hk-quote p::before{content:"\201C"}.hk-quote p::after{content:"\201D"}
+.hk-quote footer{display:flex;align-items:center;gap:10px;font-family:var(--hk-mono);font-size:12px;text-transform:uppercase;letter-spacing:-.02em}
+.hk-quote footer img{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;border:1.5px solid var(--hk-ink)}
+.hk-quote-who{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hk-quote-who span{color:var(--hk-mute)}
+.hk-stars{display:flex;gap:2px;margin-bottom:-6px}
+.hk-star{position:relative;width:16px;height:16px}
+.hk-star svg{position:absolute;inset:0;width:16px;height:16px}
+.hk-star svg:first-child{fill:rgba(12,12,12,.12)}
+.hk-star svg:last-child{fill:var(--hk-ink);clip-path:inset(0 calc(100% - var(--f)) 0 0)}
+.hk-quotes figcaption{margin-top:14px;text-align:center;font-family:var(--hk-mono);font-size:12px;text-transform:uppercase;letter-spacing:-.02em;color:var(--hk-mute)}
+@media (max-width:1079.98px){.hk-quotes-row{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:809.98px){.hk-quotes-row{grid-template-columns:1fr}}
