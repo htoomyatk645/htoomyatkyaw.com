@@ -1,7 +1,7 @@
 // These are standalone HTML pages. Let the browser handle the link, including
 // long press, new tabs, keyboard activation and Back, without a second SPA tap.
 (() => {
-  const routes = {"meridian-health":"briefly","north-light":"bionic-redr","stylebook":"recursion","homestead":"rekursio"};
+  const routes = {"meridian-health":"briefly","north-light":"bionic-redr","stylebook":"recursion","homestead":"onhand"};
   const studies = new Set(Object.values(routes));
 
   function nativeLink(event) {

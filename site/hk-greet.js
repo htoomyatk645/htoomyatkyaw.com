@@ -49,7 +49,7 @@
   const META = {
     briefly: [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
     recursion: [["Role", "Product + brand designer"], ["Team", "Solo, with Claude"], ["When", "2026, in progress"], ["Outcome", "Brand system, v1 and v2 for iPhone, iPad and Mac"]],
-    rekursio: [["Role", "Founder"], ["Industry", "Healthcare operations"], ["Status", "In progress. More info coming soon"]],
+    onhand: [["Role", "Founder"], ["Industry", "Healthcare operations"], ["Status", "In progress. More info coming soon"]],
     "bionic-redr": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
   };
   const css = document.createElement("style");
