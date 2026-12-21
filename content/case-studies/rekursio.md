@@ -31,6 +31,10 @@ Hospitals run on mobile equipment like infusion pumps, monitors, ventilators and
 
 What I can share is the brand. I designed the Rekursio identity and style guide myself: a geometric snow leopard for perception and quiet awareness, chosen because the brand should feel calm in a clinical setting, an Exo 2 wordmark, IBM Plex for reading and technical detail, and a near-black and radar-green palette.
 
+:::anim /media/rekursio/intro.html 16:9
+The logo intro, coded from my Figma keyframes: the snow leopard and the wordmark trace on as lines, fill in, then the eyes open and blink once.
+:::
+
 :::canvas Rekursio brand system
 frame: Primary mark | /media/rekursio/mark.jpg | 16:9
 text: The horizontal logo pairs the geometric snow leopard with an Exo 2 wordmark.
