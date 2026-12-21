@@ -720,3 +720,37 @@
 .hk-announce button:active{transform:scale(.94)}
 @media (max-width:809.98px){.hk-announce{bottom:calc(76px + env(safe-area-inset-bottom,0px));padding:12px 12px 12px 14px}.hk-announce p{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.hk-announce{transition:none}.hk-announce-k::before{animation:none}}
+
+/* Briefly launch gallery */
+.hk-gallery{padding-inline:5px;max-width:1020px;margin:0 auto 64px}
+.hk-gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:6px;font:13px/1.25 var(--hk-mono);text-transform:uppercase}
+.hk-gallery button{min-width:40px;min-height:40px;border-radius:30px}
+.hk-shots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:24px}
+.hk-shots figure{margin:0}
+.hk-shots a{display:block;cursor:zoom-in;border:2px solid;border-radius:13% / 6%;overflow:hidden;box-shadow:5px 5px var(--accent,var(--hk-cyan-t))}
+.hk-shots figure:nth-child(2){--accent:var(--hk-yellow-t)}
+.hk-shots figure:nth-child(3){--accent:var(--hk-pink-t)}
+.hk-shots figure:nth-child(4){--accent:var(--hk-green-t)}
+.hk-shots img{display:block;width:100%;height:auto}
+.hk-shots figcaption{margin-top:20px;font:15px/1.4 var(--hk-sans)}
+.hk-shots strong{display:block;margin-bottom:5px;font:500 13px var(--hk-mono);text-transform:uppercase}
+.hk-gallery dialog{background:white;border:1.5px solid;padding:10px;margin:auto;color:var(--hk-ink);width:min(92vw,430px);max-width:none;max-height:100dvh}
+.hk-gallery dialog::backdrop{background:rgba(248,248,246,.92)}
+html:has(.hk-gallery dialog[open]){overflow:hidden}
+.hk-gallery dialog>img{display:block;margin:10px auto;max-width:100%;max-height:calc(100dvh - 144px);border-radius:12% / 5.5%}
+.hk-gallery dialog .hk-gallery-bar>button{border:1px solid;font-size:20px}
+.hk-gallery dialog :focus-visible{outline-color:var(--hk-ink)}
+.hk-tabs{scroll-margin-top:96px}
+.hk-cnav:not(.show){visibility:hidden}
+.hk-cnav a{box-sizing:border-box}
+@media(min-width:1280px){.hk-cnav ol{max-height:calc(100dvh - 50px);overflow-y:auto;scrollbar-width:thin}}
+@media(max-width:809.98px){
+  .hk-shots{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .hk-gallery-bar{font-size:11px}
+  .hk-shots figcaption{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  .hk-shots a{transition:transform .25s var(--hk-out)}
+  .hk-shots a:hover{transform:translateY(-5px)}
+}
+@media(prefers-reduced-motion:reduce){.hk-car.on .hk-car-screen{animation:none}.hk-car-off,.hk-cnav a{transition:none}}

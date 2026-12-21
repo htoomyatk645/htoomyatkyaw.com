@@ -11,17 +11,17 @@ instagram: https://www.instagram.com/brieflyhq_/
 ---
 ## The app today
 
-:::phones Light mode, from the live app in December 2026. Every screen on this page is real, with real shows.
-/media/briefly-final/light-home.jpg | Home: the Hive grid of followed shows, then Resume.
-/media/briefly-final/light-player.jpg | The player: one decision, keep listening or move on.
-/media/briefly-final/light-show.jpg | A show page, tinted with the show's own cover art.
-/media/briefly-final/light-artifacts.jpg | Artifacts: what the episode mentions, with a real link.
+:::screens
+Home | The Hive puts the shows you follow within reach.
+Player | Keep listening or move on to the next brief.
+Show | The cover art sets the colour of the page.
+Artifacts | Open a link mentioned in the episode.
 :::
 
 ## In short
 
 - **The problem:** great podcast ideas are buried inside two and three hour episodes, and people listen while their hands and eyes are busy.
-- **What we built:** Briefly finds the moments worth hearing and plays them as short, real audio clips called briefs, with the full episode one tap away. It works on iPhone, in the car with Apple CarPlay, and on Android.
+- **What we built:** Briefly finds the moments worth hearing and plays them as short, real audio clips called briefs, with the full episode one tap away. It works on iPhone, in the car with [Apple CarPlay](#carplay), and on Android.
 - **My part:** I'm the product and interaction designer. I designed every screen and its motion, ran the user research and beta interviews, designed the CarPlay experience, wrote the brand system, and run organic growth.
 - **Outcome:** launched on the App Store on December 9, 2026. 50 beta users across iOS and Android, 140 downloads since launch, and 2,600+ Instagram followers with about 1.5 million views across our posts.
 
@@ -68,7 +68,7 @@ Briefly never changes what people said. We clip real audio and never rewrite or 
 
 ### One tester, one feature
 
-A tester told me he liked to listen to one show at a time, but swiping to skip a brief kept throwing him into a different show. He'd swipe up out of muscle memory. Before any code was written, I asked for a plan, then designed the answer myself: press and hold the show's name under the cover to lock in to that show. It's in the Interaction tab.
+A tester told me he liked to listen to one show at a time, but swiping to skip a brief kept throwing him into a different show. He'd swipe up out of muscle memory. Before any code was written, I asked for a plan, then designed the answer myself: press and hold the show's name under the cover to lock in to that show. [See how the gesture works](#interaction).
 
 ### Research before pixels
 
@@ -118,8 +118,7 @@ When the old context pop-up came back as a wall of information that didn't guide
 
 :::phones
 /media/briefly-final/light-context.jpg | Context, light: a full summary first, then People, Mentioned and Notes.
-/media/briefly-final/dark-context.jpg | The same sheet in dark mode.
-/media/briefly-final/dark-transcript.jpg | The transcript follows the audio, sentence by sentence.
+/media/briefly-final/light-transcript.jpg | The transcript follows the audio, sentence by sentence.
 :::
 
 == CarPlay | pink
@@ -208,21 +207,13 @@ The tour got better every time I cut something that taught nothing. The same wen
 
 Designing for people who are distracted, tired or in noisy places made the app better for everyone. Touch targets are at least 44pt, motion runs on interruptible springs, and layouts were checked at large text and Zoom so cards never overlap.
 
-### One app, two themes
+### Where colour belongs
 
-Light mode got its own surfaces and ink. Cover art and the coral actions stay the same in both, so the content looks the same wherever you are.
-
-:::phones
-/media/briefly-final/light-home.jpg | Home, light.
-/media/briefly-final/dark-home.jpg | Home, dark: pure black with iOS greys.
-/media/briefly-final/light-show.jpg | A show page, light. The hero is tinted from the cover.
-/media/briefly-final/dark-show.jpg | The same show in dark mode.
-:::
+On a profile, the shows bring their own colour. In Settings, where there’s no cover art, spacing and type do more of the work.
 
 :::phones
-/media/briefly-final/dark-discover-picks.jpg | Briefly Picks: one coral action per card, Play all.
-/media/briefly-final/dark-profile.jpg | Profile: favourite shows, then posts and reposts.
-/media/briefly-final/light-settings.jpg | Settings: Light, Dark or System, widgets and the app tour.
+/media/briefly-final/light-profile.jpg | Profile: favourite shows, then posts and reposts.
+/media/briefly-final/light-settings.jpg | Settings: appearance, widgets and the app tour.
 :::
 
 == My calls vs. the agents | yellow
@@ -252,14 +243,10 @@ Briefly is built by three co-founders: Mudasir, Avi and me. This page is about m
 
 ## Design, from first build to launch
 
-:::canvas Home, June to December
-frame: June: first build | /media/briefly/s1-home-dark.jpg | 390:844
-text: The first build used placeholder tiles, a warm charcoal dark mode and a serif display face. It worked, but people couldn't tell at a glance what was playable.
-note: pink | Placeholder monogram tiles made every show look the same.
-frame: August: design pass | /media/briefly/s2-home-dark.jpg | 390:844
-text: In August dark mode moved to pure black with iOS greys, cover art replaced the placeholders, and colour was rationed by job: coral acts, cyan follows, purple points the way.
-note: yellow | Rule: the brand gradient never fills a button. Since August there are zero gradient-filled controls.
-frame: October: beta build | /media/briefly/s3-home-dark.jpg | 390:844
+In June, people couldn’t tell which placeholder tiles they could play. In August, I replaced the placeholders with cover art and gave each colour a job. Coral marks an action, cyan means follow, and purple points the way.
+
+:::canvas Home, October to December
+frame: October: beta build | /media/briefly/s3-home-light.jpg | 390:844
 text: The beta build after a 43-finding UI review. The Hive grid on Home uses cover art everywhere, and brand colour stays out of headings.
 note: green | 846 commits and 117 tracked design issues between June and October.
 pin: 50,30 | The Hive: the honeycomb discovery grid.
