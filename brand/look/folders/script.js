@@ -1,23 +1,24 @@
 (function () {
   var L = LOOK, C = L.chapters, root = document.documentElement, pile = document.getElementById('pile'), tabs = document.getElementById('tabs'), cur = -1, want = -1;
   root.classList.add('js');
-  var SLIP = { cyan: '--yellow-t', yellow: '--cyan-t', pink: '--yellow-t', green: '--pink-t' };
-  pile.innerHTML = C.map(function (c, i) { return '<a class="fold k-' + c.key + '" href="#' + c.id + '" style="--i:' + i + ';--t:' + (i * 31 % 76) + '"><i></i><b>' + L.glyph(c.id) + c.n + ' ' + c.name + '</b></a>'; }).join('');
+  var WORD = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][C.length];
+  pile.style.setProperty('--n', C.length);
+  pile.innerHTML = C.map(function (c, i) { return '<a class="fold k-' + c.key + '" href="#' + c.id + '" style="--i:' + i + ';--t:' + (i * 31 % 76) + '"><i></i><b>' + L.glyph(c.icon) + c.n + ' ' + c.name + '</b></a>'; }).join('');
   tabs.innerHTML = '<div role="tablist" aria-label="Folders"><button class="home" type="button" aria-label="Back to the drawer">&larr; All</button>' + C.map(function (c, i) { return '<button role="tab" type="button" id="tab-' + c.id + '" aria-controls="' + c.id + '" class="k-' + c.key + '" data-i="' + i + '">' + c.short + '</button>'; }).join('') + '</div>';
   var tabEls = [].slice.call(tabs.querySelectorAll('[role=tab]'));
 
   C.forEach(function (c, i) {
     c.el.setAttribute('role', 'tabpanel'); c.el.setAttribute('aria-labelledby', 'tab-' + c.id);
-    var wrap = L.el('div', 'in-ch'), sheets = L.el('div', 'sheets'), head = c.el.querySelector('.ch-head'); head.dataset.n = 'Folder ' + c.n + ' of 11';
+    var wrap = L.el('div', 'in-ch'), sheets = L.el('div', 'sheets'), head = c.el.querySelector('.ch-head'); head.dataset.n = 'Folder ' + c.n + ' of ' + C.length;
     c.blks.forEach(function (b, j) {
-      var s = L.el('article', 'sheet'); s.style.cssText = '--r:' + [-.5, .4, -.3, .55][j % 4] + 'deg;--i:' + Math.min(j, 3) + ';--sl:var(' + SLIP[c.key] + ')'; s.id = 's-' + b.id;
+      var s = L.el('article', 'sheet'); s.style.cssText = '--r:' + [-.5, .4, -.3, .55][j % 4] + 'deg;--i:' + Math.min(j, 3); s.id = 's-' + b.id;
       if (b.dataset.note) s.appendChild(L.el('span', 'slip', b.dataset.note)); s.appendChild(b); sheets.appendChild(s);
     });
     if (c.blks.length > 1) { var ol = L.el('ol', '', c.blks.map(function (b) { return '<li><a href="#s-' + b.id + '">' + b.dataset.t + '</a></li>'; }).join('')); head.appendChild(ol);
       ol.addEventListener('click', function (e) { var a = e.target.closest('a'); if (!a) return; e.preventDefault(); var s = document.getElementById(a.hash.slice(1)); s.classList.add('in'); s.scrollIntoView({ behavior: L.reduce ? 'auto' : 'smooth' }); }); }
     wrap.appendChild(head); wrap.appendChild(sheets); c.el.appendChild(wrap);
-    var n = C[i + 1], a = L.el('a', 'next', '<b>' + (n ? n.name : 'Back to the drawer') + '</b><span class="mono">' + (n ? 'Next folder' : 'That was all eleven') + '</span>');
-    a.href = n ? '#' + n.id : '#top'; a.style.cssText = n ? '--nc:var(--' + n.key + ');--nt:' + (n.key === 'pink' ? '#fff' : 'var(--ink)') : '--nc:var(--ink);--nt:#fff'; c.el.appendChild(a);
+    var n = C[i + 1], a = L.el('a', 'next', '<b>' + (n ? n.name : 'Back to the drawer') + '</b><span class="mono">' + (n ? 'Next folder' : 'That was all ' + WORD) + '</span>');
+    a.href = n ? '#' + n.id : '#top'; a.style.cssText = n ? '--nc:var(--' + n.key + ');--nt:' + (getComputedStyle(n.el).getPropertyValue('--cx') || 'var(--ink)') : '--nc:var(--ink);--nt:#fff'; c.el.appendChild(a);
   });
 
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });

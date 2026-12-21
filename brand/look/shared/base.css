@@ -1,24 +1,21 @@
-/* Shared by all three directions. The frame around the work is the portfolio
+/* Shared by every brand book. The frame around the work is the portfolio
    (Flux, DM Mono, Inter Display, the hand font, selection boxes, hard shadows).
-   Anything that is a specimen of the brand stays in Briefly's own type and colour. */
+   Anything that is a specimen of the brand stays in that brand's own type and colour. */
 @font-face{font-family:Flux;src:url({{font:flux.woff2}}) format("woff2");font-display:swap}
 @font-face{font-family:"DM Mono";src:url({{font:dm-mono-500.woff2}}) format("woff2");font-display:swap}
 @font-face{font-family:"Inter Display";src:url({{font:inter-display-400.woff2}}) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Inter Display";src:url({{font:inter-display-500.woff2}}) format("woff2");font-weight:500 700;font-display:swap}
 @font-face{font-family:Hand;src:url({{font:just-me.woff2}}) format("woff2");font-display:swap}
-@font-face{font-family:Goodly;src:url({{font:goodly.woff}}) format("woff");font-display:swap}
-@font-face{font-family:Onest;src:url({{font:onest-400.woff}}) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:Onest;src:url({{font:onest-500.woff}}) format("woff");font-weight:500;font-display:swap}
-@font-face{font-family:Onest;src:url({{font:onest-600.woff}}) format("woff");font-weight:600 700;font-display:swap}
 :root{
   color-scheme:only light;
-  --ink:#111212;--ink-2:#3c3d3d;--muted:#666767;--line:#e2e2e2;--line-2:#111212;--paper:#f7f7f7;--card:#fff;
-  --violet:#C471ED;--coral:#e01e5a;--void:#020723;
+  --ink:#111212;--ink-2:#3c3d3d;--muted:#666767;--line:#e2e2e2;--line-2:#111212;--paper:#f7f7f7;--card:#fff;--on:#fff;
+  --coral:#e01e5a;
   --cyan:#36c5f0;--cyan-t:#a4e5f8;--yellow:#ecb22e;--yellow-t:#f5dda1;--pink:#e01e5a;--pink-t:#fabed1;--green:#2fbc81;--green-t:#a1dfc5;
   --sans:"Inter Display",Inter,system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace;--flux:Flux,"DM Mono",monospace;--hand:Hand,cursive;
   --out:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--bar:48px;
 }
-.k-cyan{--c:var(--cyan);--ct:var(--cyan-t)}.k-yellow{--c:var(--yellow);--ct:var(--yellow-t)}.k-pink{--c:var(--pink);--ct:var(--pink-t)}.k-green{--c:var(--green);--ct:var(--green-t)}
+/* --c colour, --ct tint, --cx readable text on --c, --cs the slip note that shows up on --ct */
+.k-cyan{--c:var(--cyan);--ct:var(--cyan-t)}.k-yellow{--c:var(--yellow);--ct:var(--yellow-t);--cs:var(--cyan-t)}.k-pink{--c:var(--pink);--ct:var(--pink-t);--cx:#fff}.k-green{--c:var(--green);--ct:var(--green-t);--cs:var(--pink-t)}
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{background:#fff;color:var(--ink);font:500 16px/1.5 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
@@ -49,8 +46,7 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .sel{position:relative;outline:2px solid var(--sc,var(--cyan))}
 .hd{position:absolute;z-index:3;width:13px;height:13px;background:var(--hf,#fff);border:2px solid var(--sc,var(--cyan));pointer-events:none}
 .hd:nth-of-type(1){left:-7px;top:-7px}.hd:nth-of-type(2){right:-7px;top:-7px}.hd:nth-of-type(3){left:-7px;bottom:-7px}.hd:nth-of-type(4){right:-7px;bottom:-7px}
-.lab-t{display:inline-block;padding:5px 9px;background:var(--c);font:500 13px/1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:var(--ink)}
-.k-pink .lab-t{color:#fff}
+.lab-t{display:inline-block;padding:5px 9px;background:var(--c);font:500 13px/1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;color:var(--cx,#111212)}
 .sticky{padding:12px 16px 14px;background:var(--ct);font:500 16px/1.3 var(--sans)}
 .tag{position:absolute;pointer-events:none;z-index:4}
 .tag svg{width:26px;height:26px;fill:var(--tc);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
@@ -60,9 +56,9 @@ button{background:none;border:0;cursor:pointer;text-align:inherit}
 .you b{position:absolute;left:8px;top:8px;padding:5px 7px;background:var(--ink);color:#fff;border-radius:3px 10px 10px 10px;font:500 13px/1 var(--mono)}
 .you.on{opacity:1}
 @media (hover:none){.you{display:none}}
-.act{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:#fff;font:500 14px/1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;transition:transform .35s var(--spring),box-shadow .35s var(--out)}
+.act{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);background:var(--card);font:500 14px/1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;transition:transform .35s var(--spring),box-shadow .35s var(--out)}
 .act:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--ink)}.act:active{transform:none;box-shadow:none}
-.act.dark{background:var(--ink);color:#fff}.act.dark:hover{box-shadow:5px 5px 0 var(--cyan)}
+.act.dark{background:var(--ink);color:var(--on)}.act.dark:hover{box-shadow:5px 5px 0 var(--cyan)}
 
 /* numbered side nav with the black tile that slides to the current chapter */
 .cnav{position:fixed;z-index:50;left:22px;top:calc(50% + 24px);translate:0 -50%;padding:8px;background:#fff;border-radius:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 34px rgba(17,18,18,.14)}
@@ -106,14 +102,14 @@ input[type=range]::-moz-range-track{background:var(--ink)}input[type=range]::-mo
 .passes span{font-family:var(--mono);font-size:12px;border-color:var(--ink)}
 .dots button{width:34px;height:34px;border-color:var(--ink);transition:transform .35s var(--spring)}.dots button:hover{transform:translateY(-3px)}
 .icon svg{transition:width .3s var(--out),height .3s var(--out),transform .45s var(--spring)}.icon:hover svg{transform:rotate(-8deg) scale(1.1)}
-.dl .arrow{transition:transform .35s var(--spring)}.dl button:hover .arrow{transform:translateY(5px)}
+.dl b{color:var(--ink)}.dl .arrow{transition:transform .35s var(--spring)}.dl button:hover .arrow{transform:translateY(5px)}
 .photos figcaption{opacity:1;font-family:var(--mono);font-weight:500;letter-spacing:-.03em;text-transform:uppercase}
 .inuse .slides img{transition:opacity .5s,transform .9s var(--out);transform:scale(1.04)}.inuse .slides img.on{transform:none}
 .toast{z-index:99}.lightbox{background:rgba(17,18,18,.88)}
 p,.info .role,.ex{text-wrap:pretty}
 small,.role,figcaption span,.minis p{color:var(--muted)}
-/* specimens: Briefly's own faces */
-.taglines div,.contrast .prev,.browser,.phone,.tabbar,.face,.hier,.lockup,.trait .ex{font-family:Onest,sans-serif}
-.tabbar button{font-family:Onest,sans-serif}
+/* specimens: the brand's own faces */
+.taglines div,.contrast .prev,.browser,.phone,.tabbar,.face,.hier,.lockup,.trait .ex{font-family:var(--bf)}
+.tabbar button{font-family:var(--bf)}
 @keyframes up{from{opacity:0;transform:translateY(10px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-delay:0s!important;scroll-behavior:auto!important}}

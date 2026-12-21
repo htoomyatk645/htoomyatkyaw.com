@@ -1,4 +1,4 @@
-/* Direction A, The Board: the whole book is one canvas. The home page's rulers,
+/* The Board (Briefly): the whole book is one canvas. The home page's rulers,
    selection boxes and named cursors stop being decoration and start working. */
 .js body{overflow:hidden;position:fixed;inset:0}
 .js .view{position:fixed;inset:var(--bar) 0 0;overflow:hidden;cursor:grab;touch-action:none;background-color:#fff;outline:none;user-select:none;-webkit-user-select:none}
@@ -8,7 +8,8 @@
 .rx,.ry{position:absolute;left:0;top:0;pointer-events:none}
 .cover{width:1200px}
 .cover .hero{padding:52px 40px 44px;background:#fff;--hf:var(--cyan);outline-width:3px}
-.cover .hero img{width:190px;margin:-150px 0 18px}
+/* the ghost floats above the selection line, never across it */
+.cover .hero img{position:absolute;left:34px;bottom:calc(100% + 18px);width:172px;aspect-ratio:63.99928665161133/62.597999572753906}
 .cover h1{font:400 118px/.84 var(--flux);letter-spacing:-.02em;text-transform:uppercase}
 .cover>p{max-width:24ch;margin:44px 0 26px;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 .cv-a{display:flex;gap:12px;flex-wrap:wrap}
@@ -40,6 +41,6 @@
 .mini i{position:absolute;background:var(--c)}.mini u{position:absolute;border:2px solid var(--ink);background:rgba(17,18,18,.08)}
 @media (max-width:1240px){.js .mini{display:none}}
 @media (max-width:1100px){.js .tools{bottom:86px}}
-@media (max-width:700px){.cover{width:330px}.cover h1{font-size:64px}.cover .hero{padding:36px 18px 26px}.cover .hero img{width:110px;margin:-86px 0 14px}.cover>p{font-size:25px;margin-top:30px}.n1{right:-12px;top:-60px}.n2{position:static;display:inline-block;margin-top:26px}
+@media (max-width:700px){.cover{width:330px}.cover h1{font-size:64px}.cover .hero{padding:36px 18px 26px}.cover .hero img{left:14px;bottom:calc(100% + 14px);width:104px}.cover>p{font-size:25px;margin-top:30px}.n1{right:-12px;top:-60px}.n2{position:static;display:inline-block;margin-top:26px}
   .fr{padding:20px 16px 22px}.fr.ch-head .ch-name{font-size:52px}.fr.ch-head .ch-line{font-size:27px}.where{width:128px}.pc,.tools [data-a=in],.tools [data-a=out]{display:none!important}.tools button{padding:0 10px}.guide{display:none}.ch::before{content:attr(data-n)}}
 html:not(.js) .ch,html:not(.js) .cover{margin:80px 24px;padding:24px}

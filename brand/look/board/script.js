@@ -36,7 +36,7 @@
       seq.forEach(function (q, j) { q.x = x; q.y = y0 + (small ? 0 : [0, 150, 60][(j + r) % 3] - (r ? 0 : 160)); x += q.w + GAP; }); y0 += rh + 420;
     }
     secs.forEach(function (q) { var e = q.c.el; e.style.cssText = 'left:' + q.x + 'px;top:' + q.y + 'px;width:' + q.w + 'px;height:' + q.h + 'px'; q.fs.forEach(function (f) { f.el.style.left = f.x + 'px'; f.el.style.top = f.y + 'px'; f.ax = q.x + f.x; f.ay = q.y + f.y; f.dim.textContent = f.w + ' × ' + f.h; }); });
-    var cf = frames[0]; cf.ax = 0; cf.ay = small ? -90 : -110; cf.w = cw; cf.h = chh + (small ? 90 : 110);
+    var cf = frames[0]; cf.ax = 0; cf.ay = -(cover.querySelector('.hero img').offsetHeight + 40); cf.w = cw; cf.h = chh - cf.ay;
     var pts = [{ x: cw / 2, y: chh / 2 }].concat(secs.map(function (q) { return { x: q.x + q.w / 2, y: q.y + q.h / 2 }; })), d = 'M' + pts[0].x + ' ' + pts[0].y;
     for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i]; d += Math.abs(a.x - b.x) > Math.abs(a.y - b.y) ? 'C' + (a.x + b.x) / 2 + ' ' + (a.y - 260) + ' ' + (a.x + b.x) / 2 + ' ' + (b.y + 260) + ' ' + b.x + ' ' + b.y : 'C' + (a.x + 500) + ' ' + (a.y + b.y) / 2 + ' ' + (b.x - 500) + ' ' + (a.y + b.y) / 2 + ' ' + b.x + ' ' + b.y; }
     wire.firstChild.setAttribute('d', d);
