@@ -70,6 +70,9 @@
         dl.className = "hk-card-meta";
         dl.innerHTML = rows.map(([k, v]) => k === "Status" ? `<dt>${k}</dt><dd><span class="hk-soon">${v}</span></dd>` : `<dt>${k}</dt><dd>${v}</dd>`).join("");
         if (SOCIAL[slug]) dl.insertAdjacentHTML("beforeend", `<dt>Social</dt><dd>${SOCIAL[slug]}</dd>`);
+        // The tagline's own colour, so the rows read on dark cards too.
+        const txt = tag.querySelector("p") || tag;
+        dl.style.color = getComputedStyle(txt).color;
         tag.after(dl);
       });
     }

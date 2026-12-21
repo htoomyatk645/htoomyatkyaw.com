@@ -6,6 +6,10 @@ summary: People are wired to fear unfamiliar food. What that taught me about lau
 ---
 Humans are, quite literally, afraid of new food. It's called neophobia, a fear of the unfamiliar that our brains developed to keep us from eating something that might kill us.
 
+:::anim /media/journal/wrapping-the-new-in-the-familiar.html 16:9
+The new thing arrives inside something people already trust.
+:::
+
 Elisabeth Rozin spent years studying how cuisines around the world dealt with that fear, and the answer wasn't better food. It was better framing. Cultures developed their own signature flavor combinations of spices, sauces and bases, and used them to wrap unfamiliar ingredients in something the body already trusted. The new thing arrived inside the familiar thing, and people accepted it. Soy and miso. Olive oil and lemon. Tomato and cumin. Each one is a culture's shorthand for: this is safe, you've had this before, trust it.
 
 I kept coming back to her work while thinking about how to launch Briefly, a product that does something genuinely new with podcast audio.

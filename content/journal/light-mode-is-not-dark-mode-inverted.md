@@ -6,6 +6,10 @@ summary: How Briefly's colour rules came together, from the brand pink in May to
 ---
 Briefly's first colour decision was a single hex code. In May I picked a deep pink, #C9184A, and asked for a full system around it that would work in both light and dark mode. Six months later the app looks very different. The rules that got it there are worth writing down, because most of them came from saying no.
 
+:::anim /media/journal/light-mode-is-not-dark-mode-inverted.html 16:9
+Each colour keeps one job in both themes. The values are tuned, not inverted.
+:::
+
 ## Dark mode came first, and it went black
 
 The first build used a warm charcoal for dark mode. It was pleasant, but cover art looked muddy against it, and covers are the most colourful thing in a podcast app. By August dark mode had moved to pure black with Apple's own greys on top. The artwork got its colour back, and the interface stepped behind it.

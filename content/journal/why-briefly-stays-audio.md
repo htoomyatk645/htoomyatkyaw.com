@@ -6,6 +6,10 @@ summary: Most tools that shorten podcasts turn them into AI-generated text. We f
 ---
 When people hear that Briefly makes podcasts shorter, they usually assume it writes summaries. But it doesn't. Briefly finds the 5-15 minute briefs from each episode that are worth hearing and plays them to you in the host's own voice.
 
+:::anim /media/journal/why-briefly-stays-audio.html 16:9
+The brief is cut from the real episode, so it keeps the same voices.
+:::
+
 This deliberate choice came early on, because we value the human connection that podcasts bring, something our competitors can't say.
 
 ## A summary tastes different

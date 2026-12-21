@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A winding path from the Senate to the OR, the lab and a startup</title>
+<style>
+html,body{margin:0;height:100%;background:#F6F5F0;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+text{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:-.02em;fill:#111212}
+.sans{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+.route{fill:none;stroke:#111212;stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;stroke-linecap:round;animation:draw 9s var(--e) infinite}
+.stop{opacity:0;transform-box:fill-box;transform-origin:center;animation:pop 9s infinite}
+.s2{animation-delay:.9s}.s3{animation-delay:1.8s}.s4{animation-delay:2.7s}
+.dot{offset-path:path("M90 330 C170 120 260 100 300 220 S420 380 480 250 S560 60 650 130 S720 300 700 330");animation:walk 9s var(--e) infinite}
+@keyframes draw{0%{stroke-dashoffset:1400}45%,85%{stroke-dashoffset:0}95%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pop{0%,8%{opacity:0;transform:scale(.6)}14%,85%{opacity:1;transform:none}95%,100%{opacity:0}}
+@keyframes walk{0%{offset-distance:0%}45%,85%{offset-distance:100%;opacity:1}95%,100%{offset-distance:100%;opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.route{stroke-dashoffset:0}.stop{opacity:1}.dot{offset-distance:100%}}
+</style></head><body>
+<svg viewBox="0 0 800 450" role="img" aria-label="A winding path from the Senate to the OR, the lab and a startup"><path class="route" d="M90 330 C170 120 260 100 300 220 S420 380 480 250 S560 60 650 130 S720 300 700 330"/>
+<g class="stop s1"><rect x="40" y="340" width="120" height="44" fill="#36C5F0" stroke="#111212" stroke-width="2"/><text x="100" y="368" text-anchor="middle">SENATE</text></g>
+<g class="stop s2"><rect x="250" y="100" width="110" height="44" fill="#E01E5A" stroke="#111212" stroke-width="2"/><text x="305" y="128" text-anchor="middle" style="fill:#fff">THE OR</text></g>
+<g class="stop s3"><rect x="420" y="330" width="120" height="44" fill="#2EB67D" stroke="#111212" stroke-width="2"/><text x="480" y="358" text-anchor="middle">RNA LAB</text></g>
+<g class="stop s4"><rect x="600" y="70" width="130" height="44" fill="#ECB22E" stroke="#111212" stroke-width="2"/><text x="665" y="98" text-anchor="middle">STARTUP</text></g>
+<circle class="dot" r="9" fill="#111212"/></svg>
+</body></html>

@@ -297,8 +297,11 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # Backstop: if the page router still tries to show one of those routes (for a
 # tap that slipped past the click handler), load the real destination instead
 # of rendering the template page client-side.
+# SOON matches every in-site path, so each link does a full page load. Framer's client
+# router rebuilds pages from its original data, which brings back template photos
+# and leftover playground widgets.
 SITE_JS = r"""(()=>{
-const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
+const SOON=/^\//;
 const LIVE={"/case-study/north-light":"/case-study/bionic-redr","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/rekursio","/case-study/meridian-health":"/case-study/briefly"};
 const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://getbriefly.co",FRAMEWORK="/making-of-briefly";
 let el,t;
@@ -326,8 +329,8 @@ document.addEventListener("click",e=>{
 const LABEL={"meridian-health":"Read Case Study","stylebook":"View Case Study","homestead":"View Case Study","north-light":"View Case Study"};
 const relabel=()=>Object.entries(LABEL).forEach(([s,l])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project",l)}));
 const swap=(el,a,b)=>{const w=document.createTreeWalker(el,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()===a)n.nodeValue=n.nodeValue.replace(a,b)};
-const PRODUCT={"meridian-health":"https://getbriefly.co","north-light":"https://chromewebstore.google.com/detail/bionic-redr-%E2%80%94-reading-ass/okhpoldfgbbeglanikobjioaobmgkebm"};
-const product=()=>Object.entries(PRODUCT).forEach(([s,h])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c||c.dataset.hkp)return;c.dataset.hkp="1";const n=c.cloneNode(true);n.dataset.hkp="1";n.classList.add("hk-product");const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",h);l.setAttribute("target","_blank");l.setAttribute("rel","noopener");swap(n,"View Project","View Product");swap(n,LABEL[s],"View Product");c.after(n)}));
+const PRODUCT={"meridian-health":"https://getbriefly.co","stylebook":"https://recursionapp.us","north-light":"https://chromewebstore.google.com/detail/bionic-redr-%E2%80%94-reading-ass/okhpoldfgbbeglanikobjioaobmgkebm"};
+const product=()=>Object.entries(PRODUCT).forEach(([s,h])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c||c.dataset.hkp)return;c.dataset.hkp="1";const n=c.cloneNode(true);n.dataset.hkp="1";n.classList.add("hk-product");const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",h);l.setAttribute("target","_blank");l.setAttribute("rel","noopener");swap(n,"View Project","View Product");swap(n,LABEL[s],"View Product");const row=document.createElement("div");row.className="hk-links";row.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px";c.before(row);row.append(c,n)}));
 const RESUME="/Htoo_Myat_Kyaw_Resume.pdf",LINKEDIN="https://www.linkedin.com/in/htoo-myat-kyaw-ny/";
 let top;
 const topbar=()=>{
@@ -339,7 +342,8 @@ const topbar=()=>{
   top.style.right=Math.round(innerWidth-r.left+12)+"px";top.style.top=Math.round(r.top+(r.height-32)/2)+"px";top.classList.add("on");
 };
 const pill=()=>{const w=document.querySelector(".framer-1ukjnmv"),p=document.querySelector(".framer-rmz83s");if(!w||!p)return;const r=w.getBoundingClientRect();p.classList.toggle("hk-away",r.bottom<innerHeight-40||r.top>innerHeight*.6)};
-const patch=()=>{product();relabel();topbar();pill()};
+const fit=()=>document.querySelectorAll(".framer-zqpo5p").forEach(z=>{const t=z.querySelector(".framer-tf09wj"),h=t&&t.querySelector("h3");if(!h)return;h.style.fontSize="";h.style.lineHeight="";const cs=getComputedStyle(z),tc=getComputedStyle(t),ch=z.querySelector(".framer-jethw"),cb=ch&&ch.firstElementChild?ch.firstElementChild.offsetHeight+32:0;const avail=z.clientHeight-parseFloat(cs.paddingTop)-cb-8;const need=()=>[...t.children].reduce((a,c)=>a+c.offsetHeight,0)+(parseFloat(tc.rowGap)||0)*(t.children.length-1);let fs=parseFloat(getComputedStyle(h).fontSize);while(need()>avail&&fs>30){fs-=2;h.style.fontSize=fs+"px";h.style.lineHeight="1.05"}});
+const patch=()=>{product();relabel();topbar();pill();fit()};
 let pq=0;const soon=()=>{if(pq)return;pq=1;setTimeout(()=>{pq=0;patch()},150)};
 let sq=0;addEventListener("scroll",()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;pill()})},{passive:true});
 addEventListener("resize",soon);

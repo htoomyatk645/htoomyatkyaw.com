@@ -6,6 +6,10 @@ summary: Most of Briefly's code was written by AI agents. Here is how I kept the
 ---
 Most of Briefly's code was written by AI coding agents. People sometimes hear that and assume the design took care of itself. It was closer to the opposite. When something else writes the code, the design has to be written down precisely enough that it survives being built by someone who wasn't in the room.
 
+:::anim /media/journal/directing-the-build-not-just-the-design.html 16:9
+Figma on the left, the build on the right. Every gap gets a ruling until the two match.
+:::
+
 ## Figma first, then the build, then the gap
 
 My loop started in Figma. I designed the screen myself, the player in May for example, with its four actions beside the artwork: Shop, Save, playback speed and audio output. Then an agent built it, and I put the two side by side.

@@ -6,6 +6,10 @@ summary: An unlikely lesson from food science on choosing a co-founder, and why 
 ---
 Caviar and white chocolate. On paper it sounds awful. At a Michelin-starred restaurant, it's a revelation.
 
+:::anim /media/journal/caviar-and-white-chocolate.html 16:9
+Shared compounds make a pairing work. Sometimes contrast is the point.
+:::
+
 Heston Blumenthal built a whole culinary philosophy around the idea that two ingredients taste good together when they share flavor compounds. It's called the food pairing hypothesis. Then researchers tested it across about 56,000 recipes and found something more interesting: it holds up in Western cooking, but some of the most celebrated dishes in East Asian cuisine, dishes refined over centuries, pair ingredients that share almost nothing chemically. The contrast is the point.
 
 Opposites that complete each other. I think about this every time someone asks me how to pick a co-founder.

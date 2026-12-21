@@ -6,6 +6,10 @@ summary: What I took away from the first Muslims in Business Conference at Harva
 ---
 Assalamu alaikum (peace be upon you).
 
+:::anim /media/journal/notes-from-muslims-in-business.html 16:9
+Thousands of founders, students and leaders in one room, finding each other.
+:::
+
 Yesterday I attended the first Muslims in Business Conference at Harvard Business School with Suleiman Abuaqel. It was the largest gathering HBS has on record: thousands of Muslim entrepreneurs, students, and leaders from business and startups. I met people who want to solve modern problems while building Islamic principles and values into what they make, and it felt good to be in a room full of them.
 
 A few things have stayed with me.

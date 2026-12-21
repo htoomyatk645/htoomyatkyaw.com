@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A quiet monitor line</title>
+<style>
+html,body{margin:0;height:100%;background:#0E1113;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+text{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:-.02em;fill:#111212}
+.sans{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+.tr{fill:none;stroke:#2EB67D;stroke-width:2.5;stroke-linejoin:round;stroke-dasharray:1700;stroke-dashoffset:1700;animation:tr 10s linear infinite}
+@keyframes tr{0%{stroke-dashoffset:1700;opacity:1}70%{stroke-dashoffset:0;opacity:1}90%,100%{stroke-dashoffset:0;opacity:0}}
+.grid{stroke:#1d2a25;stroke-width:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.tr{stroke-dashoffset:0}}
+</style></head><body>
+<svg viewBox="0 0 800 450" role="img" aria-label="A quiet monitor line"><line class="grid" x1="40" y1="40" x2="40" y2="410"/><line class="grid" x1="80" y1="40" x2="80" y2="410"/><line class="grid" x1="120" y1="40" x2="120" y2="410"/><line class="grid" x1="160" y1="40" x2="160" y2="410"/><line class="grid" x1="200" y1="40" x2="200" y2="410"/><line class="grid" x1="240" y1="40" x2="240" y2="410"/><line class="grid" x1="280" y1="40" x2="280" y2="410"/><line class="grid" x1="320" y1="40" x2="320" y2="410"/><line class="grid" x1="360" y1="40" x2="360" y2="410"/><line class="grid" x1="400" y1="40" x2="400" y2="410"/><line class="grid" x1="440" y1="40" x2="440" y2="410"/><line class="grid" x1="480" y1="40" x2="480" y2="410"/><line class="grid" x1="520" y1="40" x2="520" y2="410"/><line class="grid" x1="560" y1="40" x2="560" y2="410"/><line class="grid" x1="600" y1="40" x2="600" y2="410"/><line class="grid" x1="640" y1="40" x2="640" y2="410"/><line class="grid" x1="680" y1="40" x2="680" y2="410"/><line class="grid" x1="720" y1="40" x2="720" y2="410"/><line class="grid" x1="760" y1="40" x2="760" y2="410"/><line class="grid" x1="0" y1="50" x2="800" y2="50"/><line class="grid" x1="0" y1="90" x2="800" y2="90"/><line class="grid" x1="0" y1="130" x2="800" y2="130"/><line class="grid" x1="0" y1="170" x2="800" y2="170"/><line class="grid" x1="0" y1="210" x2="800" y2="210"/><line class="grid" x1="0" y1="250" x2="800" y2="250"/><line class="grid" x1="0" y1="290" x2="800" y2="290"/><line class="grid" x1="0" y1="330" x2="800" y2="330"/><line class="grid" x1="0" y1="370" x2="800" y2="370"/><line class="grid" x1="0" y1="410" x2="800" y2="410"/><path class="tr" d="M0 225 H80 l10 -8 l8 8 h12 l6 -70 l8 120 l6 -50 h30 l10 -10 l10 10 H250 l8 -6 l6 6 h10 l5 -50 l7 90 l5 -40 h40 l9 -8 l9 8 H430 l6 -4 l5 4 h10 l4 -26 l6 46 l4 -20 h60 l6 -3 l6 3 H800"/></svg>
+</body></html>

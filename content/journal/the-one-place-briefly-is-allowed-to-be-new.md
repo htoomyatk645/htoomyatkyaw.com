@@ -6,6 +6,10 @@ summary: Most of Briefly is deliberately familiar. The honeycomb on Home is the 
 ---
 Almost everything in Briefly is meant to feel like something you've used before. The tab bar, the player and the library all borrow from the apps people already trust. I wrote about why in [Wrapping the new in the familiar](/blog/wrapping-the-new-in-the-familiar). If the audio is the new idea, the interface shouldn't ask people to learn a second one.
 
+:::anim /media/journal/the-one-place-briefly-is-allowed-to-be-new.html 16:9
+The honeycomb idea: covers swell as they reach the middle, like the Apple Watch grid.
+:::
+
 But I gave myself one exception. On Home there's a section called Jump Right In, and it's the one place Briefly is allowed to look like nothing else.
 
 ## Starting from the Apple Watch

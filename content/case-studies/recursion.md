@@ -63,6 +63,9 @@ frame: v1 Review | /media/recursion/v1-answer.jpg | 402:874
 text: v1 review: the question, the answer, a short explanation, and four ratings that show the next interval from FSRS.
 note: cyan | The slide diagram was only a placeholder box here. In v2 it became the real slide.
 pin: 50,92 | Again, Hard, Good, Easy, each with its next review time.
+frame: v2 splash | /media/recursion/splash.html | 402:874
+text: The v2 splash, "Cognitive Unfold", coded from my Figma motion spec. The three bands unfold one after another, the R locks in, then the wordmark wipes in from the left. 1.3 seconds in total.
+note: cyan | No tagline, sound or progress bar, and it never holds an app that is ready. With reduced motion on, the finished lockup shows at once.
 frame: v2 Today | /media/recursion/v2-today.jpg | 402:874
 text: v2 greets you by name, shows sync status and a quiet week of streak dots, and turns decks into cards with the real slide thumbnail.
 note: green | The streak became seven small dots instead of a flame and a count. Calm, not gamified.

@@ -81,6 +81,7 @@ function markdown(src) {
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
       else if (name === "lab") { flush(); parts.push({ block: lab(inner, arg) }); }
+      else if (name === "anim") { flush(); parts.push({ block: anim(arg, inner) }); }
       else if (name === "video" || name === "image") { flush(); parts.push({ block: framed(name, arg, inner) }); }
       else html += `<div class="hk-note c-${{ note: "yellow", decision: "cyan", learned: "green" }[name] || "yellow"}" data-label="${esc(arg || name)}">${markdown(inner.join("\n")).map((p) => p.html).join("")}</div>`;
       continue;
@@ -116,7 +117,11 @@ function markdown(src) {
 }
 
 const HANDLES = '<i class="hk-h"></i><i class="hk-h"></i><i class="hk-h"></i><i class="hk-h"></i>';
-const media = (src, alt) => /\.(mp4|webm|mov)$/i.test(src)
+// A .html src is a coded animation, shown in a frame that ignores the pointer so
+// the board still pans and zooms over it.
+const media = (src, alt) => /\.html$/i.test(src)
+  ? `<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(alt)}" loading="lazy" tabindex="-1" scrolling="no"></iframe>`
+  : /\.(mp4|webm|mov)$/i.test(src)
   ? `<video src="${esc(src)}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
   : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
 
@@ -127,6 +132,15 @@ function framed(kind, src, inner) {
   const caption = inner.join(" ").trim();
   const tag = kind === "video" ? `<video src="${esc(src)}" controls muted loop playsinline preload="metadata"></video>` : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
   return `<figure class="hk-framed" data-rise>${HANDLES}${tag}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::anim /media/journal/x.html 16:9      A coded animation (its own small HTML
+// Caption text                               page) in a frame of that shape.
+// :::
+function anim(arg, inner) {
+  const [src, ratio = "16:9"] = arg.trim().split(/\s+/);
+  const caption = inner.join(" ").trim();
+  return `<figure class="hk-framed hk-anim-fig" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy" tabindex="-1" scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::thread            A text-message thread that plays as it scrolls into view.

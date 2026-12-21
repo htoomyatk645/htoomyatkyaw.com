@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A balance scale settling level: honest dealing, fair value, mutual consent</title>
+<style>
+html,body{margin:0;height:100%;background:#F6F5F0;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+text{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:-.02em;fill:#111212}
+.sans{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+.beam{transform-origin:400px 150px;animation:bal 7s var(--e) infinite}
+.pan{animation:counter 7s var(--e) infinite}
+@keyframes bal{0%{transform:rotate(-12deg)}20%{transform:rotate(8deg)}38%{transform:rotate(-4deg)}52%,100%{transform:rotate(0)}}
+.p{opacity:0;animation:p 7s infinite}.p2{animation-delay:.5s}.p3{animation-delay:1s}
+@keyframes p{0%,52%{opacity:0}60%,95%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.beam{transform:none}.p{opacity:1}}
+</style></head><body>
+<svg viewBox="0 0 800 450" role="img" aria-label="A balance scale settling level: honest dealing, fair value, mutual consent"><path d="M400 150 V360 M330 360 H470" stroke="#111212" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="150" r="9" fill="#111212"/>
+<g class="beam"><path d="M220 150 H580" stroke="#111212" stroke-width="5" stroke-linecap="round"/>
+<path d="M220 150 L180 250 H260 Z M580 150 L540 250 H620 Z" fill="none" stroke="#111212" stroke-width="2"/>
+<path d="M175 250 H265 a45 18 0 0 1 -90 0z" fill="#36C5F0" stroke="#111212" stroke-width="2"/><path d="M535 250 H625 a45 18 0 0 1 -90 0z" fill="#ECB22E" stroke="#111212" stroke-width="2"/></g>
+<text class="p p1" x="150" y="405">HONEST DEALING</text><text class="p p2" x="400" y="405" text-anchor="middle">FAIR VALUE</text><text class="p p3" x="650" y="405" text-anchor="end">MUTUAL CONSENT</text></svg>
+</body></html>

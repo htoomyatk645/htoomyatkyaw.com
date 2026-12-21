@@ -6,6 +6,10 @@ summary: How I redesigned two of Briefly's most-used surfaces, the show page and
 ---
 Two of the screens I'm proudest of in Briefly started with me admitting the first version wasn't good enough.
 
+:::anim /media/journal/eight-show-pages-and-the-one-we-kept.html 16:9
+Eight show page directions, explored wide, then cut down to one.
+:::
+
 ## Artifacts: from a search box to the real thing
 
 When a podcast mentions a book, a paper, a product or a documentary, Briefly has an Artifacts button that should take you to it. The first version took a keyword from the transcript and opened a Google search. It was quick to build, but it sent people out of the app to a result that was often wrong.
