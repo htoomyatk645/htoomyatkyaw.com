@@ -556,6 +556,27 @@ const playBlock = `<a class="hk hk-pg-jump" href="#mind-games" data-jump>${esc(p
 <p class="hk-game-lesson" data-lesson hidden>${g.brain ? `<span class="hk-game-brain">${esc(g.brain)}</span>` : ""}${esc(g.lesson)}</p></article>`).join("")}</div></section>`;
 write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnmk7", place: "before", block: playBlock }));
 
+// Keep the mirror's lazy import URL valid even for cached copies of the router.
+// A speculative import must have no side effects. Only mounting the old route
+// should hand navigation back to the Worker.
+const mirror = path.join(SITE, "_ext/framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU");
+const legacyStudy = path.join(mirror, "jFDzg-Fq9D8SbFZq_IRIC-M9TBUP4nfs0oE7GAAyVUI.CNGMHY0j.mjs");
+if (fs.existsSync(legacyStudy)) {
+  fs.writeFileSync(legacyStudy, `export const queryParamNames = [];
+export default function LegacyStudy(props) {
+  if (typeof window !== "undefined") {
+    if (window.openPortfolioStudy) window.openPortfolioStudy(props.pathVariables?.KVCXsWDZS);
+    else location.replace("/case-study");
+  }
+  return null;
+}
+`);
+}
+const caseLinks = read("public/case-links.js");
+const linkVersion = crypto.createHash("sha1").update(caseLinks).digest("hex").slice(0, 8);
+write("case-links.js", caseLinks);
+const caseGuard = `<!--hk:links--><script src="/case-links.js?v=${linkVersion}"></script><!--/hk:links-->`;
+
 // Apply the same browser theme to standalone pages and generated entries.
 for (const dir of [SITE, path.join(SITE, "blog"), path.join(SITE, "case-study")]) {
   for (const file of fs.readdirSync(dir).filter(name => name.endsWith(".html"))) {
@@ -566,6 +587,13 @@ for (const dir of [SITE, path.join(SITE, "blog"), path.join(SITE, "case-study")]
         .replace(' media="(prefers-color-scheme: light)"', "");
     if (!light.includes('name="color-scheme"')) {
       light = light.replace("<head>", '<head>\n<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>');
+    }
+    if (light.includes("data-framer-bundle=")) {
+      light = light.replace(/<!--hk:links-->[\s\S]*?<!--\/hk:links-->/g, "")
+        .replace("</head>", caseGuard + "</head>")
+        // Let the gallery and section links handle their own clicks.
+        .replace('if(!a)return;const u=new URL(a.getAttribute("href")',
+          'if(!a||a.closest(".hk-shots,[data-cnav]"))return;const u=new URL(a.getAttribute("href")');
     }
     if (light !== html) fs.writeFileSync(dest, light);
   }
