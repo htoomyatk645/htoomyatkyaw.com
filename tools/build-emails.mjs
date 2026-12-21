@@ -60,7 +60,7 @@ body{width:600px;height:190px;background:${tint};background-image:linear-gradien
 }
 await browser.close();
 // The gallery shows the portrait from a data URI too (it cannot load other sites).
-banners.__portrait = "data:image/png;base64," + fs.readFileSync("site/brand/portrait-mark.png?v=2").toString("base64");
+banners.__portrait = "data:image/png;base64," + fs.readFileSync("site/brand/portrait-mark.png").toString("base64");
 
 // ---------------------------------------------------------------- one email
 function html(t) {
