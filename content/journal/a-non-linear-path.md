@@ -6,6 +6,10 @@ summary: From the New York State Senate to a hospital operating room, an RNA res
 ---
 Looking back at the experiences that have shaped my life thus far, I find it difficult to identify a single direction that connects them all. I began by working in public service at the New York State Senate, later entered the medical field as an anesthesia technician at Albany Medical Center, explored scientific research at the RNA Institute, and eventually found myself co-founding a technology startup while pursuing my undergraduate education at Tufts University.
 
+:::anim /media/journal/a-non-linear-path.html 16:9
+Four stops, one route: the Senate, the OR, the RNA lab, and Briefly.
+:::
+
 At first glance, these experiences may appear disconnected, perhaps even indicative of someone who has struggled to settle on a particular ambition. For a long time, I viewed them as separate chapters, each representing a different interest or possible future. However, I have come to realize that the value of these experiences lies not necessarily in their relationship to a particular career, but in the lessons they taught me about discipline, responsibility, perseverance, and the people whose lives our work ultimately affects.
 
 I have learned that personal growth rarely follows a perfectly defined trajectory. Sometimes, the experiences that appear least relevant to our immediate goals become the ones that prepare us most meaningfully for what comes next.

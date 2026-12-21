@@ -59,6 +59,10 @@ function inline(s) {
 
 // Returns a list of parts: { html } for prose, or { block } for a full-width
 // block (canvas, video) that a case study places outside the text column.
+// Screens with placeholder podcast covers (Briefly builds and the app tour):
+// mark them so hk.js can label them as placeholder content.
+const ph = (html) => html.replace(/<img\b[^>]*>/g, (tag) => /src="\/media\/(?:briefly|tour)\/(?!mobbin-)/.test(tag) ? tag.replace("<img", "<img data-ph") : tag);
+
 function markdown(src) {
   const lines = src.replace(/\r/g, "").split("\n");
   const parts = [];
@@ -77,6 +81,7 @@ function markdown(src) {
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
       else if (name === "lab") { flush(); parts.push({ block: lab(inner, arg) }); }
+      else if (name === "anim") { flush(); parts.push({ block: anim(arg, inner) }); }
       else if (name === "video" || name === "image") { flush(); parts.push({ block: framed(name, arg, inner) }); }
       else html += `<div class="hk-note c-${{ note: "yellow", decision: "cyan", learned: "green" }[name] || "yellow"}" data-label="${esc(arg || name)}">${markdown(inner.join("\n")).map((p) => p.html).join("")}</div>`;
       continue;
@@ -112,7 +117,11 @@ function markdown(src) {
 }
 
 const HANDLES = '<i class="hk-h"></i><i class="hk-h"></i><i class="hk-h"></i><i class="hk-h"></i>';
-const media = (src, alt) => /\.(mp4|webm|mov)$/i.test(src)
+// A .html src is a coded animation, shown in a frame that ignores the pointer so
+// the board still pans and zooms over it.
+const media = (src, alt) => /\.html$/i.test(src)
+  ? `<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(alt)}" loading="lazy" tabindex="-1" scrolling="no"></iframe>`
+  : /\.(mp4|webm|mov)$/i.test(src)
   ? `<video src="${esc(src)}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
   : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
 
@@ -123,6 +132,15 @@ function framed(kind, src, inner) {
   const caption = inner.join(" ").trim();
   const tag = kind === "video" ? `<video src="${esc(src)}" controls muted loop playsinline preload="metadata"></video>` : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
   return `<figure class="hk-framed" data-rise>${HANDLES}${tag}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::anim /media/journal/x.html 16:9      A coded animation (its own small HTML
+// Caption text                               page) in a frame of that shape.
+// :::
+function anim(arg, inner) {
+  const [src, ratio = "16:9"] = arg.trim().split(/\s+/);
+  const caption = inner.join(" ").trim();
+  return `<figure class="hk-framed hk-anim-fig" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy" tabindex="-1" scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::thread            A text-message thread that plays as it scrolls into view.
@@ -274,7 +292,7 @@ posts.forEach((p, i) => {
   const block = `<div class="hk">${draftBar(p)}<div class="hk-progress" data-progress></div>
 <article class="hk-post">
 <header class="hk-post-side" data-rise><a class="hk-back" href="/blog"><i>←</i> Journal</a><span class="hk-date">${fmtDate(p.date)}</span><span class="hk-tag c-${cat.color}">${esc(cat.name)}</span><h1>${esc(p.title)}</h1>${p.deck ? `<p class="hk-deck">${esc(p.deck)}</p>` : ""}<span class="hk-label">Summary</span><p class="hk-summary">${esc(p.summary)}</p><span class="hk-mono">${minutes(p.body)} min read</span></header>
-<div class="hk-post-body" data-article data-rise style="--i:1"><div class="hk-prose">${markdown(p.body).map((x) => x.html || x.block).join("")}</div></div>
+<div class="hk-post-body" data-article data-rise style="--i:1"><div class="hk-prose">${ph(markdown(p.body).map((x) => x.html || x.block).join(""))}</div></div>
 </article>
 ${others.length ? `<aside class="hk-more"><p class="hk-hand hk-more-h" data-rise><span>other articles</span></p><ol class="hk-posts">${others.map(card).join("")}</ol></aside>` : ""}</div>`;
   write(`blog/${p.slug}.html`, page(blogShell, {
@@ -288,12 +306,13 @@ prune("blog", posts.map((p) => p.slug));
 const caseShell = shell("case-study.html");
 const cases = load("case-studies");
 const metaColors = ["yellow", "pink", "green", "cyan"];
+const IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>';
 for (const c of cases) {
-  const meta = ["role", "timeline", "team", "platform"].filter((k) => c[k]);
-  const body = markdown(c.body).map((x) => x.html ? `<div class="hk-prose" data-rise>${x.html}</div>` : x.block).join("\n");
+  const meta = ["role", "timeline", "team", "platform", "industry"].filter((k) => c[k]);
+  const body = ph(markdown(c.body).map((x) => x.html ? `<div class="hk-prose" data-rise>${x.html}</div>` : x.block).join("\n"));
   const block = `<article class="hk hk-case">${draftBar(c)}
-<header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p></div>
-<dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
+<header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
+<dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
 <div class="hk-case-body">${body}</div></article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",
@@ -344,6 +363,7 @@ const bookBlock = `<div class="hk-book" id="book" data-book>
 <div class="hk-bk-done" data-done hidden><span class="hk-hand">${esc(bk.doneTitle)}</span><p class="hk-bk-sum" data-done-sum></p><p>${esc(bk.doneText)}</p></div>
 </div><noscript><p>Booking needs JavaScript. You can use the form above instead.</p></noscript></div>`;
 const contactBlock = `<section class="hk hk-contact" data-contact>
+<div class="hk-ct-row" data-rise><p class="hk-hand">${esc(ct.emailTitle)}</p><div class="hk-ct-mail">${ct.emails.map((m) => `<div class="hk-mail c-${m.color}"><span class="hk-mono">${esc(m.label)}</span><a href="mailto:${esc(m.address)}">${esc(m.address)}</a><button type="button" data-copy="${esc(m.address)}" aria-label="Copy ${esc(m.address)}">Copy</button></div>`).join("")}</div></div>
 <div class="hk-ct-row" data-rise><p class="hk-hand">${esc(ct.startersTitle)}</p><div class="hk-ct-chips">${ct.starters.map((c) => c.href
     ? `<a class="hk-chip c-${c.color}" href="${esc(c.href)}">${esc(c.label)} <i>→</i></a>`
     : `<button type="button" class="hk-chip c-${c.color}" data-starter="${esc(c.text)}">${esc(c.label)}</button>`).join("")}</div></div>

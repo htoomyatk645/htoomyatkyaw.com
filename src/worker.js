@@ -61,14 +61,21 @@ export default {
     // Serve one if it exists. Otherwise the four template case-study slugs
     // (still linked from the cards) go to their standalone write-ups, and any
     // other slug goes back to its index page.
+    // Framer writes nav links as "./case-study", which resolve under the
+    // current folder on a journal post or case study (/blog/case-study).
+    // Send those to the top-level page instead of the index's fallback.
+    const nested = url.pathname.match(/^\/(?:case-study|blog)\/(about|blog|case-study|services|contact|play-ground)\/?$/);
+    if (nested) return Response.redirect(`${url.origin}/${nested[1]}`, 301);
+
     const detail = url.pathname.match(/^\/(case-study|blog)\/([^/]+)\/?$/);
     if (detail) {
       const page = await env.ASSETS.fetch(request);
       if (page.status !== 404) return page;
       const live = {
-        "north-light": `${url.origin}/under-the-hood`,
-        stylebook: `${url.origin}/the-briefly-look`,
-        "meridian-health": "https://briefly.briefa.net",
+        "north-light": `${url.origin}/case-study/bionic-redr`,
+        stylebook: `${url.origin}/case-study/recursion`,
+        homestead: `${url.origin}/case-study/rekursio`,
+        "meridian-health": `${url.origin}/case-study/briefly`,
       }[detail[1] === "case-study" ? detail[2] : ""];
       return Response.redirect(live || `${url.origin}/${detail[1]}`, 302);
     }

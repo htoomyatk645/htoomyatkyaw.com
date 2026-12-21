@@ -6,6 +6,10 @@ summary: I approach building Briefly through the Islamic principles of commerce,
 ---
 I've always been fascinated by how successful entrepreneurs build and sustain their companies. I enjoy studying their decisions, understanding their strategies, and learning what distinguishes businesses that endure from those that eventually disappear. Yet, the more I learn about entrepreneurship, the more I find myself returning to principles that have existed long before the modern idea of a startup. In Islam, commerce is not simply a means of generating wealth, but also a responsibility that demands integrity, fairness, and respect for those involved.
 
+:::anim /media/journal/trade-as-a-relationship.html 16:9
+Honest dealing, fair value, mutual consent: the trade settles level.
+:::
+
 As I continue building Briefly, I want these principles to serve as the foundation of how we operate. In particular, three Islamic values have influenced the way I approach entrepreneurship: honest dealing, fair value, and mutual consent. Although each addresses a different aspect of commerce, together they reflect a broader philosophy that I believe every business should aspire to uphold. A successful transaction should not merely produce an exchange of money or services; it should establish a relationship built on trust and mutual benefit.
 
 ## Honest Dealing

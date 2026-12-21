@@ -6,6 +6,10 @@ summary: Not every code ends with "we saved a life." The first time I saw a pati
 ---
 The first time I saw someone die in the OR, it changed how I see medicine.
 
+:::anim /media/journal/my-first-loss-in-the-or.html 16:9
+
+:::
+
 It was a normal shift until an alert went off: code blue. My mentor and I ran to the scene, but other techs had already arrived. Instead of heading back, my mentor told me to stay in case an extra pair of hands was needed.
 
 The patient had just had surgery and was supposed to go home later that day. On the way back from the restroom, they fell and went into distress. In a blur, the team started CPR and called for the trauma room to be prepared. Off to the side, a family member was crying, "They were fine just a minute ago," their voice breaking. That moment showed me another side of medicine: the raw pain of families, and the love that keeps their hope alive.

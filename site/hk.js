@@ -719,3 +719,29 @@
     show(resume, false);
   }
 })();
+
+/* Contact: copy an email address */
+(function () {
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]");
+    if (!b) return;
+    var v = b.getAttribute("data-copy");
+    var done = function () { var t = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = t; }, 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(v).then(done, function () { fallback(); });
+    else fallback();
+    function fallback() { var a = document.createElement("textarea"); a.value = v; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } finally { a.remove(); } }
+  });
+})();
+
+// Screens with placeholder podcast covers get a small label.
+(function () {
+  document.querySelectorAll("img[data-ph]").forEach(function (img) {
+    var box = img.parentElement;
+    if (!box || box.querySelector(".hk-ph-note")) return;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    var n = document.createElement("span");
+    n.className = "hk-ph-note";
+    n.textContent = "Placeholder show covers and text. Not real in-app content.";
+    box.appendChild(n);
+  });
+})();

@@ -147,8 +147,8 @@ save(crop("IMG_4383.jpg", (1269, 1270), 0.40, 0.50, 0.56), "BpemFTgeHqmOEbavaTet
 # Case study card covers (3:2, shown cover-cropped at several aspects, so the
 # subject sits in the middle).
 save(logo_card("briefly-dark.png", (2400, 1603), 0.46), "veyOMFLFvf4bfZJKXrpyPNzQWiw.jpg")  # Briefly: All Things Podcasts
-save(fit_card("briefly/app-icon-tags.png", 0.88), "Hp4sdb6mgJqCAExV0ytS7gljgkA.jpg")  # The Briefly Look
-save(fan_card("briefly/seven-slides-fan.png"), "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg")  # Seven Slides a Day: three example slides
+save(Image.open(ROOT / "brand/recursion/cover.png").convert("RGB"), "Hp4sdb6mgJqCAExV0ytS7gljgkA.jpg")  # Recursion: centred app icon (card 02; brand/recursion/cover.html renders it)
+save(Image.open(ROOT / "brand/rekursio/cover.png").convert("RGB"), "lRamgmULf2QHd5nO7cNT2LpLR5M.jpg")  # Rekursio: the emblem on Ghost White (card 03, was Seven Slides a Day)
 save(bleed_card("bionic-redr/cover.webp"), "77vnsoqQ0X6oMVSzYgh7nMkdh0.jpg")  # Bionic Redr (Under the Hood)
 
 # "my app" polaroid on the home page: the Briefly app screenshot, full height
@@ -165,6 +165,7 @@ for src, fx, fy, name in [
     ("IMG_5462.jpg", 0.50, 0.58, "GeBUV4VcRCbGk0YtC0xD3Hts4.png"),    # first draft, don't judge
     ("preview-4.jpg", 0.52, 0.60, "htQBJ0hwpd8OwRHUnkgEDJuVDo.png"),  # on the green line, thinking
     ("IMG_3145.jpg", 0.58, 0.62, "HTUAceLZFBiFgG7xm5wwwQXQM.png"),    # flower!
+    ("hbs-volunteer.jpg", 0.48, 0.36, "HbsVolunteerMibc2026.png"),     # volunteering, Muslims in Business Conference @HBS
 ]:
     save(crop(src, (1200, 1200), fx, fy, 1.0), name)
 
@@ -182,8 +183,8 @@ def round_icon(im, size):
     return big.resize((size, size), Image.LANCZOS)
 
 
-face = crop("icon-portrait.jpg", (1024, 1024), 0.42, 0.49, 0.46)
-save(round_icon(face, 256), "site/brand/portrait-mark.png")  # nav, top left
+face = crop("icon-portrait.jpg", (1024, 1024), 0.54, 0.43, 0.42)
+save(round_icon(face, 256), "site/brand/portrait-mark.png?v=2")  # nav, top left
 save(round_icon(face, 64), "wjwqrOUY5j7XeCzEQHXDiOX9dE.png")  # favicon
 save(round_icon(face, 64), "site/_ext/framerusercontent.com/assets/wjwqrOUY5j7XeCzEQHXDiOX9dE.png")  # same, as the JS references it
 save(round_icon(face, 64), "site/brand/favicon-dark.png")  # favicon, dark mode

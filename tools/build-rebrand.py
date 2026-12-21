@@ -38,7 +38,7 @@ rep(OLD_STYLE, f"<style>{BASE_CSS}{BLOG_CSS}</style>", BLOG)
 rep(OLD_STYLE, f"<style>{BASE_CSS}</style>")
 rep('<link href="/_ext/framerusercontent.com/images/wjwqrOUY5j7XeCzEQHXDiOX9dE.png" rel="icon" media="(prefers-color-scheme: dark)">',
     '<link href="/brand/favicon-dark.png" rel="icon" media="(prefers-color-scheme: dark)">')
-NEW_LOGO = '<svg width="100%" height="100%" viewBox="0 0 50 25" xmlns="http://www.w3.org/2000/svg"><image href="/brand/portrait-mark.png" x="12.5" y="0" width="25" height="25"/></svg>'
+NEW_LOGO = '<svg width="100%" height="100%" viewBox="0 0 50 25" xmlns="http://www.w3.org/2000/svg"><image href="/brand/portrait-mark.png?v=2" x="12.5" y="0" width="25" height="25"/></svg>'
 rep(open(f"{S}/logo_js.txt").read(), NEW_LOGO)
 rep(open(f"{S}/logo_html.txt").read(), NEW_LOGO)
 
@@ -98,28 +98,28 @@ rep("Open to contract work, full-time roles, and interesting conversations about
 rep("COntact me", "Contact me")
 
 # ---------------------------------------------------------------- home
-rep("Currently at Meridian Health", "Co-founder at Briefly")
-rep("Previously at Searchless AI", "Leading UI/UX, Product design, and Strategy")
-rep("Available for thoughtful projects", "Launched October 2026")
+rep("Currently at Meridian Health", "Tufts '29, Cognitive & Brain Science")
+rep("Previously at Searchless AI", "Co-founder and product designer of Briefly")
+rep("Available for thoughtful projects", "Open to design + research internships")
 rep("I design ", "I'm building ", ["site/index.html"])
 rep("`I design", "`I'm building", HOME[1:])
 rep("outstanding digital products", "a better way to listen")
-rep("Product designer", "Cognitive Science centered builder & designer")
+rep("Product designer", "Product design, UX research, neurotech")
 rep("Chicago, IL", "Boston, MA")
 rep("what's up", "wassup")
 rep("my workspace", "my app")
 rep("I'm Bejaman", "I'm Htoo a.k.a Zaid,", HOME)
-rep("a product designer in Chicago who gets excited", "founder, operator, and a lifelong student who gets excited", HOME)
-rep("about making complicated things simple", "about making consumer products easy to use and scaling them worldwide", HOME)
+rep("a product designer in Chicago who gets excited", "a Tufts student, Briefly co-founder, and research assistant in the HRI & Trustworthy AI Lab who gets excited", HOME)
+rep("about making complicated things simple", "about designing products around how attention and memory actually work", HOME)
 rep("Interaction Design", "Product Interaction Design", HOME)
-rep("Motion Design", "Scaling 🌏", HOME)
+rep("Motion Design", "Brand Systems", HOME)
 rep("This is a showcase of what happens when curiosity drives the process.", "Here's a sneak peek of the surface level behind the scenes")
 
 # ---------------------------------------------------------------- about
-rep("a product designer in Chicago who gets excited", "a first-generation QuestBridge Scholar studying Cognitive and Brain Science and Computer Science at Tufts, who gets excited", ABOUT)
+rep("a product designer in Chicago who gets excited", "a first-generation QuestBridge Scholar studying Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, who gets excited", ABOUT)
 rep("about making complicated things simple", "about neurotechnology and consumer products built around the mind", ABOUT)
 rep("I spend my days designing for healthcare platforms, booking systems, and other products where 'just figure it out' isn't an option. The people using these tools are busy, stressed, and have actual work to do. My job is to get out of their way.",
-    "I study Cognitive and Brain Science alongside Computer Science at Tufts, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life.")
+    "I major in Cognitive and Brain Science at Tufts, with minors in Computer Science and Legal Studies, an interdisciplinary path that combines neuroscience, computer science, and philosophy to study the mind. I'm drawn to neuroscience research for its rigor, to tech policy for its role in protecting human rights, and to consumer neurotechnology and wearables that bring the science into everyday life.")
 rep("I've worked on teams of two and teams of twenty. I've had access to endless user research and I've had to make educated guesses with limited data. I've worked within strict component libraries and I've built design systems from scratch. What stays consistent is asking good questions, collaborating with people who know more than me, and shipping things that actually help",
     "I'm the co-founder of Briefly, a short-form, audio-only podcast app. I lead product UI/UX design, organic marketing, and day-to-day operations with a team of three, and I direct AI coding agents and review their code, so I stay close to how an idea becomes a product.")
 rep("Currently, I'm at Meridian Health working on experiences for mental health clinicians and administrators. Before that, I spent almost two years at StyleBook helping salons manage their businesses (and discovering that stylists have very strong opinions about scheduling interfaces, which I deeply respect). ",
@@ -152,7 +152,7 @@ rep("A dive into my work", "This is my approach to Briefly", ABOUT, near="framer
 TL = [
     ("Meridian Health", "Briefly Apps Inc.", "Sep 2025 - Current", "Mar 2026 - Present",
      "Designing across scheduling, case management, treatment planning, and clinical documentation for mental health practices. The challenge is balancing what clinicians need with what administrators need—often very different things—while keeping everything HIPAA-compliant and actually usable. ",
-     "Co-Founder & Member of Technical Staff. Co-founded a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. I co-built the AI pipeline and recommendation engine, lead product and UI/UX design, and grew our social presence organically to 2,700 followers and 1.5M+ views. "),
+     "Co-Founder & Member of Technical Staff. Co-founded a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. I co-built the AI pipeline and recommendation engine, lead product and UI/UX design, and ran user research with 50 beta testers, and grew our social presence organically to 2,600+ followers and about 1.5M views. "),
     ("StyleBook", "Tufts HRI Lab", "Mar 2024 - aug 2025", "Sep 2026 - Present",
      "Redesigned everything from appointment booking to inventory management for a salon management platform. Worked directly with salon owners and stylists to understand their workflows, then rebuilt features to match how they actually work instead of how we thought they worked.",
      "Paid Research Assistant in the Human-Robot Interaction & Trustworthy AI Lab. I recruit participants, support IRB-compliant HRI studies, and analyze trust and usability data in R with ggplot2."),
@@ -223,7 +223,7 @@ FAQ = [("Does Bejaman design websites, or only digital products?", "How much doe
         "Product design, UI/UX redesigns, and consulting on app and product development, mostly for consumer apps."),
        ("What does the Product Design process look like?", "What have you built yourself?"),
        ("Four pillars: User Research to find the real problem, Interaction Design to shape the flow, Prototyping to test ideas fast, and Motion Design to polish the experience. Meridian Health and StyleBook are good examples of this in action.",
-        "Briefly, a short-form, audio-only podcast app I co-founded. It launched on the iOS App Store in October 2026 and works with CarPlay."),
+        "Briefly, a short-form, audio-only podcast app I co-founded. It launched on the App Store on December 9, 2026 and works with CarPlay."),
        ("What does Creative Direction mean here?", "Is the college admissions help really free?"),
        ("It's guiding the overall visual identity, tone, and experience across a project, making sure every design decision (color, motion, storytelling) stays consistent and serves the client's business goals.",
         "Yes. It is for first-generation, low-income students. Fill out the short survey on this page and I will do my best to help.")]
@@ -232,29 +232,34 @@ for o, n in FAQ: rep(o, n)
 # ---------------------------------------------------------------- case-study cards (HTML side; CMS edited by cms-edit.mjs)
 rep("dateStyle:`medium`,timeZone:`UTC`", "year:`numeric`,timeZone:`UTC`", DATE_MODULES)
 for o in ["Mar 19, 2026", "Mar 2, 2026", "Jan 2, 2025"]: rep(f">{o}<", ">2026<", CARDS_HTML)
-CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "The Briefly Look"), ("Homestead", "Seven Slides a Day"), ("North Light",  "Bionic Redr"),
+CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "Recursion"), ("Homestead", "Rekursio"), ("North Light",  "Bionic Redr"),
              ("When therapists spend less time clicking, they have more time for patients.", "Podcasts briefs that stay audio."),
-             ("From 'I hate this system' to 'Can we show other salons?", "Dark, minimal, and quiet enough to let the voice lead."),
-             ("Helping first-time homebuyers actually understand what they're looking at.", "How a small team builds an audience on Instagram, one carousel at a time."),
+             ("From 'I hate this system' to 'Can we show other salons?", "A study app I'm designing for students. Send your lecture slides to Claude, get flashcards and diagrams back, and review them on a spaced repetition schedule across iPhone, iPad and Mac."),
+             ("Helping first-time homebuyers actually understand what they're looking at.", "My own venture in healthcare operations, in inception. Hospital teams lose time every shift looking for equipment they already own. More info coming soon."),
              ("Getting seven stakeholders to agree on what they're actually building.", "A Chrome extension that makes any web page easier to read, on device.")]
 for o, n in CARD_TEXT: rep(o, n, CARDS_HTML + ["searchIndex"])
-for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Brand"), ("Transformation", "UI/UX"), ("Proptech", "Content"), ("0 -&gt; 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI"), ("Product Designer", "Co-founder")]:
+for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Product"), ("Transformation", "Brand"), ("Proptech", "Venture"), ("0 -&gt; 1", "Brand"), ("Strategy", "Engineering"), ("Enterprise", "AI"), ("Product Designer", "Co-founder")]:
     rep(f">{o}<", f">{n}<", CARDS_HTML)
 
 # The page's embedded "handover" data (what the client hydrates from) holds the
 # same CMS values as quoted JSON strings.
 for o in ["2026-03-19T00:00:00.000Z", "2026-03-02T00:00:00.000Z", "2025-01-02T00:00:00.000Z"]:
     rep(f'"{o}"', '"2026-05-01T00:00:00.000Z"', CARDS_HTML)
-for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Brand"), ("Transformation", "UI/UX"), ("Proptech", "Content"), ("0 -> 1", "Growth"), ("Strategy", "Engineering"), ("Enterprise", "AI")]:
+for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Product"), ("Transformation", "Brand"), ("Proptech", "Venture"), ("0 -> 1", "Brand"), ("Strategy", "Engineering"), ("Enterprise", "AI")]:
     rep(f'"{o}"', f'"{n}"', CARDS_HTML)
 
 rep("random shot", "on my way to reply", ["site/contact.html", "BtP3pvF_fYTo_Pg8rSB-HB_aaFqbK-TxzQyB0k7Exy4"])
+rep("tiny moment!", "Tufts Fall'25 Hackathon Winner", ["site/contact.html", "BtP3pvF_fYTo_Pg8rSB-HB_aaFqbK-TxzQyB0k7Exy4"])
 
 # ---------------------------------------------------------------- playground
 for o, n in [("nothing big, still feels nice", "Picture Before Getting Promoted"), ("Brain’s messy, but it’s okay", "Tabling to Cure Bone Cancer"), 
              ("Good weather", "Thank You!"), ("Random shot", "random shot"), ("Tiny moments", "First Time Training with a Former UFC Fighter"),
              ("Not sure what I’m doing", "Muslims in Business Conference"), ("bus bus bus", "at the Pakistan conference @ HBS"), ("flower!", "First Day Working in the OR at 17")]:
     rep(o, n)
+
+# Playground: one more photo (HBS conference, 2026) and a briefcase sticker for it.
+rep("noteText:`First Day Working in the OR at 17`,size:300}]", 'noteText:`First Day Working in the OR at 17`,size:300},{fontFamily:`Just me again down here`,fontSize:32,gap:-20,id:`hkMIBC26a`,image:`/_v2/framerusercontent.com/images/HbsVolunteerMibc2026.png`,link:``,linkNewTab:!1,noteBg:`var(--token-cd9da077-16e0-46f3-9a80-6bf4c2a79928, rgb(245, 221, 161))`,noteColor:`var(--token-4f4ed186-9023-4858-830a-5202d69249c1, rgb(17, 18, 18))`,notePosition:`bottom`,noteText:`Volunteering at the 2nd annual Muslims in Business Conference @HBS`,size:320}]')
+rep("imageDefault:`/_v2/framerusercontent.com/images/JUnMqT8Qvgy4qXyHMyMFixluE.svg`,size:100}]", 'imageDefault:`/_v2/framerusercontent.com/images/JUnMqT8Qvgy4qXyHMyMFixluE.svg`,size:100},{hoverEnabled:!0,id:`hkMIBC26d`,imageDefault:`/_v2/framerusercontent.com/images/HbsBriefcaseSticker.svg`,size:110}]')
 
 # Playground's tab title (all pages share one metadata function).
 rep("title:`Htoo Myat Kyaw | Co-founder of Briefly`}}",
@@ -292,10 +297,13 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # Backstop: if the page router still tries to show one of those routes (for a
 # tap that slipped past the click handler), load the real destination instead
 # of rendering the template page client-side.
+# SOON matches every in-site path, so each link does a full page load. Framer's client
+# router rebuilds pages from its original data, which brings back template photos
+# and leftover playground widgets.
 SITE_JS = r"""(()=>{
-const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
-const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/the-briefly-look","/case-study/meridian-health":"https://briefly.briefa.net"};
-const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://briefly.briefa.net",FRAMEWORK="/making-of-briefly";
+const SOON=/^\//;
+const LIVE={"/case-study/north-light":"/case-study/bionic-redr","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/rekursio","/case-study/meridian-health":"/case-study/briefly"};
+const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://getbriefly.co",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};
 const copy=v=>(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=v;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}finally{a.remove()}});
@@ -311,16 +319,18 @@ document.addEventListener("click",e=>{
   if(tg.closest(".framer-119y192-container")){e.preventDefault();e.stopImmediatePropagation();copy(EMAIL).then(()=>note("Email Copied"));return}
   if(tg.closest(".framer-1yzdk2p-container")){e.preventDefault();e.stopImmediatePropagation();open(BRIEFLY);return}
   const a=tg.closest("a[href]");if(!a)return;
-  const u=new URL(a.getAttribute("href"),location.href);
+  const u=new URL(a.getAttribute("href").replace(/^\.\//,"/"),location.href);
   if(u.origin!==location.origin||!SOON.test(u.pathname))return;
   e.preventDefault();e.stopImmediatePropagation();
   const to=target(u);if(to)return open(to);
   if(same(u)&&!u.hash){scrollTo({top:0,behavior:"smooth"});return}
   location.assign(u.href);
 },true);
-const relabel=()=>document.querySelectorAll('a[href$="case-study/meridian-health"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project","View Product")});
+const LABEL={"meridian-health":"Read Case Study","stylebook":"View Case Study","homestead":"View Case Study","north-light":"View Case Study"};
+const relabel=()=>Object.entries(LABEL).forEach(([s,l])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project",l)}));
 const swap=(el,a,b)=>{const w=document.createTreeWalker(el,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()===a)n.nodeValue=n.nodeValue.replace(a,b)};
-const framework=()=>document.querySelectorAll('a[href$="case-study/stylebook"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c)return;if(c.nextElementSibling&&c.nextElementSibling.dataset.framework)return;const n=c.cloneNode(true);n.dataset.framework="1";const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",FRAMEWORK);l.removeAttribute("target");swap(n,"View Project","View My Framework");c.after(n)});
+const PRODUCT={"meridian-health":"https://getbriefly.co","stylebook":"https://recursionapp.us","north-light":"https://chromewebstore.google.com/detail/bionic-redr-%E2%80%94-reading-ass/okhpoldfgbbeglanikobjioaobmgkebm"};
+const product=()=>Object.entries(PRODUCT).forEach(([s,h])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c||c.dataset.hkp)return;c.dataset.hkp="1";const n=c.cloneNode(true);n.dataset.hkp="1";n.classList.add("hk-product");const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",h);l.setAttribute("target","_blank");l.setAttribute("rel","noopener");swap(n,"View Project","View Product");swap(n,LABEL[s],"View Product");const row=document.createElement("div");row.className="hk-links";row.style.cssText="display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px";c.before(row);row.append(c,n)}));
 const RESUME="/Htoo_Myat_Kyaw_Resume.pdf",LINKEDIN="https://www.linkedin.com/in/htoo-myat-kyaw-ny/";
 let top;
 const topbar=()=>{
@@ -332,7 +342,8 @@ const topbar=()=>{
   top.style.right=Math.round(innerWidth-r.left+12)+"px";top.style.top=Math.round(r.top+(r.height-32)/2)+"px";top.classList.add("on");
 };
 const pill=()=>{const w=document.querySelector(".framer-1ukjnmv"),p=document.querySelector(".framer-rmz83s");if(!w||!p)return;const r=w.getBoundingClientRect();p.classList.toggle("hk-away",r.bottom<innerHeight-40||r.top>innerHeight*.6)};
-const patch=()=>{relabel();framework();topbar();pill()};
+const fit=()=>document.querySelectorAll(".framer-zqpo5p").forEach(z=>{const t=z.querySelector(".framer-tf09wj"),h=t&&t.querySelector("h3");if(!h)return;h.style.fontSize="";h.style.lineHeight="";const cs=getComputedStyle(z),tc=getComputedStyle(t),ch=z.querySelector(".framer-jethw"),cb=ch&&ch.firstElementChild?ch.firstElementChild.offsetHeight+32:0;const avail=z.clientHeight-parseFloat(cs.paddingTop)-cb-8;const need=()=>[...t.children].reduce((a,c)=>a+c.offsetHeight,0)+(parseFloat(tc.rowGap)||0)*(t.children.length-1);let fs=parseFloat(getComputedStyle(h).fontSize);while(need()>avail&&fs>30){fs-=2;h.style.fontSize=fs+"px";h.style.lineHeight="1.05"}});
+const patch=()=>{product();relabel();topbar();pill();fit()};
 let pq=0;const soon=()=>{if(pq)return;pq=1;setTimeout(()=>{pq=0;patch()},150)};
 let sq=0;addEventListener("scroll",()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;pill()})},{passive:true});
 addEventListener("resize",soon);
@@ -371,11 +382,11 @@ rep("Bejaman", "Htoo Myat Kyaw")
 # New URLs for the icons and the share image so browsers and link-preview
 # caches (iMessage, LinkedIn, Slack...) pick up the portrait versions.
 for f in ["fLhqLc1Zfa1vomoVNhwjalzo.jpg", "wjwqrOUY5j7XeCzEQHXDiOX9dE.png", "ZMWEi8bXq0UHyMgEUcSAtJsVRKg.jpg", "/brand/favicon-dark.png"]:
-    rep(f, f + "?v=portrait")
+    rep(f, f + "?v=portrait2")
 rep("/_ext/", ASSET_PREFIX)
 
 cfg = {"profile": {"name": "Htoo Myat Kyaw", "role": "Co-founder of Briefly (UI/UX, product design, strategy)",
-                   "school": "Tufts University, Cognitive Brain Science + Computer Science", "contact_form_inbox": "htoo.m.kyaw645@gmail.com",
+                   "school": "Tufts University, Cognitive and Brain Science (minors: Computer Science, Legal Studies)", "contact_form_inbox": "htoo.m.kyaw645@gmail.com",
                    "public_email": "Htoo.Kyaw@tufts.edu", "source": "Replacement copy: Briefly only (Oct 10, 2026)"},
        "replacements": R}
 json.dump(cfg, open("tools/rebrand.json", "w"), indent=2, ensure_ascii=False)

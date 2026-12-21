@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recursion splash, Cognitive Unfold</title>
+<!-- Recursion's v2 splash, coded from the Figma motion spec ("Cognitive Unfold"):
+     bands 0-650 / 90-740 / 180-830 ms, R 270-920 ms, mark settle 0.94 -> 1 over 950 ms,
+     wordmark 500-1300 ms (mask left to right, y +8 -> 0, blur 3 -> 0, tracking +1.5% -> -4.5%),
+     easing cubic-bezier(.16,1,.3,1). Here it loops so the case study can show it. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#1839A5}
+body{display:flex;align-items:center;justify-content:center}
+.stage{position:fixed;inset:0;background:linear-gradient(90deg,#1839A5 0%,#2859E8 50%,#67A2FF 100%);overflow:hidden}
+/* The lockup keeps its phone size (402 x 874 frame) and scales with the frame's height. */
+.lockup{position:absolute;left:50%;top:50%;width:402px;margin-left:-201px;margin-top:-88px;display:flex;flex-direction:column;align-items:center;transform-origin:50% 88px}
+.mark{width:110px;height:110px;animation:settle var(--T) infinite}
+.mark path{fill:#F8F9FC;stroke:#101B35;stroke-width:.9;transform-box:fill-box}
+.b{transform-origin:left center;animation:band var(--T) infinite}
+.b2{animation-name:band2}.b3{animation-name:band3}
+.r{transform-origin:left center;animation:rr var(--T) infinite}
+.word{margin-top:18px;font:600 40px/48px Inter,"SF Pro Display",system-ui,sans-serif;color:#F8F9FC;
+  white-space:nowrap;animation:word var(--T) infinite}
+:root{--T:3600ms;--e:cubic-bezier(.16,1,.3,1)}
+/* One loop = 3600 ms: 1300 ms unfold, hold, fade out, short rest. Percentages = ms / 36. */
+@keyframes settle{0%{transform:scale(.94);opacity:1;animation-timing-function:var(--e)}26.4%{transform:scale(1)}80%{opacity:1}88%,100%{opacity:0;transform:scale(1)}}
+@keyframes band{0%{opacity:0;transform:translateX(-15px) scaleX(.12);animation-timing-function:var(--e)}18.1%,100%{opacity:1;transform:none}}
+@keyframes band2{0%,2.5%{opacity:0;transform:translateX(-15px) scaleX(.12);animation-timing-function:var(--e)}20.6%,100%{opacity:1;transform:none}}
+@keyframes band3{0%,5%{opacity:0;transform:translateX(-15px) scaleX(.12);animation-timing-function:var(--e)}23.1%,100%{opacity:1;transform:none}}
+@keyframes rr{0%,7.5%{opacity:0;transform:translateX(-15px) scaleX(.12);animation-timing-function:var(--e)}25.6%,100%{opacity:1;transform:none}}
+@keyframes word{0%,13.9%{clip-path:inset(0 100% 0 0);transform:translateY(8px);filter:blur(3px);letter-spacing:.015em;animation-timing-function:var(--e)}
+  36.1%{clip-path:inset(0 0 0 0);transform:none;filter:blur(0);letter-spacing:-.045em}80%{opacity:1}88%,100%{opacity:0;clip-path:inset(0 0 0 0);letter-spacing:-.045em}}
+@media (prefers-reduced-motion:reduce){.mark,.b,.r,.word{animation:none}.word{letter-spacing:-.045em}}
+</style></head><body>
+<div class="stage">
+  <div class="lockup" id="s">
+    <svg class="mark" viewBox="0 0 128 128" aria-hidden="true">
+      <path class="b b1" d="M8 8 H36 C49 8 57 16 57 28 V29 H25 C15 29 8 22 8 8 Z"/>
+      <path class="b b2" d="M8 48 H36 C49 48 57 56 57 70 V71 H25 C15 71 8 63 8 48 Z"/>
+      <path class="b b3" d="M8 89 H36 C49 89 57 97 57 112 H25 C15 112 8 104 8 89 Z"/>
+      <path class="r" d="M57 29 H82 C102 29 115 42 115 57 C115 69 107 78 96 82 L119 116 H94 L73 89 H74 C62 89 57 82 57 70 H84 C92 70 98 65 98 58 C98 51 92 48 84 48 H75 C63 48 57 41 57 29 Z"/>
+    </svg>
+    <div class="word">Recursion</div>
+  </div>
+</div>
+<script>
+const s=document.getElementById("s");
+const fit=()=>{const k=Math.min(innerWidth/402,innerHeight/874)*(innerWidth>innerHeight?2:1);s.style.transform="scale("+k+")"};
+fit();addEventListener("resize",fit);
+</script>
+</body></html>

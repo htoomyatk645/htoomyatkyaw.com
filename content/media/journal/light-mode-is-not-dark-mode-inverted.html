@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dark and light themes where each colour keeps one job</title>
+<style>
+html,body{margin:0;height:100%;background:#F6F5F0;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+text{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:-.02em;fill:#111212}
+.sans{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+.th{animation:flip 8s infinite}.lt{animation-name:flip2}
+@keyframes flip{0%,40%{opacity:1}50%,90%{opacity:0}100%{opacity:1}}
+@keyframes flip2{0%,40%{opacity:0}50%,90%{opacity:1}100%{opacity:0}}
+.job{opacity:0;animation:job 8s infinite}.j2{animation-delay:.4s}.j3{animation-delay:.8s}
+@keyframes job{0%,5%{opacity:0;transform:translateX(-8px)}12%,95%{opacity:1;transform:none}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.lt{opacity:0}.job{opacity:1}}
+</style></head><body>
+<svg viewBox="0 0 800 450" role="img" aria-label="Dark and light themes where each colour keeps one job"><g class="th"><rect x="80" y="70" width="200" height="320" rx="24" fill="#0B0B0C" stroke="#111212" stroke-width="2"/><rect x="104" y="104" width="120" height="14" fill="#F2F2F2"/>
+<rect x="104" y="140" width="152" height="90" rx="8" fill="#1C1C1E"/><circle cx="130" cy="260" r="12" fill="#36C5F0"/><rect x="104" y="330" width="152" height="36" rx="18" fill="#FF6B5B"/><rect x="150" y="254" width="70" height="12" fill="#8E7CF0"/></g>
+<g class="th lt"><rect x="80" y="70" width="200" height="320" rx="24" fill="#FFFFFF" stroke="#111212" stroke-width="2"/><rect x="104" y="104" width="120" height="14" fill="#111212"/>
+<rect x="104" y="140" width="152" height="90" rx="8" fill="#F1EFEA"/><circle cx="130" cy="260" r="12" fill="#1597C4"/><rect x="104" y="330" width="152" height="36" rx="18" fill="#F0553F"/><rect x="150" y="254" width="70" height="12" fill="#6B57E0"/></g>
+<text x="180" y="420" text-anchor="middle">SAME JOBS, TUNED PER THEME</text>
+<g class="job j1"><rect x="360" y="110" width="40" height="40" fill="#FF6B5B" stroke="#111212" stroke-width="2"/><text x="420" y="136">CORAL  →  ACTIONS</text></g>
+<g class="job j2"><rect x="360" y="190" width="40" height="40" fill="#36C5F0" stroke="#111212" stroke-width="2"/><text x="420" y="216">CYAN   →  WHAT YOU FOLLOW</text></g>
+<g class="job j3"><rect x="360" y="270" width="40" height="40" fill="#8E7CF0" stroke="#111212" stroke-width="2"/><text x="420" y="296">PURPLE →  POINTS THE WAY</text></g>
+<text x="360" y="360" style="fill:#666">HEADINGS GET NO BRAND COLOUR.</text></svg>
+</body></html>

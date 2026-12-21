@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Something new arrives wrapped in something familiar</title>
+<style>
+html,body{margin:0;height:100%;background:#F6F5F0;overflow:hidden}
+svg{display:block;width:100%;height:100%}
+text{font-family:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:-.02em;fill:#111212}
+.sans{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+:root{--e:cubic-bezier(.16,1,.3,1)}
+.nw{transform-box:fill-box;transform-origin:center;animation:nw 7s var(--e) infinite}
+@keyframes nw{0%{transform:translate(-220px,0) rotate(-40deg)}35%,90%{transform:none}100%{transform:none}}
+.wr{stroke-dasharray:900;stroke-dashoffset:900;animation:wr 7s var(--e) infinite}
+@keyframes wr{0%,35%{stroke-dashoffset:900}65%,90%{stroke-dashoffset:0;fill-opacity:1}100%{stroke-dashoffset:0}}
+.wf{opacity:0;animation:wf 7s infinite}@keyframes wf{0%,55%{opacity:0}65%,92%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.nw{transform:none}.wr{stroke-dashoffset:0}.wf{opacity:1}}
+</style></head><body>
+<svg viewBox="0 0 800 450" role="img" aria-label="Something new arrives wrapped in something familiar"><g class="wf"><circle cx="400" cy="220" r="130" fill="#ECB22E"/></g>
+<circle class="wr" cx="400" cy="220" r="130" fill="none" stroke="#111212" stroke-width="4"/>
+<path class="nw" d="M400 160 l18 34 l40 -6 l-22 34 l26 30 l-40 4 l-6 40 l-28 -28 l-34 20 l4 -40 l-36 -18 l36 -18 l-8 -40 l34 20z" fill="#E01E5A" stroke="#111212" stroke-width="2"/>
+<text x="400" y="400" text-anchor="middle">THE NEW THING, INSIDE THE FAMILIAR ONE</text></svg>
+</body></html>

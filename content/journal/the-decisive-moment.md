@@ -6,6 +6,10 @@ summary: What Henri Cartier-Bresson's photography taught me about seeing opportu
 ---
 I've been thinking about Henri Cartier-Bresson, and about the idea that the best founders don't predict the future. They learn to see it coming.
 
+:::anim /media/journal/the-decisive-moment.html 16:9
+The shutter fires the moment the figure lands on the grid.
+:::
+
 Cartier-Bresson believed great photography had nothing to do with fast hands. It came from understanding a scene well enough to know what was about to happen. I think the same is true of starting companies. The founders who move fastest rarely win. The ones who see earliest do.
 
 He said taking a photograph meant putting your head, your eye and your heart on the same axis. Not technical skill, not speed, but alignment. I keep coming back to that when I think about what separates founders who see opportunities from founders who only react to them.
