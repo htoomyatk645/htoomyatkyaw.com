@@ -1,0 +1,63 @@
+/* Direction B, The Folders: the project-card folder from the home page becomes the
+   whole navigation. A drawer of eleven folders; open one and its sheets slide out. */
+body{overflow-x:clip}
+.drawer-v{position:relative;min-height:100svh;padding:calc(var(--bar) + 26px) 0 0;display:flex;flex-direction:column;overflow:hidden}
+.dv-top{display:flex;justify-content:space-between;align-items:end;gap:40px;width:min(1240px,100% - 48px);margin:0 auto}
+.dv-top h1{margin-top:34px;font:400 clamp(50px,9vw,132px)/.82 var(--flux);letter-spacing:-.02em;text-transform:uppercase}
+.dv-side{max-width:330px;padding-bottom:4px}.dv-side img{width:104px;margin-bottom:16px}.dv-side .mono{margin-top:14px;color:var(--muted);line-height:1.4}
+.dv-hint{position:absolute;right:9%;top:calc(var(--bar) + 340px);rotate:-5deg}
+.pile{position:relative;flex:1;min-height:calc(11*var(--st) + 70px);--st:clamp(34px,4.4vh,46px);width:min(1240px,100% - 48px);margin:58px auto 0;perspective:1600px}
+.fold{position:absolute;left:0;right:0;top:calc(var(--i)*var(--st));height:420px;cursor:pointer;text-decoration:none;transform-origin:50% 100%;transition:transform .5s var(--spring);filter:drop-shadow(0 -1px 0 var(--ink))}
+.fold::before{content:"";position:absolute;inset:34px 0 0;background:var(--c);border:1.5px solid var(--ink)}
+.fold b{position:absolute;left:calc(var(--t)*1%);top:0;height:36px;display:flex;align-items:center;gap:10px;padding:0 44px 0 16px;background:var(--c);clip-path:polygon(0 0,calc(100% - 30px) 0,100% 100%,0 100%);font:500 14px/1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap;border-left:1.5px solid var(--ink);border-top:1.5px solid var(--ink)}
+.fold.k-pink{color:#fff}.fold b svg{width:16px;height:16px;fill:currentColor}
+.fold i{position:absolute;left:18px;right:18px;top:12px;height:60px;background:#fff;border:1.5px solid var(--ink);transform:translateY(24px);transition:transform .5s var(--spring);z-index:-1}
+.fold:hover,.fold:focus-visible{transform:translateY(-26px) rotateX(-5deg)}.fold:hover i{transform:translateY(-12px) rotate(-.5deg)}
+.fold:active{transform:translateY(-14px)}
+.js .fold{animation:drop .8s var(--spring) both;animation-delay:calc(var(--i)*48ms + .1s)}
+@keyframes drop{from{opacity:0;transform:translateY(-140px) rotateX(24deg)}}
+
+.tabs{display:none}
+.open .drawer-v{display:none}
+.open main{padding-top:var(--bar)}
+.js .ch{display:none}
+.js.open .ch.now{display:block}
+.open .tabs{display:block;position:sticky;top:var(--bar);z-index:40;height:62px;background:#fff;padding:14px 0 0;--shade:inset 0 -1.5px 0 var(--ink);box-shadow:var(--shade)}
+.tabs div{display:flex;align-items:end;height:48px;width:min(1360px,100% - 32px);margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.tabs button{position:relative;flex:1 0 auto;height:40px;padding:0 24px 0 12px;margin-right:-8px;background:var(--c);clip-path:polygon(0 0,calc(100% - 20px) 0,100% 100%,0 100%);font:500 13px/1 var(--mono);letter-spacing:-.04em;text-transform:uppercase;white-space:nowrap;transition:height .4s var(--spring),background .3s}
+.tabs button.k-pink:not([aria-selected=true]){color:#fff}
+.tabs button:hover{height:46px}.tabs button[aria-selected=true]{height:48px;background:var(--ct);z-index:2}
+.tabs button.home{flex:none;background:var(--ink);color:#fff}
+.ch{scroll-margin-top:200px;min-height:calc(100svh - 110px);background:var(--ct);view-transition-name:none}
+.ch.now{view-transition-name:folder}
+.in-ch{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:56px;width:min(1360px,100% - 48px);margin:0 auto;padding:56px 0 110px;align-items:start}
+.ch-head{position:sticky;top:150px}
+.ch-head::before{content:attr(data-n);display:block;margin-bottom:18px;font:500 14px/1 var(--mono)}
+.ch-name{font-size:clamp(40px,4.6vw,66px);overflow-wrap:anywhere}.ch-line{margin:20px 0 12px;font-size:26px}
+.ch-head ol{list-style:none;margin-top:26px;border-top:1.5px solid var(--ink)}
+.ch-head ol a{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(17,18,18,.35);font:500 13px/1.1 var(--mono);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;transition:padding .35s var(--spring)}
+.ch-head ol a:hover{padding-left:8px}.ch-head ol a::after{content:"\2198"}
+.sheets{display:grid;grid-template-columns:minmax(0,1fr);gap:46px}
+.sheet{position:relative;scroll-margin-top:136px;padding:38px 34px 40px;background:#fff;border:1.5px solid var(--ink);box-shadow:7px 7px 0 var(--c);rotate:var(--r);transition:rotate .6s var(--spring),box-shadow .4s var(--out)}
+.sheet:hover,.sheet:focus-within{rotate:0deg;box-shadow:10px 10px 0 var(--c)}
+.sheet::before{content:"";position:absolute;left:34px;top:-17px;width:17px;height:52px;border:3px solid var(--ink);border-radius:10px;background:linear-gradient(transparent 17px,transparent 0);clip-path:inset(0)}
+.sheet .slip{position:absolute;z-index:3;right:-14px;top:-30px;max-width:250px;padding:10px 14px 9px;background:var(--sl);font:400 25px/1 var(--hand);rotate:3deg;transition:rotate .5s var(--spring),translate .5s var(--spring)}
+.sheet:hover .slip{rotate:-1deg;translate:0 -6px}
+.sheet .sub{padding-left:32px;padding-right:200px}.sheet .sub h3{font-size:30px}
+.js .sheet{opacity:0;translate:0 90px}
+.js .sheet.in{opacity:1;translate:0;transition:opacity .35s,translate .85s var(--spring),rotate .6s var(--spring),box-shadow .4s var(--out);transition-delay:calc(var(--i)*90ms),calc(var(--i)*90ms),0s,0s}
+.next{display:block;position:relative;height:150px;overflow:hidden;text-decoration:none;background:var(--ct)}
+.next::before{content:"";position:absolute;inset:74px 0 0;background:var(--nc);border-top:1.5px solid var(--ink);transition:transform .5s var(--spring)}
+.next b{position:absolute;left:8%;top:28px;height:48px;display:flex;align-items:center;gap:14px;padding:0 60px 0 20px;background:var(--nc);color:var(--nt);clip-path:polygon(0 0,calc(100% - 34px) 0,100% 100%,0 100%);font:400 24px/1 var(--flux);text-transform:uppercase;transition:transform .5s var(--spring)}
+.next span{position:absolute;left:calc(8% + 20px);top:100px;color:var(--nt)}
+.next:hover::before,.next:hover b{transform:translateY(-16px)}
+::view-transition-group(folder){animation-duration:.55s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(folder),::view-transition-new(folder){height:100%;object-fit:cover;object-position:0 0;overflow:clip}
+@media (max-width:1000px){.in-ch{grid-template-columns:minmax(0,1fr);gap:54px;padding-top:36px}.ch-head{position:static}.ch-head ol{display:none}.ch-name{font-size:clamp(42px,11vw,80px)}}
+@media (max-width:760px){
+  .dv-top{flex-direction:column;align-items:start;gap:24px;width:calc(100% - 32px)}.dv-side{display:grid;grid-template-columns:72px 1fr;gap:0 16px;max-width:none}.dv-side img{width:72px;grid-row:span 2}.dv-hint{display:none}
+  .fold b{left:calc(var(--t)*.45%);padding-right:36px}.pile{width:calc(100% - 20px);margin-top:44px;--st:40px}.in-ch{width:calc(100% - 28px)}
+  .sheet{padding:36px 14px 22px;rotate:0deg;box-shadow:4px 4px 0 var(--c)}.sheet .sub{padding-right:0}.sheet::before{left:14px}.sheet .slip{font-size:22px;right:-4px;top:-32px;max-width:220px}
+  .tabs button{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.sheet{rotate:0deg}.js .sheet{opacity:1;translate:none}.fold:hover{transform:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>The Briefly Look, three directions</title>
+<meta name="claude:search" content="Three working redesigns of a digital brand book, compared side by side with tabs: The Board is a pannable canvas, The Folders is a drawer of colored folders, The Bands is a long scroll of colored sections with bending seams.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0}body{display:flex;flex-direction:column;height:100dvh;background:#111212;color:#fff;font:500 14px/1.3 ui-monospace,"DM Mono",Menlo,monospace}
+nav{display:flex;align-items:stretch;gap:0;flex:none;overflow-x:auto}
+button{flex:none;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border:0;background:none;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:-.03em;cursor:pointer;transition:background .25s}
+button b{display:grid;place-items:center;width:22px;height:22px;background:var(--c);color:#111212}button:nth-child(2) b{color:#111212}
+button:hover{background:#2a2b2b}button[aria-selected=true]{background:var(--c);color:#111212}button[aria-selected=true] b{background:#111212;color:#fff}
+button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+p{margin-left:auto;align-self:center;padding:0 20px;white-space:nowrap;color:#c9caca}iframe{flex:1;width:100%;border:0;background:#fff}
+@media(max-width:900px){p{display:none}button{flex:1;justify-content:center;padding:0 8px;font-size:12px}}
+</style></head><body>
+<nav role="tablist" aria-label="Directions"></nav><iframe id="f" title="Selected direction"></iframe>
+<script>{
+const D=[["board","A","The Board","#36c5f0","One canvas. Drag, zoom, or take the tour."],["folders","B","The Folders","#ecb22e","A drawer. Pull out one folder at a time."],["bands","C","The Bands","#2fbc81","One long scroll with bending seams."]];
+const n=document.querySelector("nav"),f=document.getElementById("f");
+n.innerHTML=D.map(d=>`<button role="tab" data-k="${d[0]}" style="--c:${d[3]}"><b>${d[1]}</b>${d[2]}</button>`).join("")+"<p></p>";
+const show=k=>{const d=D.find(x=>x[0]===k)||D[0];f.src=d[0]+".html";n.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===d[0]));n.querySelector("p").textContent=d[4]};
+n.onclick=e=>{const b=e.target.closest("button");if(b){show(b.dataset.k);try{history.replaceState(null,"","#"+b.dataset.k)}catch(x){}}};
+show(location.hash.slice(1));
+}</script></body></html>
