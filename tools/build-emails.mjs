@@ -60,7 +60,7 @@ body{width:600px;height:190px;background:${tint};background-image:linear-gradien
 }
 await browser.close();
 // The gallery shows the portrait from a data URI too (it cannot load other sites).
-banners.__portrait = "data:image/png;base64," + fs.readFileSync("site/brand/portrait-mark.png").toString("base64");
+banners.__portrait = "data:image/png;base64," + fs.readFileSync("site/brand/portrait-mark.png?v=2").toString("base64");
 
 // ---------------------------------------------------------------- one email
 function html(t) {
@@ -77,7 +77,7 @@ function html(t) {
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f7f7f7" style="background:#f7f7f7"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;border:2px solid ${INK}">
 <tr><td style="padding:12px 18px;border-bottom:2px solid ${INK}"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
-<td style="font-family:${MONO};font-size:13px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:${INK}"><img src="${ORIGIN}/brand/portrait-mark.png" width="26" height="26" alt="" style="vertical-align:middle;border-radius:50%;margin-right:10px">${esc(sender.name)}</td>
+<td style="font-family:${MONO};font-size:13px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:${INK}"><img src="${ORIGIN}/brand/portrait-mark.png?v=2" width="26" height="26" alt="" style="vertical-align:middle;border-radius:50%;margin-right:10px">${esc(sender.name)}</td>
 <td align="right" style="font-family:${MONO};font-size:12px;line-height:1;text-transform:uppercase"><a href="${esc(sender.site)}" style="color:${MUTE};text-decoration:none">${esc(host)}</a></td></tr></table></td></tr>
 <tr><td bgcolor="${tint}" style="background:${tint};border-bottom:2px solid ${INK};font-size:0;line-height:0"><img src="${ORIGIN}/email/${bannerFile(t)}" width="600" alt="${esc(t.banner)}" style="display:block;width:100%;max-width:600px;height:auto;border:0;font-family:${MONO};font-size:28px;line-height:60px;color:${INK};text-align:center;text-transform:uppercase"></td></tr>
 <tr><td style="padding:30px 28px 10px">

@@ -324,6 +324,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .back{display:inline-block;font-size:14px;font-weight:500;color:var(--ink-2);text-decoration:none;white-space:nowrap}.back:hover{color:var(--ink)}.side .back{margin:22px 24px 0;align-self:flex-start}.top-lead{display:flex;align-items:center;gap:14px}.top-lead .back{padding-right:14px;border-right:1px solid var(--line)}
+#frame.hk-ph{position:relative}#frame.hk-ph::after{content:"Placeholder show covers and text. Not real in-app content.";position:absolute;left:10px;right:10px;bottom:10px;padding:7px 9px;background:rgba(16,16,16,.82);color:#fff;font:500 11px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:-.01em;text-align:center;pointer-events:none}
 </style>
 
 <aside class="side" aria-label="Chapters">
@@ -732,6 +733,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
       html = `<img src="${shotSrc(stg + 1, key, t)}" alt="${esc(p.n)}, ${STAGES[stg][1].toLowerCase()} build, ${t} mode">`;
     }
     $('#frame').innerHTML = html;
+    $('#frame').classList.toggle('hk-ph', !!p.at[stg] && ['home','discover','now','search','library','show','charts'].includes(page));
     $('#shotnote').textContent = note;
     const thumbs = [[null, p.n]].concat(p.x || []);
     $('#pageinfo').innerHTML = `

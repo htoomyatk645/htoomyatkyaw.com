@@ -8,6 +8,10 @@
         "name": "Building Briefly",
         "color": "cyan"
       },
+      "design-process": {
+        "name": "Design Process",
+        "color": "yellow"
+      },
       "cognitive-science": {
         "name": "Cognitive Science + Design",
         "color": "yellow"

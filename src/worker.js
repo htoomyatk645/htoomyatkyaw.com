@@ -72,7 +72,7 @@ export default {
       const page = await env.ASSETS.fetch(request);
       if (page.status !== 404) return page;
       const live = {
-        "north-light": `${url.origin}/under-the-hood`,
+        "north-light": `${url.origin}/case-study/bionic-redr`,
         stylebook: `${url.origin}/case-study/recursion`,
         homestead: `${url.origin}/case-study/rekursio`,
         "meridian-health": `${url.origin}/case-study/briefly`,

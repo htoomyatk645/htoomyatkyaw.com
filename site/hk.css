@@ -511,3 +511,6 @@
 .hk-mail a:hover{text-decoration:underline}
 .hk-mail button{font:500 12px/1 'DM Mono',ui-monospace,monospace;text-transform:uppercase;padding:8px 10px;border:1px solid var(--hk-ink,#111212);background:#fff;color:#111212;cursor:pointer;transition:transform .15s}
 .hk-mail button:hover{background:#111212;color:#fff}.hk-mail button:active{transform:scale(.95)}
+
+.hk-social{margin:14px 0 0}.hk-social a{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid var(--hk-ink);color:var(--hk-ink);text-decoration:none;font-family:var(--hk-mono);font-size:13px;letter-spacing:-.03em;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .18s}.hk-social a:hover{background:var(--hk-ink);color:#fff}.hk-social a:active{transform:scale(.94)}.hk-social svg{width:16px;height:16px}
+.hk-ph-note{position:absolute;left:8px;right:8px;bottom:8px;z-index:2;padding:6px 8px;background:rgba(16,16,16,.82);color:#fff;font:500 10.5px/1.35 var(--hk-mono);letter-spacing:-.01em;text-align:center;pointer-events:none}

@@ -38,7 +38,7 @@ rep(OLD_STYLE, f"<style>{BASE_CSS}{BLOG_CSS}</style>", BLOG)
 rep(OLD_STYLE, f"<style>{BASE_CSS}</style>")
 rep('<link href="/_ext/framerusercontent.com/images/wjwqrOUY5j7XeCzEQHXDiOX9dE.png" rel="icon" media="(prefers-color-scheme: dark)">',
     '<link href="/brand/favicon-dark.png" rel="icon" media="(prefers-color-scheme: dark)">')
-NEW_LOGO = '<svg width="100%" height="100%" viewBox="0 0 50 25" xmlns="http://www.w3.org/2000/svg"><image href="/brand/portrait-mark.png" x="12.5" y="0" width="25" height="25"/></svg>'
+NEW_LOGO = '<svg width="100%" height="100%" viewBox="0 0 50 25" xmlns="http://www.w3.org/2000/svg"><image href="/brand/portrait-mark.png?v=2" x="12.5" y="0" width="25" height="25"/></svg>'
 rep(open(f"{S}/logo_js.txt").read(), NEW_LOGO)
 rep(open(f"{S}/logo_html.txt").read(), NEW_LOGO)
 
@@ -234,8 +234,8 @@ rep("dateStyle:`medium`,timeZone:`UTC`", "year:`numeric`,timeZone:`UTC`", DATE_M
 for o in ["Mar 19, 2026", "Mar 2, 2026", "Jan 2, 2025"]: rep(f">{o}<", ">2026<", CARDS_HTML)
 CARD_TEXT = [("Meridian Health", "Briefly: All Things Podcasts"), ("StyleBook", "Recursion"), ("Homestead", "Rekursio"), ("North Light",  "Bionic Redr"),
              ("When therapists spend less time clicking, they have more time for patients.", "Podcasts briefs that stay audio."),
-             ("From 'I hate this system' to 'Can we show other salons?", "A study app that turns lecture slides into spaced-repetition decks."),
-             ("Helping first-time homebuyers actually understand what they're looking at.", "My own venture, in inception. More info coming soon."),
+             ("From 'I hate this system' to 'Can we show other salons?", "A study app I'm designing for students. Send your lecture slides to Claude, get flashcards and diagrams back, and review them on a spaced repetition schedule across iPhone, iPad and Mac."),
+             ("Helping first-time homebuyers actually understand what they're looking at.", "My own venture in healthcare operations, in inception. Hospital teams lose time every shift looking for equipment they already own. More info coming soon."),
              ("Getting seven stakeholders to agree on what they're actually building.", "A Chrome extension that makes any web page easier to read, on device.")]
 for o, n in CARD_TEXT: rep(o, n, CARDS_HTML + ["searchIndex"])
 for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "Product"), ("Transformation", "Brand"), ("Proptech", "Venture"), ("0 -&gt; 1", "Brand"), ("Strategy", "Engineering"), ("Enterprise", "AI"), ("Product Designer", "Co-founder")]:
@@ -249,12 +249,17 @@ for o, n in [("Healthcare", "Product"), ("Workflow Design", "Audio"), ("SaaS", "
     rep(f'"{o}"', f'"{n}"', CARDS_HTML)
 
 rep("random shot", "on my way to reply", ["site/contact.html", "BtP3pvF_fYTo_Pg8rSB-HB_aaFqbK-TxzQyB0k7Exy4"])
+rep("tiny moment!", "Tufts Fall'25 Hackathon Winner", ["site/contact.html", "BtP3pvF_fYTo_Pg8rSB-HB_aaFqbK-TxzQyB0k7Exy4"])
 
 # ---------------------------------------------------------------- playground
 for o, n in [("nothing big, still feels nice", "Picture Before Getting Promoted"), ("Brain’s messy, but it’s okay", "Tabling to Cure Bone Cancer"), 
              ("Good weather", "Thank You!"), ("Random shot", "random shot"), ("Tiny moments", "First Time Training with a Former UFC Fighter"),
              ("Not sure what I’m doing", "Muslims in Business Conference"), ("bus bus bus", "at the Pakistan conference @ HBS"), ("flower!", "First Day Working in the OR at 17")]:
     rep(o, n)
+
+# Playground: one more photo (HBS conference, 2026) and a briefcase sticker for it.
+rep("noteText:`First Day Working in the OR at 17`,size:300}]", 'noteText:`First Day Working in the OR at 17`,size:300},{fontFamily:`Just me again down here`,fontSize:32,gap:-20,id:`hkMIBC26a`,image:`/_v2/framerusercontent.com/images/HbsVolunteerMibc2026.png`,link:``,linkNewTab:!1,noteBg:`var(--token-cd9da077-16e0-46f3-9a80-6bf4c2a79928, rgb(245, 221, 161))`,noteColor:`var(--token-4f4ed186-9023-4858-830a-5202d69249c1, rgb(17, 18, 18))`,notePosition:`bottom`,noteText:`Volunteering at the 2nd annual Muslims in Business Conference @HBS`,size:320}]')
+rep("imageDefault:`/_v2/framerusercontent.com/images/JUnMqT8Qvgy4qXyHMyMFixluE.svg`,size:100}]", 'imageDefault:`/_v2/framerusercontent.com/images/JUnMqT8Qvgy4qXyHMyMFixluE.svg`,size:100},{hoverEnabled:!0,id:`hkMIBC26d`,imageDefault:`/_v2/framerusercontent.com/images/HbsBriefcaseSticker.svg`,size:110}]')
 
 # Playground's tab title (all pages share one metadata function).
 rep("title:`Htoo Myat Kyaw | Co-founder of Briefly`}}",
@@ -294,8 +299,8 @@ rep("if(!t||!ut()){", "if(!t||!ut()||globalThis.matchMedia(`(max-width:809.98px)
 # of rendering the template page client-side.
 SITE_JS = r"""(()=>{
 const SOON=/^\/(case-study|services|blog|about|contact|play-ground)(\/|$)/;
-const LIVE={"/case-study/north-light":"/under-the-hood","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/rekursio","/case-study/meridian-health":"/case-study/briefly"};
-const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://briefly.briefa.net",FRAMEWORK="/making-of-briefly";
+const LIVE={"/case-study/north-light":"/case-study/bionic-redr","/case-study/stylebook":"/case-study/recursion","/case-study/homestead":"/case-study/rekursio","/case-study/meridian-health":"/case-study/briefly"};
+const EMAIL="htoomyatk645@gmail.com",BRIEFLY="https://getbriefly.co",FRAMEWORK="/making-of-briefly";
 let el,t;
 const note=m=>{if(!el){el=document.createElement("div");el.id="coming-soon";el.setAttribute("role","status");document.body.appendChild(el)}el.textContent=m;el.classList.add("on");clearTimeout(t);t=setTimeout(()=>el.classList.remove("on"),1800)};
 const copy=v=>(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const a=document.createElement("textarea");a.value=v;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}finally{a.remove()}});
@@ -318,9 +323,11 @@ document.addEventListener("click",e=>{
   if(same(u)&&!u.hash){scrollTo({top:0,behavior:"smooth"});return}
   location.assign(u.href);
 },true);
-const relabel=()=>document.querySelectorAll('a[href$="case-study/meridian-health"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project","Read Case Study")});
+const LABEL={"meridian-health":"Read Case Study","stylebook":"View Case Study","homestead":"View Case Study","north-light":"View Case Study"};
+const relabel=()=>Object.entries(LABEL).forEach(([s,l])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const w=document.createTreeWalker(a,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()==="View Project")n.nodeValue=n.nodeValue.replace("View Project",l)}));
 const swap=(el,a,b)=>{const w=document.createTreeWalker(el,4);for(let n;n=w.nextNode();)if(n.nodeValue.trim()===a)n.nodeValue=n.nodeValue.replace(a,b)};
-const framework=()=>document.querySelectorAll('a[href$="case-study/stylebook"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c)return;if(c.nextElementSibling&&c.nextElementSibling.dataset.framework)return;const n=c.cloneNode(true);n.dataset.framework="1";const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",FRAMEWORK);l.removeAttribute("target");swap(n,"View Project","View My Framework");c.after(n)});
+const PRODUCT={"meridian-health":"https://getbriefly.co","north-light":"https://chromewebstore.google.com/detail/bionic-redr-%E2%80%94-reading-ass/okhpoldfgbbeglanikobjioaobmgkebm"};
+const product=()=>Object.entries(PRODUCT).forEach(([s,h])=>document.querySelectorAll('a[href$="case-study/'+s+'"]').forEach(a=>{const c=a.closest(".framer-1nmyz7r-container");if(!c||c.dataset.hkp)return;c.dataset.hkp="1";const n=c.cloneNode(true);n.dataset.hkp="1";n.classList.add("hk-product");const l=n.matches("a")?n:n.querySelector("a");l.setAttribute("href",h);l.setAttribute("target","_blank");l.setAttribute("rel","noopener");swap(n,"View Project","View Product");swap(n,LABEL[s],"View Product");c.after(n)}));
 const RESUME="/Htoo_Myat_Kyaw_Resume.pdf",LINKEDIN="https://www.linkedin.com/in/htoo-myat-kyaw-ny/";
 let top;
 const topbar=()=>{
@@ -332,7 +339,7 @@ const topbar=()=>{
   top.style.right=Math.round(innerWidth-r.left+12)+"px";top.style.top=Math.round(r.top+(r.height-32)/2)+"px";top.classList.add("on");
 };
 const pill=()=>{const w=document.querySelector(".framer-1ukjnmv"),p=document.querySelector(".framer-rmz83s");if(!w||!p)return;const r=w.getBoundingClientRect();p.classList.toggle("hk-away",r.bottom<innerHeight-40||r.top>innerHeight*.6)};
-const patch=()=>{relabel();topbar();pill()};
+const patch=()=>{product();relabel();topbar();pill()};
 let pq=0;const soon=()=>{if(pq)return;pq=1;setTimeout(()=>{pq=0;patch()},150)};
 let sq=0;addEventListener("scroll",()=>{if(sq)return;sq=1;requestAnimationFrame(()=>{sq=0;pill()})},{passive:true});
 addEventListener("resize",soon);
@@ -371,7 +378,7 @@ rep("Bejaman", "Htoo Myat Kyaw")
 # New URLs for the icons and the share image so browsers and link-preview
 # caches (iMessage, LinkedIn, Slack...) pick up the portrait versions.
 for f in ["fLhqLc1Zfa1vomoVNhwjalzo.jpg", "wjwqrOUY5j7XeCzEQHXDiOX9dE.png", "ZMWEi8bXq0UHyMgEUcSAtJsVRKg.jpg", "/brand/favicon-dark.png"]:
-    rep(f, f + "?v=portrait")
+    rep(f, f + "?v=portrait2")
 rep("/_ext/", ASSET_PREFIX)
 
 cfg = {"profile": {"name": "Htoo Myat Kyaw", "role": "Co-founder of Briefly (UI/UX, product design, strategy)",

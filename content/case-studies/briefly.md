@@ -7,6 +7,7 @@ role: Co-founder. Product and UI/UX design lead, user research, brand
 timeline: Mar 2026 to now. Launched Dec 9, 2026
 team: 3 co-founders, plus AI coding agents
 platform: iOS and Android (React Native)
+instagram: https://www.instagram.com/brieflyhq_/
 ---
 ## In short
 
@@ -101,7 +102,8 @@ I wrote The Briefly Look, the brand book that covers voice, logo, colour, type, 
 
 - Launched on the App Store on December 9, 2026.
 - 50 beta users across iOS and Android before launch, and 140 downloads since.
-- 2,600+ Instagram followers and about 1.5 million views across our posts, all organic.
+- 2,600+ followers on [Instagram](https://www.instagram.com/brieflyhq_/) and about 1.5 million views across our posts, all organic.
+- Get it on [iPhone](https://apps.apple.com/us/app/briefly-all-things-podcasts/id6801266106) or [Android](https://play.google.com/store/apps/details?id=net.briefly.app), or visit [getbriefly.co](https://getbriefly.co).
 
 :::learned What I learned
 Pick the one thing your product will not do, and say it out loud early. And most good design work is removal: the tour got better every time I cut something that taught nothing.

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="210" viewBox="0 0 240 210" fill="none">
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <!-- white sticker edge -->
+    <path d="M84 30c0-10 8-18 18-18h36c10 0 18 8 18 18v16h44c14 0 26 12 26 26v94c0 14-12 26-26 26H40c-14 0-26-12-26-26V72c0-14 12-26 26-26h44z" fill="#fff" stroke="#fff" stroke-width="24"/>
+    <!-- handle -->
+    <path d="M96 48V34c0-5 4-9 9-9h30c5 0 9 4 9 9v14" stroke="#2B1B3D" stroke-width="9"/>
+    <!-- body -->
+    <rect x="26" y="50" width="188" height="140" rx="20" fill="#E9B44C" stroke="#2B1B3D" stroke-width="9"/>
+    <!-- lid line -->
+    <path d="M26 104c30 14 64 20 94 20s64-6 94-20" stroke="#2B1B3D" stroke-width="8"/>
+    <!-- clasp -->
+    <rect x="104" y="110" width="32" height="28" rx="7" fill="#F28AB2" stroke="#2B1B3D" stroke-width="8"/>
+    <!-- shine -->
+    <path d="M46 70h26" stroke="#fff" stroke-width="7" opacity=".85"/>
+  </g>
+</svg>

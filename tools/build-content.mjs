@@ -59,6 +59,10 @@ function inline(s) {
 
 // Returns a list of parts: { html } for prose, or { block } for a full-width
 // block (canvas, video) that a case study places outside the text column.
+// Screens with placeholder podcast covers (Briefly builds and the app tour):
+// mark them so hk.js can label them as placeholder content.
+const ph = (html) => html.replace(/<img\b[^>]*>/g, (tag) => /src="\/media\/(?:briefly|tour)\/(?!mobbin-)/.test(tag) ? tag.replace("<img", "<img data-ph") : tag);
+
 function markdown(src) {
   const lines = src.replace(/\r/g, "").split("\n");
   const parts = [];
@@ -274,7 +278,7 @@ posts.forEach((p, i) => {
   const block = `<div class="hk">${draftBar(p)}<div class="hk-progress" data-progress></div>
 <article class="hk-post">
 <header class="hk-post-side" data-rise><a class="hk-back" href="/blog"><i>←</i> Journal</a><span class="hk-date">${fmtDate(p.date)}</span><span class="hk-tag c-${cat.color}">${esc(cat.name)}</span><h1>${esc(p.title)}</h1>${p.deck ? `<p class="hk-deck">${esc(p.deck)}</p>` : ""}<span class="hk-label">Summary</span><p class="hk-summary">${esc(p.summary)}</p><span class="hk-mono">${minutes(p.body)} min read</span></header>
-<div class="hk-post-body" data-article data-rise style="--i:1"><div class="hk-prose">${markdown(p.body).map((x) => x.html || x.block).join("")}</div></div>
+<div class="hk-post-body" data-article data-rise style="--i:1"><div class="hk-prose">${ph(markdown(p.body).map((x) => x.html || x.block).join(""))}</div></div>
 </article>
 ${others.length ? `<aside class="hk-more"><p class="hk-hand hk-more-h" data-rise><span>other articles</span></p><ol class="hk-posts">${others.map(card).join("")}</ol></aside>` : ""}</div>`;
   write(`blog/${p.slug}.html`, page(blogShell, {
@@ -288,12 +292,13 @@ prune("blog", posts.map((p) => p.slug));
 const caseShell = shell("case-study.html");
 const cases = load("case-studies");
 const metaColors = ["yellow", "pink", "green", "cyan"];
+const IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>';
 for (const c of cases) {
-  const meta = ["role", "timeline", "team", "platform"].filter((k) => c[k]);
-  const body = markdown(c.body).map((x) => x.html ? `<div class="hk-prose" data-rise>${x.html}</div>` : x.block).join("\n");
+  const meta = ["role", "timeline", "team", "platform", "industry"].filter((k) => c[k]);
+  const body = ph(markdown(c.body).map((x) => x.html ? `<div class="hk-prose" data-rise>${x.html}</div>` : x.block).join("\n"));
   const block = `<article class="hk hk-case">${draftBar(c)}
-<header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p></div>
-<dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
+<header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
+<dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
 <div class="hk-case-body">${body}</div></article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",

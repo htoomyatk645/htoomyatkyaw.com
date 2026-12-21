@@ -732,3 +732,16 @@
     function fallback() { var a = document.createElement("textarea"); a.value = v; a.style.position = "fixed"; a.style.opacity = "0"; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); done(); } finally { a.remove(); } }
   });
 })();
+
+// Screens with placeholder podcast covers get a small label.
+(function () {
+  document.querySelectorAll("img[data-ph]").forEach(function (img) {
+    var box = img.parentElement;
+    if (!box || box.querySelector(".hk-ph-note")) return;
+    if (getComputedStyle(box).position === "static") box.style.position = "relative";
+    var n = document.createElement("span");
+    n.className = "hk-ph-note";
+    n.textContent = "Placeholder show covers and text. Not real in-app content.";
+    box.appendChild(n);
+  });
+})();
