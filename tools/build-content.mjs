@@ -134,13 +134,16 @@ function framed(kind, src, inner) {
   return `<figure class="hk-framed" data-rise>${HANDLES}${tag}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
-// :::anim /media/journal/x.html 16:9      A coded animation (its own small HTML
+// :::anim /media/journal/x.html 16:9 [interactive]   A coded animation (its own small HTML
 // Caption text                               page) in a frame of that shape.
 // :::
+// Add "interactive" after the ratio for a page the visitor can use (a 3D model
+// they can spin): the frame then takes the pointer and keyboard focus.
 function anim(arg, inner) {
-  const [src, ratio = "16:9"] = arg.trim().split(/\s+/);
+  const [src, ratio = "16:9", mode] = arg.trim().split(/\s+/);
+  const live = mode === "interactive";
   const caption = inner.join(" ").trim();
-  return `<figure class="hk-framed hk-anim-fig" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy" tabindex="-1" scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="hk-framed hk-anim-fig${live ? " hk-anim-live" : ""}" data-rise style="--ar:${ratio.replace(":", "/")}">${HANDLES}<iframe class="hk-anim" src="${esc(src.replace(/\.html$/i, ""))}" title="${esc(caption || "Animation")}" loading="lazy"${live ? "" : ' tabindex="-1"'} scrolling="no"></iframe>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::thread            A text-message thread that plays as it scrolls into view.

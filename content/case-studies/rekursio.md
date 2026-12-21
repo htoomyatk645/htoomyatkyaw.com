@@ -1,9 +1,9 @@
 ---
 title: Rekursio
-tagline: My own venture in healthcare operations, in inception. Hospital teams lose time every shift looking for equipment they already own. More info coming soon.
+tagline: My own venture in healthcare operations, in inception, and the hardware project I'm using to learn circuits, ESP32s and how agents reach the physical world. More info coming soon.
 year: 2026
-tags: Venture, Healthcare, Brand
-role: Founder. Brand identity and design
+tags: Venture, Hardware, Healthcare, Brand
+role: Founder. Hardware prototyping, brand identity and design
 timeline: 2026, in progress
 team: Early stage
 industry: Healthcare operations
@@ -26,6 +26,26 @@ Hospitals run on mobile equipment like infusion pumps, monitors, ventilators and
 - **About 12% of a shift.** In a 2015 international survey of 209 nurses and 30 doctors, respondents said about 12% of their shift goes to looking for equipment. ([HIMSS](https://www.himss.org/resources/applying-rtls-technology-improve-nurse-efficiency-and-patient-care/))
 - **In use about 40% of the time.** Pumps, ventilators, telemetry units and monitors make up about 95% of a hospital's clinical asset inventory, yet they're in use little more than 40% of the time. ([Fierce Healthcare](https://www.fiercehealthcare.com/finance/hospitals-waste-millions-portable-equipment))
 - **Second-biggest time waster.** A 2010 Healthcare Management Council survey of nurses ranked finding supplies and equipment as the second-biggest waste of their time. ([HIMSS](https://www.himss.org/resources/applying-rtls-technology-improve-nurse-efficiency-and-patient-care/))
+
+## Why it's a hardware project
+
+Software alone can't tell you where a piece of equipment is. Something physical has to sit in the room, notice what's there and report back. So Rekursio is hardware first, and it's the project I'm using to learn hardware from the ground up. I come from design and software, so almost all of this is new to me, and that's the point.
+
+## What I'm learning
+
+- **Circuits on a breadboard.** Power rails, resistors, LEDs and buttons, wired by hand from a starter kit before anything gets soldered.
+- **Microcontrollers.** Arduino-style boards and ESP32s: reading and writing pins, then getting a board onto Wi-Fi and Bluetooth.
+- **Screens and computer vision.** An ESP32-S3 with a 1.69 inch display, a camera, a mic and a speaker, so a device can see, listen and show what it's doing.
+- **Sensing and signalling.** Bluetooth beacons, an infrared proximity sensor over I2C, and small vibration motors.
+- **Power.** 3.7 V LiPo cells, so a board can run without a cable.
+
+:::anim /media/rekursio/hardware.html 16:10 interactive
+The parts on my desk, as cartoon 3D models. Drag to spin one, or pick another from the tabs.
+:::
+
+## The bridge I'm here to learn
+
+Mainly, I'm using Rekursio to learn the bridge between agents, hardware and software. An AI agent can reason, but it can't touch anything. Hardware can sense and act, but it can't decide. What I care about is the seam between them: how an agent's decision becomes a signal on a pin, and how what a sensor or camera picks up comes back as data the agent and the app can use. Every part above is a small experiment on that seam.
 
 ## The identity so far
 
