@@ -35,7 +35,7 @@ Software alone can't tell you where a piece of equipment is. Something physical 
 
 - **Circuits on a breadboard.** Power rails, resistors, LEDs and buttons, wired by hand from a starter kit before anything gets soldered.
 - **Microcontrollers.** Arduino-style boards and ESP32s: reading and writing pins, then getting a board onto Wi-Fi and Bluetooth.
-- **Screens and computer vision.** An ESP32-S3 with a 1.69 inch display, a camera, a mic and a speaker, so a device can see, listen and show what it's doing.
+- **Screens and computer vision.** A 1080p webcam for trying vision models on my laptop, and an ESP32-S3 with a 1.69 inch display, a camera, a mic and a speaker, so a small device can see, listen and show what it's doing.
 - **Sensing and signalling.** Bluetooth beacons, an infrared proximity sensor over I2C, and small vibration motors.
 - **Power.** 3.7 V LiPo cells, so a board can run without a cable.
 

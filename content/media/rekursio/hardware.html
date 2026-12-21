@@ -44,6 +44,8 @@ const PARTS = [
     line: "Wi-Fi and Bluetooth on a tiny board. This is how the hardware gets online, and how an agent can reach it." },
   { id: "screen", tab: "Screen", name: "ESP32-S3 with a screen, camera, mic and speaker",
     line: "A small board with a 1.69 inch display and a camera. My first steps in computer vision and voice: a device that can see, listen, and show what it's doing." },
+  { id: "webcam", tab: "Webcam", name: "1080p webcam",
+    line: "A plain USB webcam for computer vision on my laptop: detecting what's in frame before I squeeze the same idea onto a tiny board." },
   { id: "beacon", tab: "Beacon", name: "Bluetooth beacon",
     line: "A small tag that keeps broadcasting a signal. I'm learning how a receiver can tell which tags are nearby and roughly how close they are." },
   { id: "proximity", tab: "Proximity", name: "Proximity and light sensor",
@@ -322,6 +324,42 @@ function screenKit() {
   g.userData.tick = (t) => { drawFace(t); const k = 1 + Math.sin(t * 2.4) * 0.07; br.scale.set(k, k, 1); };
   return g;
 }
+function webcam() {
+  const g = new THREE.Group();
+  // clip mount: a foot and a hinged arm, the way it sits on a monitor
+  at(part(rbox(1.6, 0.22, 1.5, 0.08), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, -0.6, 0.1, g);
+  const arm = at(part(rbox(1.5, 1.1, 0.2, 0.06), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, -0.1, -0.55, g);
+  arm.rotation.x = 0.18;
+  at(part(rbox(1.2, 0.3, 0.6, 0.08), "#2a2d28", { ink: "normal", t: 0.03 }), 0, 0.5, -0.25, g);
+  // body: silver ends around a black middle
+  const cam = new THREE.Group(); at(cam, 0, 1.15, 0, g);
+  at(part(new THREE.CapsuleGeometry(0.58, 2.7, 8, 24), "#C9CDD2", { ink: "normal", t: 0.04 }), 0, 0, 0, cam).rotation.z = Math.PI / 2;
+  at(part(rbox(2.7, 1.2, 1.18, 0.12), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, 0, 0.0, cam);
+  // lens
+  at(part(cyl(0.46, 0.14, 36), "#2a2d28", { t: 0.03 }), 0, 0, 0.62, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.38, 0.04, 36), "#9BD35A", { ink: false }), 0, 0, 0.7, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.31, 0.05, 36), "#7a4a1e", { ink: false }), 0, 0, 0.71, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.18, 0.06, 28), "#18294a", { ink: false }), 0, 0, 0.72, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.07, 0.02, 16), "#ffffff", { ink: false }), 0.1, 0.1, 0.76, cam).rotation.x = Math.PI / 2;
+  // mic dots and the status light
+  for (const x of [-1.05, 1.05]) at(part(cyl(0.05, 0.02, 12), "#0d0e0c", { ink: false }), x, -0.15, 0.6, cam).rotation.x = Math.PI / 2;
+  const on = new THREE.MeshToonMaterial({ color: "#5aa9ff", gradientMap: tones, emissive: "#5aa9ff", emissiveIntensity: 1.2 });
+  at(part(cyl(0.05, 0.02, 12), "#5aa9ff", { mat: on, ink: false }), 0.75, 0.25, 0.6, cam).rotation.x = Math.PI / 2;
+  // privacy cover on top, flipped open
+  const lid = new THREE.Group(); at(lid, 0, 0.6, 0.05, cam);
+  at(part(rbox(1.0, 0.1, 0.6, 0.04), "#C9CDD2", { ink: "normal", t: 0.025 }), 0, 0.05, -0.25, lid);
+  lid.rotation.x = -0.5;
+  // detection brackets in front of the lens
+  const br = new THREE.Group(); at(br, 0, 1.5, 1.9, g);
+  const bm = new THREE.MeshBasicMaterial({ color: "#7fbf3a" });
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const a = new THREE.Mesh(box(0.4, 0.06, 0.06), bm); a.position.set(sx * 0.7, sy * 0.55, 0);
+    const c2 = new THREE.Mesh(box(0.06, 0.34, 0.06), bm); c2.position.set(sx * 0.87, sy * 0.41, 0);
+    br.add(a, c2);
+  }
+  g.userData.tick = (t) => { const k = 1 + Math.sin(t * 2.4) * 0.07; br.scale.set(k, k, 1); on.emissiveIntensity = 0.9 + Math.sin(t * 4) * 0.4; };
+  return g;
+}
 function beacon() {
   const g = new THREE.Group();
   at(part(rbox(2.2, 0.55, 3.1, 0.27), "#F7F7F2", { ink: "normal", t: 0.045 }), 0, 0, 0, g);
@@ -419,8 +457,8 @@ function bridgeScene() {
 }
 
 // ---------- stage ----------
-const builders = { breadboard: breadboardScene, esp32: esp32Board, screen: screenKit, beacon, proximity, motor: motorModule, battery, bridge: bridgeScene };
-const fit = { breadboard: 0.86, esp32: 1.25, screen: 0.92, beacon: 1.2, proximity: 1.35, motor: 1.4, battery: 1.1, bridge: 0.86 };
+const builders = { breadboard: breadboardScene, esp32: esp32Board, screen: screenKit, webcam, beacon, proximity, motor: motorModule, battery, bridge: bridgeScene };
+const fit = { breadboard: 0.86, esp32: 1.25, screen: 0.92, webcam: 1.05, beacon: 1.2, proximity: 1.35, motor: 1.4, battery: 1.1, bridge: 0.86 };
 const models = {};
 const stage = new THREE.Group(); stage.position.x = 0; scene.add(stage);
 const shadow = new THREE.Mesh(new THREE.CircleGeometry(4.6, 48), new THREE.MeshBasicMaterial({ color: "#d9dfcd" }));
