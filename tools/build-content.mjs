@@ -97,7 +97,7 @@ function markdown(src) {
     }
     const head = line.match(/^(#{2,3})\s+(.*)$/);
     if (head) {
-      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}" id="s-${slugify(head[2])}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
+      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}" id="${head[2] === "CarPlay" ? "carplay" : "s-" + slugify(head[2])}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
       continue;
     }
     if (/^---+$/.test(line.trim())) { html += "<hr>"; continue; }
@@ -437,6 +437,7 @@ prune("blog", posts.map((p) => p.slug));
 // with a short label and an icon picked from the heading. hk.js tracks the active one.
 function slugify(t) { return String(t).toLowerCase().replace(/<[^>]+>|&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 const NAV_ICONS = {
+  car: '<path fill-rule="evenodd" d="M5 4h14l3 8v8h-4v-2H6v2H2v-8Zm2 2-2 5h14l-2-5ZM5 13v2h4v-2Zm10 0v2h4v-2Z"/>',
   flower: '<path fill-rule="evenodd" d="M12 2.5a4 4 0 0 1 3.7 2.4 4 4 0 0 1 4.6 4.6A4 4 0 0 1 21.5 12a4 4 0 0 1-1.2 2.5 4 4 0 0 1-4.6 4.6A4 4 0 0 1 12 21.5a4 4 0 0 1-3.7-2.4 4 4 0 0 1-4.6-4.6A4 4 0 0 1 2.5 12a4 4 0 0 1 1.2-2.5 4 4 0 0 1 4.6-4.6A4 4 0 0 1 12 2.5ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',
   steps: '<path d="M3 5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h0a3 3 0 0 1 3 3v0a1 1 0 0 0 1 1h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1h0a3 3 0 0 1-3-3v0a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/>',
   sparkle: '<path fill-rule="evenodd" d="M2 2h20v20H2Zm10 2.5c-.6 4.6-2.9 6.9-7.5 7.5 4.6.6 6.9 2.9 7.5 7.5.6-4.6 2.9-6.9 7.5-7.5-4.6-.6-6.9-2.9-7.5-7.5Z"/>',
@@ -455,6 +456,7 @@ const NAV_ICONS = {
   building: '<path fill-rule="evenodd" d="M3 22V8l6-4v4l6-4v4l6-4v18Zm4-9v3h3v-3Zm7 0v3h3v-3Z"/>',
 };
 const NAV_RULES = [
+  [/carplay/, "CarPlay", "car"],
   [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
   [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
   [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],

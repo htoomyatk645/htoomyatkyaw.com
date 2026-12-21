@@ -538,10 +538,10 @@
 .hk-tab-panel.enter{animation:hk-tab-in .45s var(--hk-out) both}
 @keyframes hk-tab-in{from{opacity:0;transform:translateY(8px)}}
 .hk-tab-panel .hk-phones{justify-content:flex-start}
-.hk-tab-panel table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;line-height:1.4}
-.hk-tab-panel th,.hk-tab-panel td{text-align:left;vertical-align:top;padding:12px 14px;border:1px solid var(--hk-ink)}
-.hk-tab-panel th{font-family:var(--hk-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:-.02em;background:var(--ct)}
-@media (max-width:809.98px){.hk-tab-panel{padding:24px 18px 26px;box-shadow:4px 4px 0 var(--ct)}.hk-tab-panel table,.hk-tab-panel tbody,.hk-tab-panel tr,.hk-tab-panel td{display:block}.hk-tab-panel thead{display:none}.hk-tab-panel tr{margin-bottom:12px;border:1px solid var(--hk-ink)}.hk-tab-panel td{border:0;padding:8px 12px}.hk-tab-panel td::before{content:attr(data-th);display:block;margin-bottom:4px;font-family:var(--hk-mono);font-size:11px;text-transform:uppercase;color:var(--hk-mute)}}
+.hk-case-body .hk-prose table{width:100%;border-collapse:collapse;margin:1.2em 0;font-size:15px;line-height:1.4}
+.hk-case-body .hk-prose th,.hk-case-body .hk-prose td{text-align:left;vertical-align:top;padding:12px 14px;border:1px solid var(--hk-ink)}
+.hk-case-body .hk-prose th{font-family:var(--hk-mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:-.02em;background:var(--ct)}
+@media (max-width:809.98px){.hk-tab-panel{padding:24px 18px 26px;box-shadow:4px 4px 0 var(--ct)}.hk-case-body .hk-prose table,.hk-case-body .hk-prose tbody,.hk-case-body .hk-prose tr,.hk-case-body .hk-prose td{display:block}.hk-case-body .hk-prose thead{display:none}.hk-case-body .hk-prose tr{margin-bottom:12px;border:1px solid var(--hk-ink)}.hk-case-body .hk-prose td{border:0;padding:8px 12px}.hk-case-body .hk-prose td::before{content:attr(data-th);display:block;margin-bottom:4px;font-family:var(--hk-mono);font-size:11px;text-transform:uppercase;color:var(--hk-mute)}}
 @media (prefers-reduced-motion:reduce){.hk-tab-panel.enter{animation:none}}
 /* The opening row of final screens on a case study is the first thing people see: show it larger. */
 .hk-case-body>.hk-prose:first-child+.hk-phones figure{max-width:236px;flex-basis:180px}
@@ -653,7 +653,8 @@
 @media (max-width:809.98px){.hk-dash{grid-template-columns:minmax(0,1fr)}.hk-car-bezel{width:100%}}
 
 /* bigger screen: console row under it */
-.hk-tab-panel .hk-car{margin-inline:-22px}
+.hk-case-body h2{scroll-margin-top:96px}
+.hk-case-body>.hk-prose{--ct:var(--hk-pink-t)}
 .hk-dash{padding:clamp(44px,5vw,60px) clamp(14px,2.6vw,30px) clamp(30px,3.4vw,40px)}
 .hk-console{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(14px,2.4vw,28px);padding-top:16px;border-top:1px solid rgba(255,255,255,.07)}
 .hk-console .hk-climate{grid-column:auto;margin:0;padding:0;border:0;justify-content:center;gap:14px}
@@ -667,7 +668,7 @@
 .hk-console .hk-key{min-width:38px;padding:0 7px}
 @media (max-width:1599.98px){.hk-side-keys{display:none}}
 @media (max-width:1079.98px){.hk-car-side{display:flex}.hk-console .hk-knob.temp{display:none}}
-@media (max-width:809.98px){.hk-tab-panel .hk-car{margin-inline:-10px}.hk-console{grid-template-columns:auto 1fr;grid-template-areas:"vol start" "clim clim";row-gap:16px}.hk-car-side{grid-area:vol}.hk-console .hk-car-ctl{grid-area:start;justify-self:end;flex-direction:row-reverse;gap:10px}.hk-console .hk-climate{grid-area:clim}.hk-start-hint{max-width:60px;text-align:right}}
+@media (max-width:809.98px){.hk-console{grid-template-columns:auto 1fr;grid-template-areas:"vol start" "clim clim";row-gap:16px}.hk-car-side{grid-area:vol}.hk-console .hk-car-ctl{grid-area:start;justify-self:end;flex-direction:row-reverse;gap:10px}.hk-console .hk-climate{grid-area:clim}.hk-start-hint{max-width:60px;text-align:right}}
 
 /* motion: the car settles in like a dash seen from the driver's seat, then its controls */
 .hk-car.rv{perspective:1400px}
@@ -680,8 +681,8 @@
 @keyframes hk-car-ping{0%{opacity:.9;transform:scale(.92)}70%,100%{opacity:0;transform:scale(1.25)}}
 .hk-car.on .hk-car-screen{animation:hk-boot .9s var(--hk-out)}
 @keyframes hk-boot{0%{filter:brightness(2.2) saturate(0)}100%{filter:none}}
-.hk-tab-panel .hk-flow li.rv,.hk-tab-panel tbody tr.rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--hk-out),transform .7s var(--hk-spring);transition-delay:calc(var(--rv) * 90ms)}
-.hk-tab-panel .hk-flow li.rv.in,.hk-tab-panel tbody tr.rv.in{opacity:1;transform:none}
+.hk-tab-panel .hk-flow li.rv,.hk-case-body .hk-prose tbody tr.rv{opacity:0;transform:translateY(18px);transition:opacity .5s var(--hk-out),transform .7s var(--hk-spring);transition-delay:calc(var(--rv) * 90ms)}
+.hk-tab-panel .hk-flow li.rv.in,.hk-case-body .hk-prose tbody tr.rv.in{opacity:1;transform:none}
 
 /* case-study section nav (like About's Bio / Story / Work card) */
 .hk-cnav{position:fixed;z-index:50;left:22px;top:50%;padding:10px;background:#fff;border-radius:22px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 34px rgba(17,18,18,.1);opacity:0;pointer-events:none;transform:translate(-14px,-50%);transition:opacity .4s var(--hk-out),transform .5s var(--hk-spring)}

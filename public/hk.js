@@ -60,6 +60,9 @@
     $$("[data-tabs]").forEach(tabsBlock);
     $$("[data-car]").forEach(carBlock);
     $$("[data-cnav]").forEach(caseNav);
+    // The case body was hidden until mount, so the browser may have missed the fragment.
+    var section = document.getElementById(location.hash.slice(1));
+    if (section && section.matches(".hk-case-body h2")) section.scrollIntoView();
     panelReveal();
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);

@@ -121,59 +121,6 @@ When the old context pop-up came back as a wall of information that didn't guide
 /media/briefly-final/light-transcript.jpg | The transcript follows the audio, sentence by sentence.
 :::
 
-== CarPlay | pink
-### Designing for the drive
-
-Commuting and driving are when people listen most, so CarPlay was part of the plan from September. In a car the rules change. The driver gets a glance, not attention. Apple supplies the templates, so the design lives in the content: what each row says, in what order, and how few taps it takes to start listening.
-
-:::car Real screens from Xcode's CarPlay Simulator, running Briefly on my iPhone. Push start, then pick a tab.
-home: /media/briefly-carplay/carplay-home.jpg
-tap: 6.3% 50%
-loading: /media/briefly-carplay/loading.jpg
-For You | /media/briefly-carplay/for-you.jpg
-Following | /media/briefly-carplay/following.jpg
-Recent | /media/briefly-carplay/recent.jpg
-Library | /media/briefly-carplay/library.jpg
-Now Playing | /media/briefly-carplay/now-playing.jpg
-:::
-
-My principles for the car:
-
-- **Glanceable.** Every row reads in one look. The brief length comes first ("5 min · The Diary Of A CEO"), so a long show name can't push it off the screen.
-- **One tap to sound.** A "Play For You" row at the top starts your personal queue straight away.
-- **Short titles, cut cleanly.** Car titles stop at 32 characters and break at a word, never mid-word.
-- **Honest controls.** If a control can't show the truth, it's hidden until it can. The speed button showed "0x" while audio played, so I had it hidden until a native fix could show the real speed.
-- **Voice first.** "Play with Siri" sits in the list, so the driver doesn't have to touch the screen at all.
-
-:::flow
-September: plan the car experience around the commute
-October 23: CarPlay v1 is live in TestFlight, and I turn on v2 with four tabs
-*October 29: I test in a real car. The screen blurs, then the app crashes
-November 1: reports of lag and missing audio, checked against real sessions
-*November 22: I photograph it on a car head unit and run a UX audit
-November 23: build 88 ships every fix from the audit
-:::
-
-### Testing in a real car
-
-The simulator said CarPlay worked. My car said otherwise: the screen blurred and the app crashed. The cause was a library storing the ID of the car's own Now Playing screen, which doesn't exist. Alongside the fix, I asked for a "Loading…" screen, so the car never sits on a blur while the app starts. Simulator runs cost real money on rented Macs, so I had every run batch its checks instead of spending one run per question.
-
-When drivers reported lag and briefs that didn't play, I asked to see the real CarPlay sessions in our analytics before anyone guessed at a fix, and had CarPlay events added so we could follow a drive from start to finish. That traced one cause: the phone's feed autoplay could replace the brief the car had just started.
-
-### The audit, and what changed
-
-On November 22 I photographed Briefly on a car head unit and had it audited against Apple's CarPlay guidelines. CarPlay worked: lists loaded with real cover art and a tap started playback. But the five findings were all glance problems, and I took each one:
-
-| What the driver saw | What I changed |
-| --- | --- |
-| Long show names pushed the brief length off the screen | Length first on every row |
-| Titles cut off after about 30 characters, mid-word | 32-character car titles that break at a word |
-| The Now Playing third line was cut in the middle | A short third line that fits |
-| The speed button said "0x" while audio played | Hidden at first, then a real speed in build 88 |
-| No one-tap way to start listening | "Play For You" and "Play with Siri" rows |
-
-Build 88 also brought back 15 second skip-back and Save on the car's Now Playing screen. Its new native code compiled on the first try.
-
 == Onboarding | green
 ### The tour that talks like a text thread
 
@@ -233,6 +180,58 @@ AI coding agents built most of Briefly from my written design rules. Every desig
 
 I wrote about how I direct the agents in [Directing the build, not just the design](/blog/directing-the-build-not-just-the-design). The [Making of Briefly](/making-of-briefly) guide shows the rules, the tech stack and every screen at each stage.
 :::
+
+## CarPlay
+
+Commuting and driving are when people listen most, so CarPlay was part of the plan from September. In a car the rules change. The driver gets a glance, not attention. Apple supplies the templates, so the design lives in the content: what each row says, in what order, and how few taps it takes to start listening.
+
+:::car Real screens from Xcode's CarPlay Simulator, running Briefly on my iPhone. Press Start for a tour, or choose a screen below the dashboard.
+home: /media/briefly-carplay/carplay-home.jpg
+tap: 6.3% 50%
+loading: /media/briefly-carplay/loading.jpg
+For You | /media/briefly-carplay/for-you.jpg
+Following | /media/briefly-carplay/following.jpg
+Recent | /media/briefly-carplay/recent.jpg
+Library | /media/briefly-carplay/library.jpg
+Now Playing | /media/briefly-carplay/now-playing.jpg
+:::
+
+My principles for the car:
+
+- **Glanceable.** Every row reads in one look. The brief length comes first ("5 min · The Diary Of A CEO"), so a long show name can't push it off the screen.
+- **One tap to sound.** A "Play For You" row at the top starts your personal queue straight away.
+- **Short titles, cut cleanly.** Car titles stop at 32 characters and break at a word, never mid-word.
+- **Honest controls.** If a control can't show the truth, it's hidden until it can. The speed button showed "0x" while audio played, so I had it hidden until a native fix could show the real speed.
+- **Voice first.** "Play with Siri" sits in the list, so the driver doesn't have to touch the screen at all.
+
+:::flow
+September: plan the car experience around the commute
+October 23: CarPlay v1 is live in TestFlight, and I turn on v2 with four tabs
+*October 29: I test in a real car. The screen blurs, then the app crashes
+November 1: reports of lag and missing audio, checked against real sessions
+*November 22: I photograph it on a car head unit and run a UX audit
+November 23: build 88 ships every fix from the audit
+:::
+
+### Testing in a real car
+
+The simulator said CarPlay worked. My car said otherwise: the screen blurred and the app crashed. The cause was a library storing the ID of the car's own Now Playing screen, which doesn't exist. Alongside the fix, I asked for a "Loading…" screen, so the car never sits on a blur while the app starts. Simulator runs cost real money on rented Macs, so I had every run batch its checks instead of spending one run per question.
+
+When drivers reported lag and briefs that didn't play, I asked to see the real CarPlay sessions in our analytics before anyone guessed at a fix, and had CarPlay events added so we could follow a drive from start to finish. That traced one cause: the phone's feed autoplay could replace the brief the car had just started.
+
+### The audit, and what changed
+
+On November 22 I photographed Briefly on a car head unit and had it audited against Apple's CarPlay guidelines. CarPlay worked: lists loaded with real cover art and a tap started playback. But the five findings were all glance problems, and I took each one:
+
+| What the driver saw | What I changed |
+| --- | --- |
+| Long show names pushed the brief length off the screen | Length first on every row |
+| Titles cut off after about 30 characters, mid-word | 32-character car titles that break at a word |
+| The Now Playing third line was cut in the middle | A short third line that fits |
+| The speed button said "0x" while audio played | Hidden at first, then a real speed in build 88 |
+| No one-tap way to start listening | "Play For You" and "Play with Siri" rows |
+
+Build 88 also brought back 15 second skip-back and Save on the car's Now Playing screen. Its new native code compiled on the first try.
 
 ## Who did what
 
