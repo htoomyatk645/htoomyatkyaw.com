@@ -56,6 +56,10 @@
     }
     $$("[data-thread]").forEach(threadBlock);
     $$("[data-lab]").forEach(labBlock);
+    $$("[data-tabs]").forEach(tabsBlock);
+    $$("[data-car]").forEach(carBlock);
+    $$("[data-cnav]").forEach(caseNav);
+    panelReveal();
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);
     $$("[data-game]").forEach(game);
@@ -85,6 +89,132 @@
     }
     var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); show(0); } }, { threshold: 0.35 });
     io.observe(el);
+  }
+
+  // -------------------------------------------------------------------- tabs
+  // Without JS every panel shows, one after another. With JS only the chosen
+  // one does; arrow keys, Home and End move between tabs (WAI-ARIA pattern).
+  // Case-study section nav: moved to <body> (Framer wrappers can be transformed,
+  // which breaks position:fixed). The black tile slides to the section in view.
+  function caseNav(nav) {
+    document.body.appendChild(nav);
+    var links = [].slice.call(nav.querySelectorAll("a")), ind = nav.querySelector(".hk-cnav-ind"), ol = nav.querySelector("ol");
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var body = document.querySelector(".hk-case-body"), cur = -1, ticking = false;
+    function place() {
+      var a = links[cur]; if (!a) { ind.style.opacity = 0; return; }
+      ind.style.opacity = 1;
+      ind.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+      ind.style.width = a.offsetWidth + "px"; ind.style.height = a.offsetHeight + "px";
+      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - (ol.clientWidth - a.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    function update() {
+      ticking = false;
+      var line = innerHeight * 0.35, idx = -1;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) idx = i; });
+      var r = body && body.getBoundingClientRect();
+      nav.classList.toggle("show", !!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+      if (idx !== cur) {
+        cur = idx;
+        links.forEach(function (a, i) { if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        place();
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", function () { place(); onScroll(); });
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var h = heads[i]; if (!h) return;
+        scrollTo({ top: h.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? "auto" : "smooth" });
+        history.replaceState(null, "", "#" + h.id);
+      });
+    });
+    update();
+  }
+
+  // Inside tab panels, timelines, tables and the car rise in one after another
+  // when they scroll into view (or when their tab is opened).
+  function panelReveal() {
+    var els = $$(".hk-tab-panel .hk-flow li, .hk-tab-panel tbody tr, .hk-car");
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    els.forEach(function (el) {
+      var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.classList.add("rv"); el.style.setProperty("--rv", sib); io.observe(el);
+    });
+  }
+
+  // A car dashboard: push to start, the screen boots to the CarPlay home,
+  // the app icon is tapped, Briefly loads, then its screens step by.
+  function carBlock(el) {
+    el.classList.add("js");
+    var btn = el.querySelector(".hk-start"), tap = el.querySelector(".hk-car-tap");
+    var imgs = [].slice.call(el.querySelectorAll(".hk-car-screen img"));
+    var tabs = [].slice.call(el.querySelectorAll(".hk-car-tabs button"));
+    var timers = [], cycle = null, on = false, cur = -1, seen = true;
+    function show(key) {
+      imgs.forEach(function (im) { im.classList.toggle("is-on", im.getAttribute("data-s") === String(key)); });
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.getAttribute("data-i") === String(key))); });
+      if (typeof key === "number") cur = key;
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function stop() { timers.forEach(clearTimeout); timers = []; clearInterval(cycle); cycle = null; }
+    function auto() {
+      clearInterval(cycle);
+      if (reduce || tabs.length < 2) return;
+      cycle = setInterval(function () { if (seen && !document.hidden) show((cur + 1) % tabs.length); }, 3200);
+    }
+    function start() {
+      on = true; el.classList.add("on"); btn.setAttribute("aria-pressed", "true");
+      imgs.forEach(function (im) { im.loading = "eager"; });
+      if (reduce) { show(0); return; }
+      show("home");
+      later(function () { tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go"); }, 1700);
+      later(function () { show(imgs.some(function (im) { return im.getAttribute("data-s") === "loading"; }) ? "loading" : 0); }, 2200);
+      later(function () { show(0); auto(); }, 3300);
+    }
+    function off() { stop(); on = false; el.classList.remove("on", "hazard-on"); btn.setAttribute("aria-pressed", "false"); }
+    show(-1);
+    btn.addEventListener("click", function () { if (on) off(); else start(); });
+    var hz = el.querySelector(".hk-key.hazard");
+    if (hz) hz.addEventListener("click", function () { el.classList.toggle("hazard-on"); });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        if (!on) { on = true; el.classList.add("on"); btn.setAttribute("aria-pressed", "true"); }
+        stop(); show(+t.getAttribute("data-i"));
+      });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(el);
+  }
+
+  function tabsBlock(el) {
+    var tabs = $$("[role=tab]", el), panels = $$("[role=tabpanel]", el);
+    el.classList.add("js");
+    function pick(i, focus) {
+      tabs.forEach(function (t, k) { var on = k === i; t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; panels[k].hidden = !on; });
+      if (focus) tabs[i].focus();
+      var p = panels[i]; p.classList.remove("enter"); void p.offsetWidth; if (!reduce) p.classList.add("enter");
+      $$("video[data-autoplay]", p).forEach(function (v) { var r = v.play(); if (r && r.catch) r.catch(function () {}); });
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        pick(i);
+        // Keep the tab row in view when a long panel is swapped for a short one.
+        var top = el.getBoundingClientRect().top;
+        if (top < 0) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+      });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, j = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (j !== undefined) { e.preventDefault(); pick(j, true); }
+      });
+    });
+    var start = 0, h = location.hash.slice(1);
+    tabs.forEach(function (t, i) { if (h && t.textContent.toLowerCase().replace(/^\d+/, "").replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "") === h) start = i; });
+    pick(start);
   }
 
   // -------------------------------------------------------- cut-and-add lab

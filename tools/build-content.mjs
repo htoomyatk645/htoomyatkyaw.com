@@ -74,9 +74,17 @@ function markdown(src) {
     const fence = line.match(/^:::(\w+)\s*(.*)$/);
     if (fence) {
       const inner = [];
-      while (++i < lines.length && lines[i].trim() !== ":::") inner.push(lines[i]);
+      // Fences can nest (a :::tabs panel can hold :::phones), so count depth.
+      for (let depth = 0; ++i < lines.length;) {
+        if (lines[i].trim() === ":::") { if (!depth--) break; }
+        else if (/^:::\w/.test(lines[i])) depth++;
+        inner.push(lines[i]);
+      }
       const [, name, arg] = fence;
-      if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
+      if (name === "car") { flush(); parts.push({ block: car(inner, arg) }); }
+      else if (name === "quotes") { flush(); parts.push({ block: quotes(inner, arg) }); }
+      else if (name === "tabs") { flush(); parts.push({ block: tabs(arg, inner) }); }
+      else if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
       else if (name === "thread") { flush(); parts.push({ block: thread(inner) }); }
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
@@ -88,7 +96,7 @@ function markdown(src) {
     }
     const head = line.match(/^(#{2,3})\s+(.*)$/);
     if (head) {
-      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
+      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}" id="s-${slugify(head[2])}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
       continue;
     }
     if (/^---+$/.test(line.trim())) { html += "<hr>"; continue; }
@@ -100,6 +108,14 @@ function markdown(src) {
       html += `<${tag}>${items.map((t) => `<li>${inline(t)}</li>`).join("")}</${tag}>`;
       continue;
     }
+    if (line.trim().startsWith("|")) {
+      const rows = [];
+      for (; i < lines.length && lines[i].trim().startsWith("|"); i++) rows.push(lines[i].trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim()));
+      i--;
+      const [headRow, ...rest] = rows, bodyRows = rest.filter((r) => !r.every((c) => /^:?-+:?$/.test(c)));
+      html += `<table><thead><tr>${headRow.map((c) => `<th scope="col">${inline(c)}</th>`).join("")}</tr></thead><tbody>${bodyRows.map((r) => `<tr>${r.map((c, k) => `<td data-th="${esc(headRow[k] || "")}">${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      continue;
+    }
     if (line.startsWith(">")) {
       const quote = [];
       for (; i < lines.length && lines[i].startsWith(">"); i++) quote.push(lines[i].replace(/^>\s?/, ""));
@@ -108,7 +124,7 @@ function markdown(src) {
       continue;
     }
     const para = [];
-    for (; i < lines.length && lines[i].trim() && !/^(#{2,3}\s|:::|>|\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) para.push(lines[i].trim());
+    for (; i < lines.length && lines[i].trim() && !/^(#{2,3}\s|:::|>|\s*\||\s*([-*]|\d+\.)\s)/.test(lines[i]); i++) para.push(lines[i].trim());
     i--;
     html += `<p>${inline(para.join(" "))}</p>`;
   }
@@ -153,6 +169,91 @@ function anim(arg, inner) {
 function thread(inner) {
   const lines = inner.map((l) => l.match(/^\s*([<>])\s*(.*)$/)).filter(Boolean);
   return `<div class="hk-thread" data-thread role="group" aria-label="Text thread"><span class="hk-thread-top">Text thread</span>${lines.map((m) => `<p class="hk-b ${m[1] === ">" ? "in" : "out"}">${inline(m[2])}</p>`).join("")}<span class="hk-typing" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+}
+
+// :::car Caption under the dashboard (optional)
+// home: /media/carplay-home.jpg       the car's home screen, shown right after start
+// tap: 6% 50%                         where the app icon sits on that screen
+// loading: /media/loading.jpg         the app's launch screen
+// For You | /media/for-you.jpg        then one line per screen; each gets a button
+// :::
+// A car dashboard with a push-to-start button. Pressing it powers the screen on,
+// shows the car's home screen, taps the app and steps through its screens (hk.js).
+// Cosmetic controls around the car screen. aria-hidden: they only dress the dash.
+const knob = (cls, label) => `<span class="hk-knob ${cls}"><i></i></span><span class="hk-ctl-l">${label}</span>`;
+const hkey = (inner, cls = "") => `<span class="hk-key${cls ? " " + cls : ""}" role="presentation">${inner}</span>`;
+const ICON = {
+  hazard: '<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.5 16.4 17H7.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  fan: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 10c-1-4 1-7 3-6s1 4-1 6m-2 4c1 4-1 7-3 6s-1-4 1-6m2-2c4-1 7 1 6 3s-4 1-6-1m-2-2c-4 1-7-1-6-3s4-1 6 1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  front: '<svg viewBox="0 0 24 24"><path d="M3 17c2-7 16-7 18 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 6c-1 1 1 2 0 3m3-4c-1 1 1 2 0 3m3-2c-1 1 1 2 0 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  rear: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9c-1 1 1 2 0 3s1 2 0 3m3-6c-1 1 1 2 0 3s1 2 0 3m3-6c-1 1 1 2 0 3s1 2 0 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  recirc: '<svg viewBox="0 0 24 24"><path d="M3 16h14a4 4 0 0 0 0-8H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m10 5-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const CAR_LEFT = `<div class="hk-car-side" aria-hidden="true">${knob("vol", "Vol")}<span class="hk-side-keys">${hkey("Home")}${hkey("Back")}${hkey("&#9654;&#10074;&#10074;")}</span></div>`;
+const CAR_CLIMATE = `<div class="hk-climate" aria-hidden="true"><span class="hk-zone">${knob("temp", "Driver")}<span class="hk-lcd"><b>72</b>°</span></span><span class="hk-keys">${hkey("A/C", "led")}${hkey("Auto", "led")}${hkey(ICON.fan)}${hkey(ICON.hazard, "hazard")}${hkey(ICON.front)}${hkey(ICON.rear)}${hkey(ICON.recirc)}</span><span class="hk-zone r"><span class="hk-lcd"><b>70</b>°</span>${knob("temp", "Pass.")}</span></div>`;
+
+function car(inner, caption) {
+  const opt = {}, screens = [];
+  for (const l of inner.filter((x) => x.trim())) {
+    const kv = l.match(/^(home|tap|loading):\s*(.+)$/);
+    if (kv) opt[kv[1]] = kv[2].trim();
+    else { const [label, src] = l.split("|").map((x) => x.trim()); screens.push({ label, src }); }
+  }
+  const [tx, ty] = (opt.tap || "50% 50%").split(/\s+/);
+  const img = (src, key, alt, on) => `<img src="${esc(src)}" alt="${esc(alt)}" data-s="${key}" loading="lazy" width="800" height="480"${on ? ' class="is-on"' : ""}>`;
+  const shots = [
+    opt.home ? img(opt.home, "home", "CarPlay home screen") : "",
+    opt.loading ? img(opt.loading, "loading", "Briefly loading in CarPlay") : "",
+    ...screens.map((sc, i) => img(sc.src, i, `Briefly in CarPlay: ${sc.label}`, i === 0)),
+  ].join("");
+  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-gloss" aria-hidden="true"></span><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span><div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-console">${CAR_LEFT}${CAR_CLIMATE}<div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div></div></div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::quotes Caption under the cards (optional)
+// Name | Who they are | The quote, word for word
+// Name | Who they are | 4.5 | /media/photo.jpg | The quote   (stars out of 5, halves allowed)
+// :::
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9z"/></svg>';
+function stars(r) {
+  const n = Math.max(0, Math.min(5, Number(r)));
+  let out = "";
+  for (let i = 0; i < 5; i++) {
+    const fill = Math.max(0, Math.min(1, n - i));
+    out += `<span class="hk-star" style="--f:${fill * 100}%">${STAR}${STAR}</span>`;
+  }
+  return `<span class="hk-stars" role="img" aria-label="${n} out of 5 stars">${out}</span>`;
+}
+function quotes(inner, caption) {
+  const items = inner.filter((l) => l.trim()).map((l) => l.split("|").map((x) => x.trim()));
+  const tones = ["yellow", "cyan", "pink", "green", "violet"];
+  const card = (f, i) => {
+    let [name, who, ...q] = f;
+    let rating = "", photo = "";
+    if (/^\d(\.5)?$/.test(q[0] || "")) { rating = q.shift(); if (/^\/media\//.test(q[0] || "")) photo = q.shift(); }
+    return `<blockquote class="hk-quote c-${tones[i % tones.length]}" style="--i:${i}">${rating ? stars(rating) : ""}<p>${inline(q.join(" | "))}</p><footer>${photo ? `<img src="${esc(photo)}" alt="" width="40" height="40" loading="lazy">` : ""}<span class="hk-quote-who"><b>${esc(name)}</b>${who ? `<span>${esc(who)}</span>` : ""}</span></footer></blockquote>`;
+  };
+  return `<figure class="hk-quotes" data-rise><div class="hk-quotes-row">${items.map(card).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::tabs Label for screen readers
+// == Tab name | color        starts a panel (color: yellow, pink, cyan, green, violet)
+// Markdown for the panel, including other blocks such as :::phones.
+// :::
+// Panels are all visible without JavaScript; hk.js turns them into tabs.
+let tabsN = 0;
+function tabs(label, inner) {
+  const panels = [];
+  for (const l of inner) {
+    const m = l.match(/^==\s*(.*)$/);
+    if (m) { const [name, color] = m[1].split("|").map((x) => x.trim()); panels.push({ name, color: color || "yellow", lines: [] }); }
+    else if (panels.length) panels[panels.length - 1].lines.push(l);
+  }
+  const id = `hk-tabs-${++tabsN}`;
+  const body = (p) => markdown(p.lines.join("\n")).map((x) => x.html ? `<div class="hk-prose">${x.html}</div>` : x.block).join("");
+  return `<section class="hk-tabs" data-tabs data-rise aria-label="${esc(label || "Tabs")}">
+<div class="hk-tabs-list" role="tablist" aria-label="${esc(label || "Tabs")}">${panels.map((p, i) => `<button type="button" role="tab" class="c-${esc(p.color)}" id="${id}-t${i}" aria-controls="${id}-p${i}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}"><small>${String(i + 1).padStart(2, "0")}</small>${esc(p.name)}</button>`).join("")}</div>
+${panels.map((p, i) => `<div class="hk-tab-panel c-${esc(p.color)}" role="tabpanel" id="${id}-p${i}" aria-labelledby="${id}-t${i}" tabindex="0"><h3 class="hk-tab-h">${esc(p.name)}</h3>${body(p)}</div>`).join("\n")}
+</section>`;
 }
 
 // :::phones            Phone screenshots side by side, each with a caption.
@@ -305,6 +406,48 @@ ${others.length ? `<aside class="hk-more"><p class="hk-hand hk-more-h" data-rise
 });
 prune("blog", posts.map((p) => p.slug));
 
+
+// ---------------------------------------------------------------- case-study section nav
+// A floating nav like the About page's Bio / Story / Work card: one tile per h2,
+// with a short label and an icon picked from the heading. hk.js tracks the active one.
+function slugify(t) { return String(t).toLowerCase().replace(/<[^>]+>|&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+const NAV_ICONS = {
+  flower: '<path fill-rule="evenodd" d="M12 2.5a4 4 0 0 1 3.7 2.4 4 4 0 0 1 4.6 4.6A4 4 0 0 1 21.5 12a4 4 0 0 1-1.2 2.5 4 4 0 0 1-4.6 4.6A4 4 0 0 1 12 21.5a4 4 0 0 1-3.7-2.4 4 4 0 0 1-4.6-4.6A4 4 0 0 1 2.5 12a4 4 0 0 1 1.2-2.5 4 4 0 0 1 4.6-4.6A4 4 0 0 1 12 2.5ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',
+  steps: '<path d="M3 5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h0a3 3 0 0 1 3 3v0a1 1 0 0 0 1 1h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1h0a3 3 0 0 1-3-3v0a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/>',
+  sparkle: '<path fill-rule="evenodd" d="M2 2h20v20H2Zm10 2.5c-.6 4.6-2.9 6.9-7.5 7.5 4.6.6 6.9 2.9 7.5 7.5.6-4.6 2.9-6.9 7.5-7.5-4.6-.6-6.9-2.9-7.5-7.5Z"/>',
+  phone: '<path fill-rule="evenodd" d="M7 1.5h10a2.5 2.5 0 0 1 2.5 2.5v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5Zm.5 4v12h9v-12Z"/>',
+  quote: '<path d="M3 6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5c0 4.5-2.5 7.5-6.5 8.5l-.8-2.2C6 16.4 7 14.8 7.3 13H5a2 2 0 0 1-2-2Zm10 0a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5c0 4.5-2.5 7.5-6.5 8.5l-.8-2.2c2.3-.9 3.3-2.5 3.6-4.3H15a2 2 0 0 1-2-2Z"/>',
+  people: '<circle cx="8" cy="7" r="3.5"/><circle cx="17" cy="8" r="3"/><path d="M1.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7Zm14 0c0-2.5-.8-4.6-2.1-6.1A5.5 5.5 0 0 1 22.5 18.5V20Z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7Z"/><path d="m4.4 10.7 7.6 3.8 7.6-3.8L22 12l-10 5-10-5Z"/><path d="m4.4 15.7 7.6 3.8 7.6-3.8L22 17l-10 5-10-5Z"/>',
+  swatch: '<rect x="2" y="2" width="9" height="9" rx="2.5"/><circle cx="17.5" cy="6.5" r="4.5"/><path d="M6.5 13 11 21H2Z"/><rect x="13" y="13" width="9" height="9" rx="4.5" transform="rotate(45 17.5 17.5)"/>',
+  check: '<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm4.3 6.3-5.6 5.7-2.9-2.9-1.9 1.9 4.8 4.8 7.5-7.6Z"/>',
+  bulb: '<path d="M12 1.5a7.5 7.5 0 0 1 4.5 13.5c-.8.6-1.2 1.4-1.2 2.3V18H8.7v-.7c0-.9-.4-1.7-1.2-2.3A7.5 7.5 0 0 1 12 1.5ZM8.7 19.5h6.6V21a1.5 1.5 0 0 1-1.5 1.5h-3.6A1.5 1.5 0 0 1 8.7 21Z"/>',
+  alert: '<path fill-rule="evenodd" d="M10.3 2.9a2 2 0 0 1 3.4 0l9 15.6a2 2 0 0 1-1.7 3H3a2 2 0 0 1-1.7-3Zm.4 5.6.4 6h1.8l.4-6Zm1.3 7.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>',
+  search: '<path fill-rule="evenodd" d="M10.5 2a8.5 8.5 0 0 1 6.8 13.6l4.6 4.6-2.1 2.1-4.6-4.6A8.5 8.5 0 1 1 10.5 2Zm0 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>',
+  grid: '<rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="4.5"/>',
+  cross: '<path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm3.2 4.1L6.1 8.2 9.9 12l-3.8 3.8 2.1 2.1 3.8-3.8 3.8 3.8 2.1-2.1-3.8-3.8 3.8-3.8-2.1-2.1-3.8 3.8Z"/>',
+  lock: '<path fill-rule="evenodd" d="M12 1.5A5.5 5.5 0 0 1 17.5 7v3H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2h1.5V7A5.5 5.5 0 0 1 12 1.5Zm0 3A2.5 2.5 0 0 0 9.5 7v3h5V7A2.5 2.5 0 0 0 12 4.5Z"/>',
+  building: '<path fill-rule="evenodd" d="M3 22V8l6-4v4l6-4v4l6-4v18Zm4-9v3h3v-3Zm7 0v3h3v-3Z"/>',
+};
+const NAV_RULES = [
+  [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
+  [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
+  [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
+  [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
+  [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
+  [/private|privacy/, "Privacy", "lock"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
+];
+function sectionNav(body) {
+  const items = [...body.matchAll(/<h2 data-n="\d+" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => {
+    const text = h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").toLowerCase();
+    const rule = NAV_RULES.find(([re]) => re.test(text));
+    const label = rule ? rule[1] : text.split(/\s+/).slice(0, 2).join(" ");
+    return { id, label, icon: NAV_ICONS[rule ? rule[2] : "flower"] };
+  });
+  if (items.length < 2) return "";
+  return `<nav class="hk-cnav" aria-label="Sections of this case study" data-cnav><ol><li class="hk-cnav-ind" aria-hidden="true"></li>${items.map((it) => `<li><a href="#${it.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${it.icon}</svg><span>${esc(it.label)}</span></a></li>`).join("")}</ol></nav>`;
+}
+
 // ---------------------------------------------------------------- case studies
 const caseShell = shell("case-study.html");
 const cases = load("case-studies");
@@ -316,7 +459,7 @@ for (const c of cases) {
   const block = `<article class="hk hk-case">${draftBar(c)}
 <header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
 <dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
-<div class="hk-case-body">${body}</div>${c.announce ? `<div class="hk-announce" role="status" data-announce><span class="hk-announce-k">${esc(c.announceLabel || "Heads up")}</span><p>${inline(c.announce)}</p><button type="button" data-announce-close>Got it</button></div>` : ""}</article>`;
+<div class="hk-case-body">${body}</div>${sectionNav(body)}${c.announce ? `<div class="hk-announce" role="status" data-announce><span class="hk-announce-k">${esc(c.announceLabel || "Heads up")}</span><p>${inline(c.announce)}</p><button type="button" data-announce-close>Got it</button></div>` : ""}</article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",
     title: `${c.title} | Htoo Myat Kyaw`, description: c.tagline || "", url: `/case-study/${c.slug}`, noindex: c.draft,
