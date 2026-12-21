@@ -82,6 +82,7 @@ function markdown(src) {
       }
       const [, name, arg] = fence;
       if (name === "car") { flush(); parts.push({ block: car(inner, arg) }); }
+      else if (name === "solutions") { flush(); parts.push({ block: solutions(inner) }); }
       else if (name === "quotes") { flush(); parts.push({ block: quotes(inner, arg) }); }
       else if (name === "tabs") { flush(); parts.push({ block: tabs(arg, inner) }); }
       else if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
@@ -141,6 +142,26 @@ const media = (src, alt) => /\.html$/i.test(src)
   : /\.(mp4|webm|mov)$/i.test(src)
   ? `<video src="${esc(src)}" muted loop playsinline preload="metadata" aria-label="${esc(alt)}"></video>`
   : `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" draggable="false">`;
+
+// Rekursio: one sealed box per line, with no hidden solution details.
+function solutions(lines) {
+  return `<link rel="stylesheet" href="/media/rekursio/solutions.css">
+<div class="rk-solutions">${lines.filter(line => line.trim()).map((label, i) => `
+  <div class="rk-box" data-rise style="--i:${i * 2}">
+    <h3>${esc(label)}</h3>
+    <svg aria-hidden="true" viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+      <ellipse cx="100" cy="136" rx="86" ry="18" stroke-dasharray="3 4" opacity=".4"/>
+      <g class="rk-parcel">
+        <path d="M36 43 100 11 164 43 164 111 100 143 36 111Z" fill="var(--surface)"/>
+        <path d="M36 43 100 75 100 143 36 111Z" fill="currentColor"/>
+        <path d="M100 75 164 43M68 27 132 59V79L139 71 146 72V52L82 20Z" fill="currentColor"/>
+        <path d="M54 67V60H61V54H76V60H82V76H76V82H71V87H63V77H69V71H74V62H62V67ZM63 92H71V100H63Z" transform="matrix(1 .5 0 1 0 -18)" fill="var(--surface)" stroke="none"/>
+        <path d="M114 112V124M118 110V122M124 107V119M127 105.5V117.5M133 102.5V114.5M141 98.5V110.5M145 96.5V108.5M150 94V106"/>
+      </g>
+    </svg>
+    <span>Coming soon</span>
+  </div>`).join("")}</div>`;
+}
 
 // :::video /media/x.mp4          A single framed video or image with a caption.
 // Caption text
@@ -456,6 +477,7 @@ const NAV_ICONS = {
   building: '<path fill-rule="evenodd" d="M3 22V8l6-4v4l6-4v4l6-4v18Zm4-9v3h3v-3Zm7 0v3h3v-3Z"/>',
 };
 const NAV_RULES = [
+  [/^the solution$/, "Solution", "lock"],
   [/carplay/, "CarPlay", "car"],
   [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
   [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],

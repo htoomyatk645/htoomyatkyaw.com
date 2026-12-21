@@ -1,0 +1,40 @@
+.rk-solutions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 20px);
+  max-width: 720px;
+  margin: -24px auto 56px;
+}
+.rk-box {
+  --surface: #101310;
+  color: #d5f5a3;
+  background: radial-gradient(circle, color-mix(in srgb, currentColor 17%, transparent) 1px, transparent 1px) 50% 50% / 16px 16px var(--surface);
+  border: 2px solid #101310;
+  padding: clamp(16px, 3vw, 28px) 6px;
+  display: grid;
+  justify-items: center;
+  gap: clamp(12px, 2vw, 22px);
+}
+.rk-box:nth-child(even) {
+  --surface: #d5f5a3;
+  color: #101310;
+}
+.rk-box h3, .rk-box span {
+  margin: 0;
+  font: 500 clamp(11px, 1.4vw, 14px)/1.2 var(--hk-mono);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.rk-box span {
+  padding: 5px 9px;
+  border: 1px solid;
+  border-radius: 5px;
+  font-size: clamp(10px, 1.2vw, 12px);
+}
+.rk-box svg { width: min(85%, 200px); }
+@media (prefers-reduced-motion: no-preference) {
+  .rk-box.in .rk-parcel { animation: rk-settle .8s var(--hk-out) calc(var(--i) * 90ms) backwards; }
+  .rk-parcel { transition: transform .35s var(--hk-out); }
+  .rk-box:hover .rk-parcel { transform: translateY(-8px); }
+  @keyframes rk-settle { from { transform: translateY(-10px); } }
+}

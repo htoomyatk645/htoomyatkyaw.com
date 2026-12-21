@@ -10,7 +10,7 @@ industry: Healthcare operations
 announce: A winter break project. I'm using Rekursio to learn hardware and electronics from scratch: circuits, microcontrollers, sensors and computer vision.
 ---
 :::decision In progress
-This venture is still being built. I'm keeping the solution quiet for now, and more info is coming soon.
+I'm building Rekursio and keeping both solutions under wraps for now.
 :::
 
 ## The industry
@@ -27,6 +27,15 @@ Hospitals run on mobile equipment like infusion pumps, monitors, ventilators and
 - **About 12% of a shift.** In a 2015 international survey of 209 nurses and 30 doctors, respondents said about 12% of their shift goes to looking for equipment. ([HIMSS](https://www.himss.org/resources/applying-rtls-technology-improve-nurse-efficiency-and-patient-care/))
 - **In use about 40% of the time.** Pumps, ventilators, telemetry units and monitors make up about 95% of a hospital's clinical asset inventory, yet they're in use little more than 40% of the time. ([Fierce Healthcare](https://www.fiercehealthcare.com/finance/hospitals-waste-millions-portable-equipment))
 - **Second-biggest time waster.** A 2010 Healthcare Management Council survey of nurses ranked finding supplies and equipment as the second-biggest waste of their time. ([HIMSS](https://www.himss.org/resources/applying-rtls-technology-improve-nurse-efficiency-and-patient-care/))
+
+## The solution
+
+I'm working on two ways to help nurses find equipment that's ready to use. I'll share the details here soon.
+
+:::solutions
+Solution 01
+Solution 02
+:::
 
 ## Why it's a hardware project
 

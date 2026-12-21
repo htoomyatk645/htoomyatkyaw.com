@@ -4,7 +4,9 @@ tagline: A study app that turns lecture slides into flashcards and schedules the
 year: 2026
 tags: Product design, Brand, Cognitive science
 role: Product and brand designer
-timeline: 2026, in progress
+timeline: 2026, four days
+announceLabel: Launch note
+announce: I developed and shipped Recursion in four days.
 team: Solo, with Claude as the deck builder
 platform: iPhone, iPad and Mac
 ---
@@ -13,7 +15,7 @@ platform: iPhone, iPad and Mac
 - **The problem:** students re-read slides because making good flashcards takes longer than the lecture did, and they review on the wrong days.
 - **What I designed:** send your lecture slides, Claude builds a deck of cards and diagrams, and Recursion schedules each card with a spaced-repetition model (FSRS) so you review it just before you would forget it.
 - **My part:** the product flow, every screen across iPhone, iPad and Mac in two versions, the brand system, and the splash motion.
-- **Where it is:** a full brand system and two rounds of design, from wireframes to v2.
+- **Where it is:** shipped after four days of development.
 
 ## The problem
 
