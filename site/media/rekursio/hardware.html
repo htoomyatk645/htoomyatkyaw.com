@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rekursio hardware, in 3D</title>
+<!-- Cartoon 3D models of the parts I'm learning on for Rekursio. Toon shading with
+     inked outlines, built from primitives in three.js (vendored under /media/vendor).
+     Drag to spin, tabs or arrow keys to switch parts. -->
+<style>
+:root{--ink:#101310;--paper:#F1F3EC;--radar:#9BD35A;--mute:#5d6358}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);font-family:"IBM Plex Mono","DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+canvas.drag{cursor:grabbing}
+.ui{position:absolute;inset:0;pointer-events:none}
+.tabs{position:absolute;top:3.2%;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 12px}
+.tabs button{white-space:nowrap;pointer-events:auto;appearance:none;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font:500 clamp(10px,1.35vw,13px)/1 inherit;font-family:inherit;letter-spacing:-.02em;text-transform:uppercase;padding:7px 10px;cursor:pointer;transition:transform .18s cubic-bezier(.2,.9,.3,1.4),background .15s,color .15s;box-shadow:2px 2px 0 var(--ink)}
+.tabs button:hover{background:#E4EDD6}
+.tabs button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.card{position:absolute;left:3%;bottom:4.5%;max-width:min(52%,460px);background:#fff;border:1.5px solid var(--ink);box-shadow:3px 3px 0 var(--ink);padding:12px 14px 13px}
+.card small{display:block;font-size:clamp(9px,1.1vw,11px);color:var(--mute);letter-spacing:.02em;text-transform:uppercase;margin-bottom:5px}
+.card b{display:block;font-size:clamp(13px,1.8vw,17px);letter-spacing:-.03em;margin-bottom:4px}
+.card p{margin:0;font-size:clamp(10.5px,1.3vw,13px);line-height:1.4;letter-spacing:-.02em}
+.card.swap{animation:pop .45s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
+.hint{position:absolute;right:3%;bottom:5%;font-size:clamp(9px,1.1vw,11px);text-transform:uppercase;letter-spacing:.02em;color:var(--mute)}
+@media (max-width:760px){.tabs{gap:4px}.tabs button{font-size:9.5px;padding:6px 7px}}
+@media (max-width:520px){.tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;pointer-events:auto;scrollbar-width:none;padding-bottom:3px}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;padding:6px 7px;box-shadow:1.5px 1.5px 0 var(--ink)}.card{max-width:none;right:3%;left:3%;bottom:3%;padding:7px 9px;box-shadow:2px 2px 0 var(--ink)}.card p,.card small{display:none}.card b{margin:0;font-size:12px}.hint{display:none}}
+</style>
+<script type="importmap">{"imports":{"three":"/media/vendor/three/three.module.min.js"}}</script>
+</head><body>
+<canvas id="c" aria-label="3D model viewer. Drag to spin the part."></canvas>
+<div class="ui">
+  <div class="tabs" id="tabs" role="group" aria-label="Choose a part"></div>
+  <div class="card" id="card" aria-live="polite"><small id="num"></small><b id="name"></b><p id="line"></p></div>
+  <span class="hint">Drag to spin · ← → to switch</span>
+</div>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "/media/vendor/three/RoundedBoxGeometry.js";
+
+const PARTS = [
+  { id: "breadboard", tab: "Breadboard", name: "Breadboard starter kit",
+    line: "Where every circuit starts: a breadboard, jumper wires, LEDs, resistors and buttons. I'm learning to wire power rails and simple circuits by hand, the Arduino way." },
+  { id: "esp32", tab: "ESP32", name: "ESP32 dev board",
+    line: "Wi-Fi and Bluetooth on a tiny board. This is how the hardware gets online, and how an agent can reach it." },
+  { id: "screen", tab: "Screen", name: "ESP32-S3 with a screen, camera, mic and speaker",
+    line: "A small board with a 1.69 inch display and a camera. My first steps in computer vision and voice: a device that can see, listen, and show what it's doing." },
+  { id: "webcam", tab: "Webcam", name: "1080p webcam",
+    line: "A plain USB webcam for computer vision on my laptop: detecting what's in frame before I squeeze the same idea onto a tiny board." },
+  { id: "beacon", tab: "Beacon", name: "Bluetooth beacon",
+    line: "A small tag that keeps broadcasting a signal. I'm learning how a receiver can tell which tags are nearby and roughly how close they are." },
+  { id: "proximity", tab: "Proximity", name: "Proximity and light sensor",
+    line: "An infrared sensor that notices when something is within about 20 cm, plus ambient light. It plugs in over I2C with one cable." },
+  { id: "motor", tab: "Motor", name: "Vibration motor module",
+    line: "A coin motor that buzzes on command. The simplest way to make software felt in the physical world." },
+  { id: "battery", tab: "Battery", name: "3.7 V LiPo battery",
+    line: "Small rechargeable cells, so a board can run untethered. Learning power: voltage, capacity and charging safely." },
+  { id: "bridge", tab: "Bridge", name: "Agent to hardware to software",
+    line: "What I'm really here to learn. An agent decides, a signal travels down a wire, something real happens, and the result comes back as data." },
+];
+
+// ---------- renderer, scene, toon look ----------
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+scene.background = new THREE.Color("#F1F3EC");
+const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 100);
+camera.position.set(0, 7.2, 13.5);
+camera.lookAt(-0.9, -0.45, 0);
+
+scene.add(new THREE.HemisphereLight("#ffffff", "#b9c4a8", 1.6));
+const sun = new THREE.DirectionalLight("#ffffff", 2.4);
+sun.position.set(4, 9, 6);
+scene.add(sun);
+
+const tones = new THREE.DataTexture(new Uint8Array([70, 150, 255]), 3, 1, THREE.RedFormat);
+tones.minFilter = tones.magFilter = THREE.NearestFilter; tones.needsUpdate = true;
+const mats = new Map();
+const toon = (color, extra = {}) => {
+  const key = color + JSON.stringify(extra);
+  if (!mats.has(key)) mats.set(key, new THREE.MeshToonMaterial({ color, gradientMap: tones, ...extra }));
+  return mats.get(key);
+};
+const INK = "#101310";
+const inkScale = new THREE.MeshBasicMaterial({ color: INK, side: THREE.BackSide });
+// Inked outline for smooth shapes: push the back faces out along their normals.
+const inkNormal = new THREE.ShaderMaterial({
+  side: THREE.BackSide, uniforms: { t: { value: 0.035 } },
+  vertexShader: "uniform float t;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position+normal*t,1.);}",
+  fragmentShader: "void main(){gl_FragColor=vec4(0.063,0.075,0.063,1.);}",
+});
+
+// part(): a toon mesh with an inked outline. "scale" suits boxes and cylinders,
+// "normal" suits rounded and curved shapes, false skips the outline (tiny parts).
+function part(geo, color, { ink = "scale", t = 0.035, mat } = {}) {
+  const m = new THREE.Mesh(geo, mat || toon(color));
+  if (ink === "scale") {
+    geo.computeBoundingBox();
+    const s = geo.boundingBox.getSize(new THREE.Vector3());
+    const o = new THREE.Mesh(geo, inkScale);
+    o.scale.set(s.x ? (s.x + 2 * t) / s.x : 1, s.y ? (s.y + 2 * t) / s.y : 1, s.z ? (s.z + 2 * t) / s.z : 1);
+    m.add(o);
+  } else if (ink === "normal") {
+    m.add(new THREE.Mesh(geo, inkNormal));
+  }
+  return m;
+}
+const at = (obj, x, y, z, parent) => { obj.position.set(x, y, z); if (parent) parent.add(obj); return obj; };
+const rbox = (w, h, d, r = 0.08) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2, h / 2, d / 2) * 0.999);
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+const cyl = (r, h, n = 20) => new THREE.CylinderGeometry(r, r, h, n);
+
+// Many identical tiny bits (holes, pins) in one draw call.
+function many(geo, color, points, parent) {
+  const im = new THREE.InstancedMesh(geo, toon(color), points.length);
+  const m4 = new THREE.Matrix4();
+  points.forEach((p, i) => im.setMatrixAt(i, m4.makeTranslation(p[0], p[1], p[2])));
+  parent.add(im);
+  return im;
+}
+function wire(points, color, parent, r = 0.05) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
+  const tube = part(new THREE.TubeGeometry(curve, 48, r, 10), color, { ink: "normal", t: 0.022 });
+  parent.add(tube);
+  for (const p of [points[0], points[points.length - 1]]) {
+    at(part(cyl(r * 1.25, 0.22, 12), "#2a2d28", { t: 0.02 }), p[0], p[1] - 0.04, p[2], parent);
+  }
+  return curve;
+}
+
+// ---------- breadboard ----------
+const PITCH = 0.24;
+const hx = (col) => -3.48 + col * PITCH;              // 30 columns
+const hz = (row) => (row < 5 ? -0.36 - (4 - row) * PITCH : 0.36 + (row - 5) * PITCH); // a..e, f..j
+function breadboard() {
+  const g = new THREE.Group();
+  const TOP = 0.36;
+  at(part(rbox(8, 0.72, 5.6, 0.14), "#F6F0DE", { ink: "normal", t: 0.04 }), 0, 0, 0, g);
+  at(part(box(7.7, 0.02, 0.22), "#E2DAC2", { ink: false }), 0, TOP + 0.002, 0, g); // centre channel
+  const holes = [];
+  for (let c = 0; c < 30; c++) for (let r = 0; r < 10; r++) holes.push([hx(c), TOP + 0.004, hz(r)]);
+  for (const side of [-1, 1]) for (const z of [2.05, 2.29]) for (let c = 0; c < 30; c++) if (c % 6 !== 5) holes.push([hx(c), TOP + 0.004, side * z]);
+  many(box(0.1, 0.012, 0.1), "#4b4c43", holes, g);
+  for (const side of [-1, 1]) {
+    at(part(box(7.2, 0.012, 0.045), "#E2483C", { ink: false }), 0, TOP + 0.004, side * (side < 0 ? 2.55 : 1.79), g);
+    at(part(box(7.2, 0.012, 0.045), "#2F6FD6", { ink: false }), 0, TOP + 0.004, side * (side < 0 ? 1.79 : 2.55), g);
+  }
+  g.userData.top = TOP;
+  return g;
+}
+function led(color = "#ff4b3e") {
+  const g = new THREE.Group();
+  const mat = new THREE.MeshToonMaterial({ color, gradientMap: tones, emissive: color, emissiveIntensity: 0.15, transparent: true, opacity: 0.92 });
+  at(part(cyl(0.17, 0.08), color, { mat, t: 0.025 }), 0, 0.55, 0, g);
+  at(part(cyl(0.14, 0.22), color, { mat, t: 0.025 }), 0, 0.7, 0, g);
+  at(part(new THREE.SphereGeometry(0.14, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), color, { mat, ink: "normal", t: 0.025 }), 0, 0.81, 0, g);
+  at(part(cyl(0.018, 0.55, 8), "#c9ccc4", { ink: false }), -0.12, 0.25, 0, g);
+  at(part(cyl(0.018, 0.48, 8), "#c9ccc4", { ink: false }), 0.12, 0.28, 0, g);
+  g.userData.mat = mat;
+  return g;
+}
+function resistor() {
+  const g = new THREE.Group();
+  const body = at(part(new THREE.CapsuleGeometry(0.085, 0.32, 6, 14), "#E8C990", { ink: "normal", t: 0.022 }), 0, 0.42, 0, g);
+  body.rotation.z = Math.PI / 2;
+  ["#8a4b2a", "#111", "#E2483C", "#D4A82A"].forEach((c, i) => {
+    const b = at(part(cyl(0.092, 0.035, 14), c, { ink: false }), -0.14 + i * 0.085 + (i === 3 ? 0.04 : 0), 0.42, 0, g);
+    b.rotation.z = Math.PI / 2;
+  });
+  const lead = (x) => wireLead([[x * 0.18, 0.42, 0], [x * 0.48, 0.42, 0], [x * 0.48, 0.0, 0]], g);
+  lead(-1); lead(1);
+  return g;
+}
+function wireLead(points, parent) {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, "catmullrom", 0.1);
+  parent.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.018, 6), toon("#c9ccc4")));
+}
+
+// Little dots that run along wires, like current.
+function flow(parent, curves, color = "#fff3a8", n = 2) {
+  const geo = new THREE.SphereGeometry(0.085, 12, 8), mat = new THREE.MeshBasicMaterial({ color });
+  const dots = curves.flatMap((c, k) => Array.from({ length: n }, (_, i) => { const m = new THREE.Mesh(geo, mat); m.add(new THREE.Mesh(geo, inkNormal)); parent.add(m); return { m, c, o: i / n + k * 0.17 }; }));
+  return (t) => dots.forEach(({ m, c, o }) => m.position.copy(c.getPointAt(Math.min(0.999, Math.abs(t * 0.35 + o) % 1))));
+}
+function breadboardScene() {
+  const g = breadboard(), T = g.userData.top;
+  const L = at(led(), hx(14), T, hz(2) - 0.0, g);
+  L.userData.mat.emissiveIntensity = 0.9;
+  at(resistor(), hx(10) + 0.04, T, hz(2), g).scale.setScalar(1.0);
+  const up = (x, z, h = 0.9) => [x, T + h, z];
+  const cs = [];
+  cs.push(wire([[hx(3), T + 0.1, hz(1)], up(hx(3), hz(1), 0.5), up(hx(5.5), -1.6, 0.9), [hx(8), T + 0.5, -2.05], [hx(8), T + 0.1, -2.05]], "#E2483C", g));
+  cs.push(wire([[hx(18), T + 0.1, hz(3)], up(hx(18), hz(3), 0.45), up(hx(20), -1.5, 0.7), [hx(22), T + 0.45, -1.81], [hx(22), T + 0.1, -1.81]], "#2a2d28", g));
+  cs.push(wire([[hx(4), T + 0.1, hz(7)], [hx(4), T + 0.8, hz(7)], [hx(12), T + 1.3, 0.9], [hx(21), T + 0.8, hz(8)], [hx(21), T + 0.1, hz(8)]], "#F2C230", g));
+  cs.push(wire([[hx(24), T + 0.1, hz(6)], [hx(24), T + 0.6, hz(6)], [hx(25.5), T + 0.9, 1.8], [hx(26), T + 0.5, 2.29], [hx(26), T + 0.1, 2.29]], "#3E7BE0", g));
+  cs.push(wire([[hx(9), T + 0.1, hz(9)], [hx(9), T + 0.5, hz(9)], [hx(9.5), T + 0.6, 1.9], [hx(10), T + 0.4, 2.05], [hx(10), T + 0.1, 2.05]], "#4DB870", g));
+  g.userData.led = L;
+  g.userData.tick = flow(g, cs);
+  return g;
+}
+
+// ---------- boards ----------
+function pinRow(n, pitch, color, parent, { x0, y, z, h = 0.5, dir = -1 }) {
+  const pts = [];
+  for (let i = 0; i < n; i++) pts.push([x0 + i * pitch, y + dir * h / 2, z]);
+  many(box(0.05, h, 0.05), color, pts, parent);
+}
+function header(n, pitch, parent, x, y, z, { female = true } = {}) {
+  const w = n * pitch;
+  const h = at(part(box(w, female ? 0.34 : 0.1, 0.24), "#1d1f1c", { t: 0.025 }), x, y + (female ? 0.17 : 0.05), z, parent);
+  if (female) {
+    const pts = [];
+    for (let i = 0; i < n; i++) pts.push([x - w / 2 + pitch / 2 + i * pitch, y + 0.345, z]);
+    many(box(0.09, 0.01, 0.09), "#5b5e57", pts, parent);
+  }
+  return h;
+}
+function usb(parent, x, y, z, { w = 0.6, h = 0.24, d = 0.5 } = {}) {
+  const u = at(part(rbox(w, h, d, 0.06), "#C9CDD2", { ink: "normal", t: 0.025 }), x, y + h / 2, z, parent);
+  return u;
+}
+function chip(parent, x, y, z, w, d, { legs = 0, legSide = "z", color = "#1f201e" } = {}) {
+  at(part(rbox(w, 0.14, d, 0.03), color, { ink: "normal", t: 0.02 }), x, y + 0.07, z, parent);
+  if (legs) {
+    const pts = [];
+    for (let i = 0; i < legs; i++) {
+      const u = -w / 2 + (w / legs) * (i + 0.5);
+      pts.push([x + u, y + 0.04, z - d / 2 - 0.05], [x + u, y + 0.04, z + d / 2 + 0.05]);
+    }
+    many(box(0.06, 0.05, 0.12), "#cfd2cb", pts, parent);
+  }
+}
+
+function esp32Board() {
+  const g = new THREE.Group();
+  const T = 0.07;
+  at(part(rbox(4.7, 0.14, 2.5, 0.06), "#23272d", { ink: "normal", t: 0.035 }), 0, 0, 0, g);
+  // WROOM module: thin blue-black PCB, shield can, antenna trace
+  at(part(box(2.6, 0.08, 1.8), "#1e2c4a", { t: 0.025 }), 0.85, T + 0.04, 0, g);
+  at(part(rbox(1.75, 0.28, 1.6, 0.05), "#D2D6DB", { ink: "normal", t: 0.028 }), 0.5, T + 0.22, 0, g);
+  const zig = [];
+  for (let i = 0; i < 7; i++) zig.push([1.78 + (i % 2) * 0.28, T + 0.09, -0.7 + i * 0.23]);
+  const ant = new THREE.CatmullRomCurve3(zig.map((p) => new THREE.Vector3(...p)), false, "catmullrom", 0);
+  g.add(new THREE.Mesh(new THREE.TubeGeometry(ant, 40, 0.028, 6), toon("#E1B94A")));
+  // headers underneath, pins down
+  for (const z of [-1.08, 1.08]) {
+    at(part(box(15 * PITCH, 0.24, 0.24), "#1d1f1c", { t: 0.02 }), -0.0, -0.19, z, g);
+    pinRow(15, PITCH, "#E1B94A", g, { x0: -7 * PITCH, y: -0.31, z, h: 0.5 });
+    const pads = []; for (let i = 0; i < 15; i++) pads.push([-7 * PITCH + i * PITCH, T + 0.004, z]);
+    many(cyl(0.06, 0.012, 10), "#E1B94A", pads, g);
+  }
+  usb(g, -2.25, T, 0, { w: 0.5, h: 0.2, d: 0.62 });
+  for (const z of [-0.6, 0.6]) {
+    at(part(box(0.34, 0.14, 0.34), "#C9CDD2", { t: 0.02 }), -1.6, T + 0.07, z, g);
+    at(part(cyl(0.08, 0.06), "#2a2d28", { ink: false }), -1.6, T + 0.16, z, g);
+  }
+  chip(g, -0.95, T, 0, 0.45, 0.45, {});
+  const blue = new THREE.MeshToonMaterial({ color: "#5aa9ff", gradientMap: tones, emissive: "#5aa9ff", emissiveIntensity: 0.9 });
+  g.userData.blink = at(part(box(0.12, 0.07, 0.09), "#5aa9ff", { mat: blue, ink: false }), -1.15, T + 0.035, 0.75, g);
+  const wifi = new THREE.Group(); at(wifi, 1.95, 0.35, 0, g);
+  g.userData.tick = rings(wifi, "#9BD35A", { r: 0.35, n: 3 }); // Wi-Fi, out of the antenna
+  return g;
+}
+
+// The 1.69 inch screen shows a face, drawn to a canvas: radar-green eyes that blink.
+const faceCanvas = document.createElement("canvas");
+faceCanvas.width = 240; faceCanvas.height = 280;
+const faceTex = new THREE.CanvasTexture(faceCanvas);
+faceTex.colorSpace = THREE.SRGBColorSpace;
+function drawFace(t) {
+  const c = faceCanvas.getContext("2d");
+  c.fillStyle = "#101310"; c.fillRect(0, 0, 240, 280);
+  c.strokeStyle = "rgba(155,211,90,.12)"; c.lineWidth = 1;
+  for (let x = 0; x <= 240; x += 20) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 280); c.stroke(); }
+  for (let y = 0; y <= 280; y += 20) { c.beginPath(); c.moveTo(0, y); c.lineTo(240, y); c.stroke(); }
+  const cyc = t % 4, open = cyc > 3.75 ? Math.abs(cyc - 3.875) / 0.125 : 1;
+  const look = Math.sin(t * 0.9) * 12;
+  c.fillStyle = "#9BD35A";
+  for (const x of [78, 162]) {
+    const h = Math.max(6, 64 * open);
+    c.beginPath(); c.roundRect(x - 22 + look, 116 - h / 2, 44, h, 16); c.fill();
+  }
+  c.strokeStyle = "#9BD35A"; c.lineWidth = 7; c.lineCap = "round";
+  c.beginPath(); c.arc(120 + look * 0.5, 172, 20, 0.2 * Math.PI, 0.8 * Math.PI); c.stroke();
+  c.font = "600 15px ui-monospace,monospace"; c.fillStyle = "rgba(155,211,90,.75)"; c.textAlign = "center";
+  c.fillText("i can see you", 120, 250);
+  faceTex.needsUpdate = true;
+}
+// Pulsing rings, for anything that broadcasts or senses.
+function rings(parent, color, { n = 3, r = 0.6, y = 0, rotX = -Math.PI / 2 } = {}) {
+  const list = [];
+  for (let i = 0; i < n; i++) {
+    const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.045, 8, 48), new THREE.MeshBasicMaterial({ color, transparent: true }));
+    m.rotation.x = rotX; m.position.y = y; parent.add(m); list.push(m);
+  }
+  return (t) => list.forEach((m, i) => { const f = ((t * 0.55 + i / n) % 1); m.scale.setScalar(1 + f * 2.2); m.material.opacity = 1 - f; });
+}
+function screenKit() {
+  const g = new THREE.Group();
+  // the display, like a small watch face standing up
+  const d = new THREE.Group(); at(d, -1.5, 1.35, 0, g);
+  at(part(rbox(2.6, 3.0, 0.55, 0.45), "#2b2e2a", { ink: "normal", t: 0.045 }), 0, 0, 0, d);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 2.57), new THREE.MeshBasicMaterial({ map: faceTex, toneMapped: false }));
+  at(scr, 0, 0, 0.28, d);
+  at(part(box(0.18, 0.36, 0.2), "#C9CDD2", { t: 0.02 }), 1.36, 0.4, 0, d);
+  d.rotation.y = 0.35; d.rotation.x = -0.12;
+  // the bare board with the camera, sitting flat beside it
+  const b = new THREE.Group(); at(b, 1.7, 0, 0.2, g);
+  const T = 0.07;
+  at(part(rbox(2.4, 0.14, 2.4, 0.12), "#1f2220", { ink: "normal", t: 0.035 }), 0, 0, 0, b);
+  at(part(rbox(1.0, 0.18, 1.0, 0.04), "#D2D6DB", { ink: "normal", t: 0.025 }), 0.45, T + 0.09, 0.45, b);
+  usb(b, -0.2, T, 1.05, { w: 0.7, h: 0.22, d: 0.42 });
+  const cam = new THREE.Group(); at(cam, -0.55, T, -0.55, b);
+  at(part(rbox(0.8, 0.3, 0.8, 0.05), "#1b1d1a", { ink: "normal", t: 0.028 }), 0, 0.15, 0, cam);
+  at(part(cyl(0.3, 0.32, 28), "#2a2d28", { t: 0.028 }), 0, 0.45, 0, cam);
+  at(part(cyl(0.24, 0.04, 28), "#9BD35A", { ink: false }), 0, 0.62, 0, cam);
+  at(part(cyl(0.19, 0.05, 28), "#18294a", { ink: false }), 0, 0.64, 0, cam);
+  at(part(cyl(0.06, 0.02, 16), "#ffffff", { ink: false }), 0.07, 0.67, -0.06, cam);
+  // little mic hole and the speaker on its lead
+  at(part(cyl(0.08, 0.03, 14), "#0d0e0c", { ink: false }), 0.6, T + 0.01, -0.7, b);
+  const spk = at(part(new THREE.CapsuleGeometry(0.42, 0.5, 6, 18), "#1b1d1a", { ink: "normal", t: 0.03 }), 1.9, 0.0, 1.9, g);
+  spk.rotation.z = Math.PI / 2; spk.scale.set(1, 1, 0.45);
+  wireLead([[1.2, 0.08, 1.2], [1.45, 0.2, 1.6], [1.6, 0.1, 1.85]], g);
+  // brackets floating over the lens: the camera "seeing"
+  const br = new THREE.Group(); at(br, 1.15, 1.6, -0.35, g);
+  const bm = new THREE.MeshBasicMaterial({ color: "#7fbf3a" });
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const a = new THREE.Mesh(box(0.34, 0.06, 0.06), bm); a.position.set(sx * 0.5, sy * 0.42, 0);
+    const c2 = new THREE.Mesh(box(0.06, 0.3, 0.06), bm); c2.position.set(sx * 0.65, sy * 0.3, 0);
+    br.add(a, c2);
+  }
+  drawFace(0);
+  g.userData.tick = (t) => { drawFace(t); const k = 1 + Math.sin(t * 2.4) * 0.07; br.scale.set(k, k, 1); };
+  return g;
+}
+function webcam() {
+  const g = new THREE.Group();
+  // clip mount: a foot and a hinged arm, the way it sits on a monitor
+  at(part(rbox(1.6, 0.22, 1.5, 0.08), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, -0.6, 0.1, g);
+  const arm = at(part(rbox(1.5, 1.1, 0.2, 0.06), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, -0.1, -0.55, g);
+  arm.rotation.x = 0.18;
+  at(part(rbox(1.2, 0.3, 0.6, 0.08), "#2a2d28", { ink: "normal", t: 0.03 }), 0, 0.5, -0.25, g);
+  // body: silver ends around a black middle
+  const cam = new THREE.Group(); at(cam, 0, 1.15, 0, g);
+  at(part(new THREE.CapsuleGeometry(0.58, 2.7, 8, 24), "#C9CDD2", { ink: "normal", t: 0.04 }), 0, 0, 0, cam).rotation.z = Math.PI / 2;
+  at(part(rbox(2.7, 1.2, 1.18, 0.12), "#1d1f1c", { ink: "normal", t: 0.035 }), 0, 0, 0.0, cam);
+  // lens
+  at(part(cyl(0.46, 0.14, 36), "#2a2d28", { t: 0.03 }), 0, 0, 0.62, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.38, 0.04, 36), "#9BD35A", { ink: false }), 0, 0, 0.7, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.31, 0.05, 36), "#7a4a1e", { ink: false }), 0, 0, 0.71, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.18, 0.06, 28), "#18294a", { ink: false }), 0, 0, 0.72, cam).rotation.x = Math.PI / 2;
+  at(part(cyl(0.07, 0.02, 16), "#ffffff", { ink: false }), 0.1, 0.1, 0.76, cam).rotation.x = Math.PI / 2;
+  // mic dots and the status light
+  for (const x of [-1.05, 1.05]) at(part(cyl(0.05, 0.02, 12), "#0d0e0c", { ink: false }), x, -0.15, 0.6, cam).rotation.x = Math.PI / 2;
+  const on = new THREE.MeshToonMaterial({ color: "#5aa9ff", gradientMap: tones, emissive: "#5aa9ff", emissiveIntensity: 1.2 });
+  at(part(cyl(0.05, 0.02, 12), "#5aa9ff", { mat: on, ink: false }), 0.75, 0.25, 0.6, cam).rotation.x = Math.PI / 2;
+  // privacy cover on top, flipped open
+  const lid = new THREE.Group(); at(lid, 0, 0.6, 0.05, cam);
+  at(part(rbox(1.0, 0.1, 0.6, 0.04), "#C9CDD2", { ink: "normal", t: 0.025 }), 0, 0.05, -0.25, lid);
+  lid.rotation.x = -0.5;
+  // detection brackets in front of the lens
+  const br = new THREE.Group(); at(br, 0, 1.5, 1.9, g);
+  const bm = new THREE.MeshBasicMaterial({ color: "#7fbf3a" });
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const a = new THREE.Mesh(box(0.4, 0.06, 0.06), bm); a.position.set(sx * 0.7, sy * 0.55, 0);
+    const c2 = new THREE.Mesh(box(0.06, 0.34, 0.06), bm); c2.position.set(sx * 0.87, sy * 0.41, 0);
+    br.add(a, c2);
+  }
+  g.userData.tick = (t) => { const k = 1 + Math.sin(t * 2.4) * 0.07; br.scale.set(k, k, 1); on.emissiveIntensity = 0.9 + Math.sin(t * 4) * 0.4; };
+  return g;
+}
+function beacon() {
+  const g = new THREE.Group();
+  at(part(rbox(2.2, 0.55, 3.1, 0.27), "#F7F7F2", { ink: "normal", t: 0.045 }), 0, 0, 0, g);
+  at(part(cyl(0.16, 0.6, 18), "#c9ccc4", { ink: false }), -0.75, 0.0, -1.15, g); // lanyard hole
+  at(part(cyl(0.12, 0.62, 18), "#F1F3EC", { ink: false }), -0.75, 0.0, -1.15, g);
+  at(part(cyl(0.42, 0.03, 36), "#ecece5", { ink: false }), 0, 0.28, -0.15, g); // button
+  const dot = new THREE.MeshToonMaterial({ color: "#5aa9ff", gradientMap: tones, emissive: "#5aa9ff", emissiveIntensity: 0.4 });
+  at(part(cyl(0.07, 0.04, 14), "#5aa9ff", { mat: dot, ink: false }), 0.7, 0.28, -1.15, g);
+  const pulse = rings(g, "#5aa9ff", { r: 0.7, y: 0.45 });
+  g.userData.tick = (t) => { pulse(t); dot.emissiveIntensity = (t % 1.2) < 0.15 ? 1.6 : 0.3; };
+  return g;
+}
+function qwiic(parent, x, y, z, rotY = 0) {
+  const q = at(part(box(0.5, 0.22, 0.32), "#F3F1E8", { t: 0.02 }), x, y + 0.11, z, parent);
+  at(part(box(0.38, 0.12, 0.05), "#1d1f1c", { ink: false }), 0, 0.02, 0.15, q);
+  q.rotation.y = rotY;
+  return q;
+}
+function proximity() {
+  const g = new THREE.Group();
+  const T = 0.06;
+  at(part(rbox(2.6, 0.12, 2.6, 0.18), "#D7372F", { ink: "normal", t: 0.035 }), 0, 0, 0, g);
+  for (const [x, z] of [[-1.0, -1.0], [1.0, -1.0], [-1.0, 1.0], [1.0, 1.0]]) at(part(cyl(0.16, 0.13, 18), "#efe9dc", { ink: false }), x, 0, z, g);
+  qwiic(g, -1.05, T, 0, Math.PI / 2); qwiic(g, 1.05, T, 0, -Math.PI / 2);
+  const pads = []; for (let i = 0; i < 5; i++) pads.push([-0.6 + i * 0.3, T + 0.004, 1.05]);
+  many(cyl(0.08, 0.012, 12), "#E1B94A", pads, g);
+  at(part(rbox(0.8, 0.22, 0.5, 0.04), "#1b1d1a", { ink: "normal", t: 0.025 }), 0, T + 0.11, -0.25, g);
+  at(part(cyl(0.1, 0.02, 16), "#7a3cff", { ink: false }), -0.18, T + 0.23, -0.25, g);
+  at(part(cyl(0.1, 0.02, 16), "#18294a", { ink: false }), 0.18, T + 0.23, -0.25, g);
+  const pulse = rings(g, "#b07cff", { r: 0.4, y: 0.5, n: 3 });
+  const hand = at(part(new THREE.SphereGeometry(0.32, 20, 14), "#F2C9A0", { ink: "normal", t: 0.03 }), 0, 2.2, -0.25, g);
+  g.userData.tick = (t) => { pulse(t); hand.position.y = 1.25 + Math.sin(t * 1.4) * 0.35; hand.position.x = Math.cos(t * 0.7) * 0.3; };
+  return g;
+}
+function motorModule() {
+  const g = new THREE.Group();
+  const T = 0.06;
+  at(part(rbox(2.4, 0.12, 2.0, 0.16), "#2559B8", { ink: "normal", t: 0.035 }), 0, 0, 0, g);
+  for (const [x, z] of [[-0.95, -0.75], [0.95, -0.75]]) at(part(cyl(0.14, 0.13, 18), "#efe9dc", { ink: false }), x, 0, z, g);
+  const m = new THREE.Group(); at(m, -0.35, T, -0.2, g);
+  at(part(cyl(0.55, 0.2, 36), "#C9CDD2", { t: 0.03 }), 0, 0.1, 0, m);
+  at(part(cyl(0.5, 0.02, 36), "#1b1d1a", { ink: false }), 0, 0.21, 0, m);
+  wireLead([[0.45, 0.1, 0.2], [0.75, 0.15, 0.3], [0.9, 0.02, 0.15]], m);
+  chip(g, 0.75, T, -0.25, 0.3, 0.25, {}); chip(g, 0.75, T, 0.25, 0.3, 0.2, { color: "#c8b59a" });
+  at(part(box(0.75, 0.24, 0.24), "#1d1f1c", { t: 0.02 }), 0, -0.18, 0.75, g);
+  pinRow(3, PITCH, "#E1B94A", g, { x0: -PITCH, y: -0.3, z: 0.75, h: 0.55 });
+  const lines = new THREE.Group(); at(lines, -0.35, 0.65, -0.2, g);
+  for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(box(0.06, 0.32, 0.06), new THREE.MeshBasicMaterial({ color: INK })); const a = -0.5 + i * 0.5; l.position.set(Math.sin(a) * 0.8, 0.1, -Math.cos(a) * 0.3); l.rotation.z = -a; lines.add(l); }
+  g.userData.tick = (t) => { const on = (t % 1.6) < 0.8; m.position.x = -0.35 + (on ? Math.sin(t * 90) * 0.03 : 0); m.position.z = -0.2 + (on ? Math.cos(t * 77) * 0.03 : 0); lines.visible = on; };
+  return g;
+}
+function battery() {
+  const g = new THREE.Group();
+  at(part(rbox(3.6, 0.42, 2.3, 0.14), "#D9C9A0", { ink: "normal", t: 0.04 }), 0, 0, 0, g);
+  at(part(box(2.9, 0.02, 1.6), "#F7F5EE", { ink: false }), 0.15, 0.215, 0, g);
+  const stripes = new THREE.Mesh(box(2.4, 0.01, 0.16), toon("#2F6FD6")); at(stripes, 0.15, 0.23, -0.45, g);
+  at(part(box(0.5, 0.01, 0.3), "#E2483C", { ink: false }), 1.1, 0.23, 0.35, g);
+  at(part(box(0.3, 0.2, 1.4), "#E8DFC4", { t: 0.02 }), -1.95, 0, 0, g);
+  wire([[-2.05, 0.05, -0.15], [-2.6, 0.2, -0.2], [-3.0, 0.3, 0.0], [-3.3, 0.18, 0.12]], "#E2483C", g, 0.04);
+  wire([[-2.05, 0.05, 0.15], [-2.5, 0.12, 0.25], [-2.95, 0.22, 0.35], [-3.3, 0.18, 0.28]], "#2a2d28", g, 0.04);
+  at(part(rbox(0.35, 0.3, 0.55, 0.04), "#F3F1E8", { ink: "normal", t: 0.025 }), -3.5, 0.18, 0.2, g);
+  const bolt = new THREE.Shape(); bolt.moveTo(0.1, 0.5); bolt.lineTo(-0.25, -0.05); bolt.lineTo(0.0, -0.05); bolt.lineTo(-0.1, -0.5); bolt.lineTo(0.25, 0.08); bolt.lineTo(0.0, 0.08); bolt.closePath();
+  const bm = new THREE.MeshToonMaterial({ color: "#F2C230", gradientMap: tones, emissive: "#F2C230", emissiveIntensity: 0.3 });
+  const bo = part(new THREE.ExtrudeGeometry(bolt, { depth: 0.12, bevelEnabled: false }), "#F2C230", { mat: bm, t: 0.025 });
+  at(bo, 0.2, 1.3, 0, g);
+  g.userData.tick = (t) => { bo.rotation.y = t * 1.4; bo.position.y = 1.3 + Math.sin(t * 2) * 0.12; };
+  return g;
+}
+
+function bridgeScene() {
+  const g = breadboard(), T = g.userData.top;
+  const e = esp32Board(); at(e, hx(10) + 0.0, T + 0.56, 0, g);
+  const L = at(led("#9BD35A"), hx(24), T, hz(1), g);
+  L.userData.mat.emissiveIntensity = 0.15;
+  at(resistor(), hx(21), T, hz(1), g);
+  const path = wire([[hx(18), T + 0.1, hz(1)], [hx(18), T + 0.7, hz(1)], [hx(19.2), T + 1.0, -1.6], [hx(19.8), T + 0.6, hz(0)], [hx(19.8), T + 0.1, hz(0)]], "#9BD35A", g, 0.055);
+  wire([[hx(26), T + 0.1, hz(2)], [hx(26), T + 0.5, hz(2)], [hx(26.5), T + 0.7, -1.7], [hx(27), T + 0.45, -2.05], [hx(27), T + 0.1, -2.05]], "#2a2d28", g);
+  wire([[hx(4), T + 0.1, hz(7)], [hx(4), T + 0.6, hz(7)], [hx(4), T + 0.9, 1.7], [hx(4), T + 0.5, 2.29], [hx(4), T + 0.1, 2.29]], "#E2483C", g);
+  // packets travelling along the signal wire
+  const pm = new THREE.MeshBasicMaterial({ color: "#7fbf3a" });
+  const packets = [0, 1, 2].map(() => { const s = new THREE.Mesh(new THREE.SphereGeometry(0.09, 12, 8), pm); s.add(new THREE.Mesh(s.geometry, inkNormal)); g.add(s); return s; });
+  // a little speech bubble for the agent
+  const bc = document.createElement("canvas"); bc.width = 512; bc.height = 200;
+  const x = bc.getContext("2d");
+  x.fillStyle = "#101310"; x.beginPath(); x.roundRect(8, 8, 496, 150, 28); x.fill(); x.beginPath(); x.moveTo(90, 150); x.lineTo(70, 196); x.lineTo(140, 150); x.fill();
+  x.fillStyle = "#fff"; x.beginPath(); x.roundRect(16, 16, 480, 134, 22); x.fill(); x.beginPath(); x.moveTo(98, 146); x.lineTo(80, 184); x.lineTo(132, 146); x.fill();
+  x.fillStyle = "#101310"; x.font = "600 40px ui-monospace,monospace"; x.fillText("agent:", 44, 72);
+  x.fillStyle = "#4f8a1e"; x.font = "600 40px ui-monospace,monospace"; x.fillText("light it up", 44, 124);
+  const bt = new THREE.CanvasTexture(bc); bt.colorSpace = THREE.SRGBColorSpace;
+  const bubble = new THREE.Sprite(new THREE.SpriteMaterial({ map: bt, depthTest: false }));
+  bubble.scale.set(2.6, 1.02, 1); bubble.renderOrder = 10;
+  at(bubble, hx(10) - 0.6, T + 1.9, -0.5, g);
+  const back = [0, 1].map(() => { const s = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: "#5aa9ff" })); s.add(new THREE.Mesh(s.geometry, inkScale)); s.children[0].scale.setScalar(1.35); g.add(s); return s; });
+  Object.assign(g.userData, { led: L, path, packets, back, bubble, blink: e.userData.blink, tick: e.userData.tick });
+  return g;
+}
+
+// ---------- stage ----------
+const builders = { breadboard: breadboardScene, esp32: esp32Board, screen: screenKit, webcam, beacon, proximity, motor: motorModule, battery, bridge: bridgeScene };
+const fit = { breadboard: 0.86, esp32: 1.25, screen: 0.92, webcam: 1.05, beacon: 1.2, proximity: 1.35, motor: 1.4, battery: 1.1, bridge: 0.86 };
+const models = {};
+const stage = new THREE.Group(); stage.position.x = 0; scene.add(stage);
+const shadow = new THREE.Mesh(new THREE.CircleGeometry(4.6, 48), new THREE.MeshBasicMaterial({ color: "#d9dfcd" }));
+shadow.rotation.x = -Math.PI / 2; shadow.position.y = -0.9; shadow.scale.set(1, 0.62, 1); scene.add(shadow);
+
+let current = -1, cur = null, swapT = 1, spin = 0.5, vel = 0, dragging = false, lastX = 0, idle = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+// #still=<angle>&part=<n> freezes the turntable, for checking a view.
+const still = /still=([-\d.]+)/.exec(location.hash), startAt = /part=(\d+)/.exec(location.hash);
+if (still) spin = +still[1];
+const tabs = document.getElementById("tabs");
+PARTS.forEach((p, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = p.tab; b.setAttribute("aria-pressed", "false");
+  b.addEventListener("click", () => show(i));
+  tabs.appendChild(b);
+});
+function show(i) {
+  i = (i + PARTS.length) % PARTS.length;
+  if (i === current) return;
+  current = i;
+  const p = PARTS[i];
+  [...tabs.children].forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  const on = tabs.children[i];
+  if (tabs.scrollWidth > tabs.clientWidth) tabs.scrollTo({ left: on.offsetLeft - (tabs.clientWidth - on.offsetWidth) / 2, behavior: "smooth" });
+  if (cur) stage.remove(cur);
+  cur = models[p.id] || (models[p.id] = builders[p.id]());
+  cur.scale.setScalar(fit[p.id]);
+  stage.add(cur);
+  swapT = reduce ? 1 : 0;
+  if (!still) { spin = 0.3; vel = 0; idle = 0; }
+  const card = document.getElementById("card");
+  document.getElementById("num").textContent = String(i + 1).padStart(2, "0") + " / " + String(PARTS.length).padStart(2, "0");
+  document.getElementById("name").textContent = p.name;
+  document.getElementById("line").textContent = p.line;
+  card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+}
+
+canvas.addEventListener("pointerdown", (e) => { dragging = true; lastX = e.clientX; vel = 0; canvas.classList.add("drag"); canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointermove", (e) => { if (!dragging) return; const dx = (e.clientX - lastX) / canvas.clientWidth * 5; spin += dx; vel = dx; lastX = e.clientX; idle = 0; });
+const up = () => { dragging = false; canvas.classList.remove("drag"); };
+canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
+addEventListener("keydown", (e) => { if (e.key === "ArrowRight") show(current + 1); if (e.key === "ArrowLeft") show(current - 1); });
+
+function resize() {
+  const w = innerWidth, h = innerHeight;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.fov = w / h < 1.2 ? 42 : 30;
+  camera.updateProjectionMatrix();
+}
+addEventListener("resize", resize); resize();
+
+const easeBack = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+let visible = true, last = performance.now(), clock = 0;
+new IntersectionObserver(([en]) => { visible = en.isIntersecting; }).observe(canvas);
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.max(0, Math.min(0.05, (now - last) / 1000)); last = now;
+  if (!visible || document.hidden) return;
+  clock += dt;
+  if (!dragging) { idle += dt; spin += vel; vel *= 0.92; if (!reduce && !still && idle > 1.2) spin += dt * 0.32; }
+  stage.rotation.y = spin;
+  if (swapT < 1) swapT = Math.min(1, swapT + dt * 1.6);
+  const bob = reduce ? 0 : Math.sin(clock * 1.6) * 0.06;
+  if (swapT < 1) {
+    // drop in from above, land with a squash, settle with a stretch
+    const fall = Math.min(1, swapT / 0.45), land = Math.max(0, (swapT - 0.45) / 0.55);
+    const y = 4.5 * (1 - fall * fall);
+    const sq = land > 0 ? Math.sin(land * Math.PI * 2) * Math.exp(-land * 3.5) * 0.22 : -0.08 * fall;
+    stage.position.y = y + bob;
+    stage.scale.set(1 + sq * 0.6, 1 - sq, 1 + sq * 0.6);
+    stage.rotation.y = spin - (1 - easeBack(swapT)) * 1.2;
+  } else {
+    stage.position.y = bob;
+    stage.scale.setScalar(1);
+  }
+  const u = cur && cur.userData, id = PARTS[current].id;
+  if (u.blink) u.blink.visible = (clock % 1) < 0.5;
+  if (u.tick) u.tick(clock);
+  if (id === "breadboard" && u.led) u.led.userData.mat.emissiveIntensity = 0.6 + Math.sin(clock * 3) * 0.3;
+  if (id === "bridge") {
+    const cyc = (clock % 3.2) / 3.2;
+    u.packets.forEach((p, i) => {
+      const f = cyc * 1.6 - i * 0.12;
+      p.visible = f > 0 && f < 1;
+      if (p.visible) p.position.copy(u.path.getPointAt(Math.min(0.999, f)));
+    });
+    u.back.forEach((p, i) => {
+      const f = (cyc - 0.66) / 0.3 - i * 0.15;
+      p.visible = f > 0 && f < 1;
+      if (p.visible) { p.position.copy(u.path.getPointAt(Math.min(0.999, 1 - f))); p.rotation.set(clock * 3, clock * 2, 0); }
+    });
+    const lit = cyc > 0.62 && cyc < 0.95;
+    u.led.userData.mat.emissiveIntensity += ((lit ? 1.6 : 0.12) - u.led.userData.mat.emissiveIntensity) * 0.2;
+    const b = 1 + (cyc < 0.1 ? Math.sin(cyc / 0.1 * Math.PI) * 0.12 : 0);
+    u.bubble.scale.set(2.6 * b, 1.02 * b, 1);
+    u.bubble.material.rotation = 0;
+  }
+  renderer.render(scene, camera);
+}
+show(startAt ? +startAt[1] : 0);
+requestAnimationFrame(frame);
+</script>
+</body></html>
