@@ -45,12 +45,12 @@
 (() => {
   const IG = "https://www.instagram.com/brieflyhq_/";
   const IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 2C8.9 4.2 8.5 4.2 7.3 4.3c-1.1.1-1.7.2-2 .4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3.9-.4 2-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2 .2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2.9.3 2 .4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-.9.4-2 .1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-.9-.3-2-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.2a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zm0 7.6a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm5.8-7.8a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0z"/></svg>';
-  const SOCIAL = { "meridian-health": `<a class="hk-ig" href="${IG}" target="_blank" rel="noopener" aria-label="Briefly on Instagram">${IG_SVG}<span>@brieflyhq_</span></a>` };
+  const SOCIAL = { briefly: `<a class="hk-ig" href="${IG}" target="_blank" rel="noopener" aria-label="Briefly on Instagram">${IG_SVG}<span>@brieflyhq_</span></a>` };
   const META = {
-    "meridian-health": [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
-    stylebook: [["Role", "Product + brand designer"], ["Team", "Solo, with Claude"], ["When", "2026, in progress"], ["Outcome", "Brand system, v1 and v2 for iPhone, iPad and Mac"]],
-    homestead: [["Role", "Founder"], ["Industry", "Healthcare operations"], ["Status", "In progress. More info coming soon"]],
-    "north-light": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
+    briefly: [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
+    recursion: [["Role", "Product + brand designer"], ["Team", "Solo, with Claude"], ["When", "2026, in progress"], ["Outcome", "Brand system, v1 and v2 for iPhone, iPad and Mac"]],
+    rekursio: [["Role", "Founder"], ["Industry", "Healthcare operations"], ["Status", "In progress. More info coming soon"]],
+    "bionic-redr": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
   };
   const css = document.createElement("style");
   css.textContent = ".framer-4g5dgx,.framer-nzuz47{display:none!important}"

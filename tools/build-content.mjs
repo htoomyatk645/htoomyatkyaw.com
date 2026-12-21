@@ -30,7 +30,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const read = (file) => fs.readFileSync(file, "utf8");
 
 // Copy the shared stylesheet, script and media into the site.
-for (const f of ["hk.css", "hk.js", "contact-bridge.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
+for (const f of ["hk.css", "hk.js", "contact-bridge.js", "hk-greet.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
 if (fs.existsSync(path.join(CONTENT, "media"))) fs.cpSync(path.join(CONTENT, "media"), path.join(SITE, "media"), { recursive: true });
 const version = crypto.createHash("sha1").update(read("public/hk.css") + read("public/hk.js")).digest("hex").slice(0, 8);
 
@@ -558,23 +558,27 @@ const playBlock = `<a class="hk hk-pg-jump" href="#mind-games" data-jump>${esc(p
 <p class="hk-game-lesson" data-lesson hidden>${g.brain ? `<span class="hk-game-brain">${esc(g.brain)}</span>` : ""}${esc(g.lesson)}</p></article>`).join("")}</div></section>`;
 write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnmk7", place: "before", block: playBlock }));
 
-// Keep the mirror's lazy import URL valid even for cached copies of the router.
-// A speculative import must have no side effects. Only mounting the old route
-// should hand navigation back to the Worker.
+// Render real document links both in the initial HTML and in the two
+// mirrored React bundles that rebuild cards when the viewport changes.
+const routes = {
+  "meridian-health": "briefly", "north-light": "bionic-redr",
+  stylebook: "recursion", homestead: "rekursio",
+};
 const mirror = path.join(SITE, "_ext/framerusercontent.com/sites/5m1IdKzbH9qlRGKoqc19kU");
-const legacyStudy = path.join(mirror, "jFDzg-Fq9D8SbFZq_IRIC-M9TBUP4nfs0oE7GAAyVUI.CNGMHY0j.mjs");
-if (fs.existsSync(legacyStudy)) {
-  fs.writeFileSync(legacyStudy, `export const queryParamNames = [];
-export default function LegacyStudy(props) {
-  if (typeof window !== "undefined") {
-    if (window.openPortfolioStudy) window.openPortfolioStudy(props.pathVariables?.KVCXsWDZS);
-    else location.replace("/case-study");
+for (const name of fs.readdirSync(mirror)) {
+  if (!name.endsWith(".mjs")) continue;
+  const file = path.join(mirror, name);
+  if (name.startsWith("jFDzg-Fq9D8SbFZq_")) {
+    // Framer can mount a preloaded route without a slug. Never redirect on render.
+    fs.writeFileSync(file, "export const queryParamNames = [];\nexport default function LegacyStudy() { return null; }\n");
+    continue;
   }
-  return null;
+  const source = read(file);
+  const updated = source.replace(/href:\{pathVariables:\{KVCXsWDZS:(\w+)\},webPageId:`ooP4yMWDH`\}/g,
+    (_, slug) => `href:location.origin+"/case-study/"+(${JSON.stringify(routes)}[${slug}]||${slug})`);
+  if (source !== updated) fs.writeFileSync(file, updated);
 }
-`);
-}
-const caseLinks = read("public/case-links.js");
+const caseLinks = read("public/case-links.js").replace("__CASE_ROUTES__", JSON.stringify(routes));
 const linkVersion = crypto.createHash("sha1").update(caseLinks).digest("hex").slice(0, 8);
 write("case-links.js", caseLinks);
 const caseGuard = `<!--hk:links--><script src="/case-links.js?v=${linkVersion}"></script><!--/hk:links-->`;
@@ -591,6 +595,10 @@ for (const dir of [SITE, path.join(SITE, "blog"), path.join(SITE, "case-study")]
       light = light.replace("<head>", '<head>\n<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>');
     }
     if (light.includes("data-framer-bundle=")) {
+      for (const [legacy, slug] of Object.entries(routes)) {
+        light = light.replaceAll(`href="./case-study/${legacy}"`, `href="/case-study/${slug}"`)
+          .replaceAll(`"${legacy}":`, `"${slug}":`);
+      }
       light = light.replace(/<!--hk:links-->[\s\S]*?<!--\/hk:links-->/g, "")
         .replace("</head>", caseGuard + "</head>")
         // Let the gallery and section links handle their own clicks.
