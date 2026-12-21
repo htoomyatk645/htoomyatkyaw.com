@@ -120,9 +120,11 @@
       later(function () { show(imgs.some(function (im) { return im.getAttribute("data-s") === "loading"; }) ? "loading" : 0); }, 2200);
       later(function () { show(0); auto(); }, 3300);
     }
-    function off() { stop(); on = false; el.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); }
+    function off() { stop(); on = false; el.classList.remove("on", "hazard-on"); btn.setAttribute("aria-pressed", "false"); }
     show(-1);
     btn.addEventListener("click", function () { if (on) off(); else start(); });
+    var hz = el.querySelector(".hk-key.hazard");
+    if (hz) hz.addEventListener("click", function () { el.classList.toggle("hazard-on"); });
     tabs.forEach(function (t) {
       t.addEventListener("click", function () {
         if (!on) { on = true; el.classList.add("on"); btn.setAttribute("aria-pressed", "true"); }

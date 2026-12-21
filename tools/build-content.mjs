@@ -176,6 +176,19 @@ function thread(inner) {
 // :::
 // A car dashboard with a push-to-start button. Pressing it powers the screen on,
 // shows the car's home screen, taps the app and steps through its screens (hk.js).
+// Cosmetic controls around the car screen. aria-hidden: they only dress the dash.
+const knob = (cls, label) => `<span class="hk-knob ${cls}"><i></i></span><span class="hk-ctl-l">${label}</span>`;
+const hkey = (inner, cls = "") => `<span class="hk-key${cls ? " " + cls : ""}" role="presentation">${inner}</span>`;
+const ICON = {
+  hazard: '<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 9.5 16.4 17H7.6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  fan: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 10c-1-4 1-7 3-6s1 4-1 6m-2 4c1 4-1 7-3 6s-1-4 1-6m2-2c4-1 7 1 6 3s-4 1-6-1m-2-2c-4 1-7-1-6-3s4-1 6 1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  front: '<svg viewBox="0 0 24 24"><path d="M3 17c2-7 16-7 18 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 6c-1 1 1 2 0 3m3-4c-1 1 1 2 0 3m3-2c-1 1 1 2 0 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+  rear: '<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 9c-1 1 1 2 0 3s1 2 0 3m3-6c-1 1 1 2 0 3s1 2 0 3m3-6c-1 1 1 2 0 3s1 2 0 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>',
+  recirc: '<svg viewBox="0 0 24 24"><path d="M3 16h14a4 4 0 0 0 0-8H8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="m10 5-3 3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+};
+const CAR_LEFT = `<div class="hk-car-side" aria-hidden="true">${knob("vol", "Vol")}<span class="hk-side-keys">${hkey("Home")}${hkey("Back")}${hkey("&#9654;&#10074;&#10074;")}</span></div>`;
+const CAR_CLIMATE = `<div class="hk-climate" aria-hidden="true"><span class="hk-zone">${knob("temp", "Driver")}<span class="hk-lcd"><b>72</b>°</span></span><span class="hk-keys">${hkey("A/C", "led")}${hkey("Auto", "led")}${hkey(ICON.fan)}${hkey(ICON.hazard, "hazard")}${hkey(ICON.front)}${hkey(ICON.rear)}${hkey(ICON.recirc)}</span><span class="hk-zone r"><span class="hk-lcd"><b>70</b>°</span>${knob("temp", "Pass.")}</span></div>`;
+
 function car(inner, caption) {
   const opt = {}, screens = [];
   for (const l of inner.filter((x) => x.trim())) {
@@ -190,7 +203,7 @@ function car(inner, caption) {
     opt.loading ? img(opt.loading, "loading", "Briefly loading in CarPlay") : "",
     ...screens.map((sc, i) => img(sc.src, i, `Briefly in CarPlay: ${sc.label}`, i === 0)),
   ].join("");
-  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span><div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div></div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-gloss" aria-hidden="true"></span><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span>${CAR_LEFT}<div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div>${CAR_CLIMATE}</div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::quotes Caption under the cards (optional)
