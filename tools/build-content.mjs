@@ -81,7 +81,8 @@ function markdown(src) {
         inner.push(lines[i]);
       }
       const [, name, arg] = fence;
-      if (name === "quotes") { flush(); parts.push({ block: quotes(inner, arg) }); }
+      if (name === "car") { flush(); parts.push({ block: car(inner, arg) }); }
+      else if (name === "quotes") { flush(); parts.push({ block: quotes(inner, arg) }); }
       else if (name === "tabs") { flush(); parts.push({ block: tabs(arg, inner) }); }
       else if (name === "canvas") { flush(); parts.push({ block: canvas(arg, inner) }); }
       else if (name === "thread") { flush(); parts.push({ block: thread(inner) }); }
@@ -165,6 +166,31 @@ function anim(arg, inner) {
 function thread(inner) {
   const lines = inner.map((l) => l.match(/^\s*([<>])\s*(.*)$/)).filter(Boolean);
   return `<div class="hk-thread" data-thread role="group" aria-label="Text thread"><span class="hk-thread-top">Text thread</span>${lines.map((m) => `<p class="hk-b ${m[1] === ">" ? "in" : "out"}">${inline(m[2])}</p>`).join("")}<span class="hk-typing" aria-hidden="true"><i></i><i></i><i></i></span></div>`;
+}
+
+// :::car Caption under the dashboard (optional)
+// home: /media/carplay-home.jpg       the car's home screen, shown right after start
+// tap: 6% 50%                         where the app icon sits on that screen
+// loading: /media/loading.jpg         the app's launch screen
+// For You | /media/for-you.jpg        then one line per screen; each gets a button
+// :::
+// A car dashboard with a push-to-start button. Pressing it powers the screen on,
+// shows the car's home screen, taps the app and steps through its screens (hk.js).
+function car(inner, caption) {
+  const opt = {}, screens = [];
+  for (const l of inner.filter((x) => x.trim())) {
+    const kv = l.match(/^(home|tap|loading):\s*(.+)$/);
+    if (kv) opt[kv[1]] = kv[2].trim();
+    else { const [label, src] = l.split("|").map((x) => x.trim()); screens.push({ label, src }); }
+  }
+  const [tx, ty] = (opt.tap || "50% 50%").split(/\s+/);
+  const img = (src, key, alt, on) => `<img src="${esc(src)}" alt="${esc(alt)}" data-s="${key}" loading="lazy" width="800" height="480"${on ? ' class="is-on"' : ""}>`;
+  const shots = [
+    opt.home ? img(opt.home, "home", "CarPlay home screen") : "",
+    opt.loading ? img(opt.loading, "loading", "Briefly loading in CarPlay") : "",
+    ...screens.map((sc, i) => img(sc.src, i, `Briefly in CarPlay: ${sc.label}`, i === 0)),
+  ].join("");
+  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span><div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div></div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::quotes Caption under the cards (optional)

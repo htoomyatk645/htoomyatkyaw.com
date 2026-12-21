@@ -127,6 +127,17 @@ When the old context pop-up came back as a wall of information that didn't guide
 
 Commuting and driving are when people listen most, so CarPlay was part of the plan from September. In a car the rules change. The driver gets a glance, not attention. Apple supplies the templates, so the design lives in the content: what each row says, in what order, and how few taps it takes to start listening.
 
+:::car Real screens from Xcode's CarPlay Simulator, running Briefly on my iPhone. Push start, then pick a tab.
+home: /media/briefly-carplay/carplay-home.jpg
+tap: 6.3% 50%
+loading: /media/briefly-carplay/loading.jpg
+For You | /media/briefly-carplay/for-you.jpg
+Following | /media/briefly-carplay/following.jpg
+Recent | /media/briefly-carplay/recent.jpg
+Library | /media/briefly-carplay/library.jpg
+Now Playing | /media/briefly-carplay/now-playing.jpg
+:::
+
 My principles for the car:
 
 - **Glanceable.** Every row reads in one look. The brief length comes first ("5 min · The Diary Of A CEO"), so a long show name can't push it off the screen.
@@ -163,8 +174,6 @@ On November 22 I photographed Briefly on a car head unit and had it audited agai
 | No one-tap way to start listening | "Play For You" and "Play with Siri" rows |
 
 Build 88 also brought back 15 second skip-back and Save on the car's Now Playing screen. Its new native code compiled on the first try.
-
-[CarPlay simulator screenshots coming here.]
 
 == Onboarding | green
 ### The tour that talks like a text thread

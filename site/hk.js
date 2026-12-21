@@ -56,6 +56,7 @@
     $$("[data-thread]").forEach(threadBlock);
     $$("[data-lab]").forEach(labBlock);
     $$("[data-tabs]").forEach(tabsBlock);
+    $$("[data-car]").forEach(carBlock);
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);
     $$("[data-game]").forEach(game);
@@ -90,6 +91,47 @@
   // -------------------------------------------------------------------- tabs
   // Without JS every panel shows, one after another. With JS only the chosen
   // one does; arrow keys, Home and End move between tabs (WAI-ARIA pattern).
+  // A car dashboard: push to start, the screen boots to the CarPlay home,
+  // the app icon is tapped, Briefly loads, then its screens step by.
+  function carBlock(el) {
+    el.classList.add("js");
+    var btn = el.querySelector(".hk-start"), tap = el.querySelector(".hk-car-tap");
+    var imgs = [].slice.call(el.querySelectorAll(".hk-car-screen img"));
+    var tabs = [].slice.call(el.querySelectorAll(".hk-car-tabs button"));
+    var timers = [], cycle = null, on = false, cur = -1, seen = true;
+    function show(key) {
+      imgs.forEach(function (im) { im.classList.toggle("is-on", im.getAttribute("data-s") === String(key)); });
+      tabs.forEach(function (t) { t.setAttribute("aria-pressed", String(t.getAttribute("data-i") === String(key))); });
+      if (typeof key === "number") cur = key;
+    }
+    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+    function stop() { timers.forEach(clearTimeout); timers = []; clearInterval(cycle); cycle = null; }
+    function auto() {
+      clearInterval(cycle);
+      if (reduce || tabs.length < 2) return;
+      cycle = setInterval(function () { if (seen && !document.hidden) show((cur + 1) % tabs.length); }, 3200);
+    }
+    function start() {
+      on = true; el.classList.add("on"); btn.setAttribute("aria-pressed", "true");
+      imgs.forEach(function (im) { im.loading = "eager"; });
+      if (reduce) { show(0); return; }
+      show("home");
+      later(function () { tap.classList.remove("go"); void tap.offsetWidth; tap.classList.add("go"); }, 1700);
+      later(function () { show(imgs.some(function (im) { return im.getAttribute("data-s") === "loading"; }) ? "loading" : 0); }, 2200);
+      later(function () { show(0); auto(); }, 3300);
+    }
+    function off() { stop(); on = false; el.classList.remove("on"); btn.setAttribute("aria-pressed", "false"); }
+    show(-1);
+    btn.addEventListener("click", function () { if (on) off(); else start(); });
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        if (!on) { on = true; el.classList.add("on"); btn.setAttribute("aria-pressed", "true"); }
+        stop(); show(+t.getAttribute("data-i"));
+      });
+    });
+    if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(el);
+  }
+
   function tabsBlock(el) {
     var tabs = $$("[role=tab]", el), panels = $$("[role=tabpanel]", el);
     el.classList.add("js");
