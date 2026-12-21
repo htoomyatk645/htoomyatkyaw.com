@@ -1585,6 +1585,14 @@
       ]
     },
     {
+      "find": "<!-- End of bodyEnd -->",
+      "replace": "<!-- End of bodyEnd --><link rel=\"stylesheet\" href=\"/toolkit.css\"><script src=\"/toolkit.js\" defer></script>",
+      "only": [
+        "site/index.html",
+        "site/about.html"
+      ]
+    },
+    {
       "find": "BEJAMAN",
       "replace": "HTOO MYAT KYAW"
     },

@@ -371,6 +371,8 @@ rep("<!-- End of bodyEnd -->", "<!-- End of bodyEnd --><script src=\"/hk-greet.j
 # About: collapsible experience list (site/journey.js replaces the template timeline).
 rep("<!-- End of bodyEnd -->", "<!-- End of bodyEnd --><script src=\"/journey.js\" defer></script>", ["site/about.html"])
 
+rep('<!-- End of bodyEnd -->', '<!-- End of bodyEnd --><link rel="stylesheet" href="/toolkit.css"><script src="/toolkit.js" defer></script>', ['site/index.html', 'site/about.html'])
+
 # ---------------------------------------------------------------- asset URLs
 # Serve every asset under a new prefix so browsers that cached /_ext/* as
 # immutable fetch fresh copies; src/worker.js maps it back to ./site/_ext.
