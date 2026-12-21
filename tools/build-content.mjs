@@ -482,9 +482,9 @@ const NAV_RULES = [
   [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
   [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
   [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
-  [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
+  [/bridge/, "Bridge", "sparkle"], [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
   [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
-  [/private|privacy/, "Privacy", "lock"], [/^why/, "Why", "sparkle"], [/bridge/, "Bridge", "sparkle"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
+  [/private|privacy/, "Privacy", "lock"], [/^why/, "Why", "sparkle"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
 ];
 function sectionNav(body) {
   const items = [...body.matchAll(/<h2 data-n="\d+" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => {
