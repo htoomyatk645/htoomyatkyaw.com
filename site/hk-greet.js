@@ -40,48 +40,20 @@
   }, 80);
 })();
 
-/* The "Seven Slides a Day" case study was removed. Its card is still part of the
-   Framer CMS data, so drop it from the page as soon as it is rendered. */
-(() => {
-  const SEL = 'a[href$="case-study/homestead"]';
-  const hidden = new Set();
-  const drop = () => {
-    // Framer reuses DOM nodes when it re-renders a list; never leave a node hidden
-    // once it no longer holds the removed card.
-    hidden.forEach((el) => {
-      if (!el.isConnected || !el.querySelector(SEL)) {
-        el.style.removeProperty("display");
-        hidden.delete(el);
-      }
-    });
-    document.querySelectorAll(SEL).forEach((a) => {
-      let item = a;
-      while (item.parentElement && item.parentElement !== document.body) {
-        const p = item.parentElement;
-        const others = [...p.querySelectorAll('a[href*="case-study/"]')].some((x) => !x.matches(SEL));
-        if (others) break;
-        item = p;
-      }
-      item.style.setProperty("display", "none", "important");
-      hidden.add(item);
-    });
-  };
-  drop();
-  new MutationObserver(drop).observe(document.documentElement, { childList: true, subtree: true });
-})();
-
 /* Case-study cards: add role, team, timeframe and outcome under each tagline,
    and drop the template's "Image.jpg" label from the card images. */
 (() => {
   const META = {
     "meridian-health": [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
     stylebook: [["Role", "Product + brand designer"], ["Team", "Solo, with Claude"], ["When", "2026, in progress"], ["Outcome", "Brand system, v1 and v2 for iPhone, iPad and Mac"]],
+    homestead: [["Role", "Founder"], ["Status", "In progress. More info coming soon"]],
     "north-light": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
   };
   const css = document.createElement("style");
   css.textContent = ".framer-4g5dgx,.framer-nzuz47{display:none!important}"
     + ".hk-card-meta{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:12px 0 0;font:400 13px/1.35 'DM Mono',ui-monospace,monospace;letter-spacing:-.01em;color:inherit;opacity:.85}"
-    + ".hk-card-meta dt{text-transform:uppercase;opacity:.6}.hk-card-meta dd{margin:0}";
+    + ".hk-card-meta dt{text-transform:uppercase;opacity:.6}.hk-card-meta dd{margin:0}"
+    + ".hk-soon{display:inline-block;padding:3px 8px;background:#D5F5A3;color:#101310;border:1px solid #101310;text-transform:uppercase;font-size:12px}";
   document.head.appendChild(css);
   const add = () => {
     for (const [slug, rows] of Object.entries(META)) {
@@ -92,7 +64,7 @@
         if (!tag) return;
         const dl = document.createElement("dl");
         dl.className = "hk-card-meta";
-        dl.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+        dl.innerHTML = rows.map(([k, v]) => k === "Status" ? `<dt>${k}</dt><dd><span class="hk-soon">${v}</span></dd>` : `<dt>${k}</dt><dd>${v}</dd>`).join("");
         tag.after(dl);
       });
     }
