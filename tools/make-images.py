@@ -190,7 +190,7 @@ save(round_icon(face, 64), "site/_ext/framerusercontent.com/assets/wjwqrOUY5j7Xe
 save(round_icon(face, 64), "site/brand/favicon-dark.png")  # favicon, dark mode
 save(face.resize((180, 180), Image.LANCZOS), "ZMWEi8bXq0UHyMgEUcSAtJsVRKg.jpg")  # apple-touch-icon (iOS rounds it)
 
-# Link preview: rendered from tools/og/og.html by tools/og/render.mjs.
+# Link preview ("Redline"): rendered from tools/og/og.html by tools/og/render.mjs.
 og = Image.open(ROOT / "brand/og.png").convert("RGB")
 save(og, "fLhqLc1Zfa1vomoVNhwjalzo.jpg")
 save(og, "site/_ext/framerusercontent.com/assets/fLhqLc1Zfa1vomoVNhwjalzo.jpg")

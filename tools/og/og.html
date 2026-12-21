@@ -1,44 +1,33 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
+<!-- Link preview, "Redline" direction (picked Dec 21 2026). Render: node tools/og/render.mjs -->
 <style>
-/* Fonts are the site's own copies (paths relative to this file). */
-@font-face{font-family:Flux;src:url(../../site/_ext/framerusercontent.com/assets/fROf9QsA0Xgfcctq630ByO5kbg.woff2);font-weight:1000}
-@font-face{font-family:Hand;src:url(../../site/_ext/fonts.gstatic.com/s/justmeagaindownhere/v25/MwQmbgXtz-Wc6RUEGNMc0QpRrfUh2hSdBBMoAuwCvqDwc_fg.woff2)}
-@font-face{font-family:Mono;src:url(../../site/_ext/fonts.gstatic.com/s/dmmono/v16/aFTR7PB1QTsUX8KYvumzIYGnbKX9Rlk.woff2);font-weight:500}
-@font-face{font-family:InterD;src:url(../../site/_ext/framerusercontent.com/assets/iwWTDc49ENF2tCHbqlNARXw6Ug.woff2);font-weight:500}
+@font-face{font-family:Inter;src:url(fonts/Inter.woff2);font-weight:100 900}
+@font-face{font-family:Mono;src:url(fonts/DMMono-500.woff2);font-weight:500}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;background:#fff;color:#111212;
-  background-image:linear-gradient(#f1f1f1 1px,transparent 1px),linear-gradient(90deg,#f1f1f1 1px,transparent 1px);
-  background-size:100px 100px;background-position:-1px -1px}
-.hand{position:absolute;left:0;right:0;top:104px;text-align:center;font:400 46px/1 Hand}
-.hand svg{display:block;margin:2px auto 0}
-.box{position:absolute;left:70px;right:70px;top:226px;height:176px;border:3px solid #38C1EE;display:flex;align-items:center;justify-content:center}
-.box i{position:absolute;width:16px;height:16px;background:#38C1EE;border:2px solid #111212}
-.box i:nth-child(1){left:-10px;top:-10px}.box i:nth-child(2){right:-10px;top:-10px}
-.box i:nth-child(3){left:-10px;bottom:-10px}.box i:nth-child(4){right:-10px;bottom:-10px}
-.name{font:1000 128px/1 Flux;letter-spacing:.01em;white-space:nowrap;word-spacing:.25em}
-.note{position:absolute;font:500 20px/1 InterD;padding:15px 20px;box-shadow:0 6px 14px rgba(0,0,0,.06)}
-.n1{left:84px;top:170px;background:#A6E0C8;transform:rotate(11deg)}
-.n2{right:70px;top:168px;background:#F3D9A2;transform:rotate(-6deg)}
-.status{position:absolute;left:0;right:0;top:440px;text-align:center;font:500 22px/1 Mono;letter-spacing:.02em}
-.status b{display:inline-block;width:18px;height:18px;border-radius:50%;background:#38C1EE;vertical-align:-2px;margin-right:12px}
-.av{position:absolute;width:76px;height:76px;border-radius:50% 50% 50% 0;background:#A5E3F6;padding:6px}
-.av span{display:block;width:100%;height:100%;border-radius:50%;background:url(../../brand/photos/icon-portrait.jpg) 42% 47%/200% no-repeat}
-.a1{left:40px;top:478px}.a2{right:46px;top:30px;border-radius:50% 50% 0 50%}
-.url{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:500 20px/1 Mono;color:#6b6b6b;letter-spacing:.04em}
+body{position:relative;background:#fff radial-gradient(#D9D6CC 1.2px,transparent 1.2px) 0 0/24px 24px;font-family:Inter,sans-serif;color:#111212}
+.mono{font:500 17px/1 Mono,monospace}
+.tl{position:absolute;left:60px;top:50px}
+.tr{position:absolute;right:60px;top:50px;color:#E01E5A}
+.dim{position:absolute;left:100px;top:118px;width:845px;height:18px;border-left:1.5px solid #E01E5A;border-right:1.5px solid #E01E5A;display:flex;align-items:center;justify-content:center}
+.dim:before{content:"";position:absolute;left:0;right:0;top:8px;height:1.5px;background:#E01E5A}
+.dim span{position:relative;background:#fff;padding:0 8px;font-size:15px;color:#E01E5A}
+.name{position:absolute;left:100px;top:150px;border:1.5px dashed #E01E5A;padding:6px 14px;font:600 112px/1 Inter;letter-spacing:-.05em;white-space:nowrap}
+.sub{position:absolute;left:108px;top:300px;font:500 30px/1.3 Inter;letter-spacing:-.02em;max-width:760px}
+.chips{position:absolute;left:100px;top:420px;display:flex;flex-wrap:wrap;gap:12px;max-width:760px}
+.chips span{border:1.5px solid #111212;padding:10px 14px}
+.side{position:absolute;right:70px;top:300px;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.face{width:200px;height:200px;border:1.5px solid #111212;background:url(../../brand/photos/icon-portrait.jpg) -62px -71px/298px auto no-repeat}
+.sw{display:flex;gap:6px}.sw i{width:44px;height:44px}
 </style></head>
 <body>
-<div class="hand">my name is<svg width="96" height="14" viewBox="0 0 96 14"><path d="M4 5c28-3 60-3 88-1M10 11c24-2 52-2 76 0" stroke="#111212" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
-<div class="note n1">Co-founder at Briefly</div>
-<div class="note n2">Leading UI/UX, Product design, and Strategy</div>
-<div class="box"><i></i><i></i><i></i><i></i><div class="name" id="name">HTOO MYAT KYAW</div></div>
-<div class="status"><b></b>LAUNCHED OCTOBER 2026</div>
-<div class="av a1"><span></span></div>
-<div class="av a2"><span></span></div>
-<div class="url">HTOOMYATKYAW.COM</div>
-<script>
-// Fit the name to the box.
-document.fonts.ready.then(()=>{const n=document.getElementById('name'),max=1060-40;let s=128;while(n.scrollWidth>max&&s>40){s-=2;n.style.fontSize=s+'px'}document.body.dataset.ready=1});
-</script>
+<div class="mono tl">SPEC · HTOOMYATKYAW.COM</div>
+<div class="mono tr">REV. 2026</div>
+<div class="dim mono"><span>INTER 600 · 112 / −5%</span></div>
+<div class="name">Htoo Myat Kyaw</div>
+<div class="sub">Product designer and co-founder of Briefly, live on the App Store.</div>
+<div class="chips mono"><span>role: product + UI/UX</span><span>school: Tufts, CBS '29</span><span>shipped: Briefly</span><span>status: open to internships</span></div>
+<div class="side"><div class="face"></div><div class="sw"><i style="background:#36C5F0"></i><i style="background:#ECB22E"></i><i style="background:#E01E5A"></i><i style="background:#2EB67D"></i></div></div>
+<script>document.fonts.ready.then(()=>document.body.dataset.ready=1)</script>
 </body></html>
