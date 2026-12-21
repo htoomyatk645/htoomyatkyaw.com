@@ -484,7 +484,7 @@ const NAV_RULES = [
   [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
   [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
   [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
-  [/private|privacy/, "Privacy", "lock"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
+  [/private|privacy/, "Privacy", "lock"], [/^why/, "Why", "sparkle"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
 ];
 function sectionNav(body) {
   const items = [...body.matchAll(/<h2 data-n="\d+" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => {
