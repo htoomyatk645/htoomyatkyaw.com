@@ -57,6 +57,8 @@
     $$("[data-lab]").forEach(labBlock);
     $$("[data-tabs]").forEach(tabsBlock);
     $$("[data-car]").forEach(carBlock);
+    $$("[data-cnav]").forEach(caseNav);
+    panelReveal();
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);
     $$("[data-game]").forEach(game);
@@ -91,6 +93,60 @@
   // -------------------------------------------------------------------- tabs
   // Without JS every panel shows, one after another. With JS only the chosen
   // one does; arrow keys, Home and End move between tabs (WAI-ARIA pattern).
+  // Case-study section nav: moved to <body> (Framer wrappers can be transformed,
+  // which breaks position:fixed). The black tile slides to the section in view.
+  function caseNav(nav) {
+    document.body.appendChild(nav);
+    var links = [].slice.call(nav.querySelectorAll("a")), ind = nav.querySelector(".hk-cnav-ind"), ol = nav.querySelector("ol");
+    var heads = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+    var body = document.querySelector(".hk-case-body"), cur = -1, ticking = false;
+    function place() {
+      var a = links[cur]; if (!a) { ind.style.opacity = 0; return; }
+      ind.style.opacity = 1;
+      ind.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+      ind.style.width = a.offsetWidth + "px"; ind.style.height = a.offsetHeight + "px";
+      if (ol.scrollWidth > ol.clientWidth) ol.scrollTo({ left: a.offsetLeft - (ol.clientWidth - a.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+    }
+    function update() {
+      ticking = false;
+      var line = innerHeight * 0.35, idx = -1;
+      heads.forEach(function (h, i) { if (h && h.getBoundingClientRect().top < line) idx = i; });
+      var r = body && body.getBoundingClientRect();
+      nav.classList.toggle("show", !!r && r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+      if (idx !== cur) {
+        cur = idx;
+        links.forEach(function (a, i) { if (i === idx) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+        place();
+      }
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+    addEventListener("scroll", onScroll, { passive: true });
+    addEventListener("resize", function () { place(); onScroll(); });
+    links.forEach(function (a, i) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        var h = heads[i]; if (!h) return;
+        scrollTo({ top: h.getBoundingClientRect().top + scrollY - 90, behavior: reduce ? "auto" : "smooth" });
+        history.replaceState(null, "", "#" + h.id);
+      });
+    });
+    update();
+  }
+
+  // Inside tab panels, timelines, tables and the car rise in one after another
+  // when they scroll into view (or when their tab is opened).
+  function panelReveal() {
+    var els = $$(".hk-tab-panel .hk-flow li, .hk-tab-panel tbody tr, .hk-car");
+    if (reduce || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.2 });
+    els.forEach(function (el) {
+      var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.classList.add("rv"); el.style.setProperty("--rv", sib); io.observe(el);
+    });
+  }
+
   // A car dashboard: push to start, the screen boots to the CarPlay home,
   // the app icon is tapped, Briefly loads, then its screens step by.
   function carBlock(el) {

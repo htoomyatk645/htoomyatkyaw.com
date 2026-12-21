@@ -96,7 +96,7 @@ function markdown(src) {
     }
     const head = line.match(/^(#{2,3})\s+(.*)$/);
     if (head) {
-      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
+      html += head[1].length === 2 ? `<h2 data-n="${String(++h2).padStart(2, "0")}" id="s-${slugify(head[2])}">${inline(head[2])}</h2>` : `<h3>${inline(head[2])}</h3>`;
       continue;
     }
     if (/^---+$/.test(line.trim())) { html += "<hr>"; continue; }
@@ -203,7 +203,7 @@ function car(inner, caption) {
     opt.loading ? img(opt.loading, "loading", "Briefly loading in CarPlay") : "",
     ...screens.map((sc, i) => img(sc.src, i, `Briefly in CarPlay: ${sc.label}`, i === 0)),
   ].join("");
-  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-gloss" aria-hidden="true"></span><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span>${CAR_LEFT}<div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div>${CAR_CLIMATE}</div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+  return `<figure class="hk-car" data-car data-rise><div class="hk-dash"><span class="hk-gloss" aria-hidden="true"></span><span class="hk-vent l" aria-hidden="true"></span><span class="hk-vent r" aria-hidden="true"></span><div class="hk-car-bezel"><div class="hk-car-screen">${shots}<span class="hk-car-tap" style="left:${esc(tx)};top:${esc(ty)}" aria-hidden="true"></span><div class="hk-car-off" aria-hidden="true"><span>Press start</span></div></div></div><div class="hk-console">${CAR_LEFT}${CAR_CLIMATE}<div class="hk-car-ctl"><button type="button" class="hk-start" aria-pressed="false" aria-label="Start the car and open Briefly in CarPlay"><span class="hk-start-face"><span>Engine</span><b>Start</b><span>Stop</span></span></button><span class="hk-start-hint" aria-hidden="true">Push to start</span></div></div></div><div class="hk-car-tabs" role="group" aria-label="CarPlay screens">${screens.map((sc, i) => `<button type="button" data-i="${i}" aria-pressed="${i === 0}">${esc(sc.label)}</button>`).join("")}</div>${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
 }
 
 // :::quotes Caption under the cards (optional)
@@ -403,6 +403,48 @@ ${others.length ? `<aside class="hk-more"><p class="hk-hand hk-more-h" data-rise
 });
 prune("blog", posts.map((p) => p.slug));
 
+
+// ---------------------------------------------------------------- case-study section nav
+// A floating nav like the About page's Bio / Story / Work card: one tile per h2,
+// with a short label and an icon picked from the heading. hk.js tracks the active one.
+function slugify(t) { return String(t).toLowerCase().replace(/<[^>]+>|&[a-z]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+const NAV_ICONS = {
+  flower: '<path fill-rule="evenodd" d="M12 2.5a4 4 0 0 1 3.7 2.4 4 4 0 0 1 4.6 4.6A4 4 0 0 1 21.5 12a4 4 0 0 1-1.2 2.5 4 4 0 0 1-4.6 4.6A4 4 0 0 1 12 21.5a4 4 0 0 1-3.7-2.4 4 4 0 0 1-4.6-4.6A4 4 0 0 1 2.5 12a4 4 0 0 1 1.2-2.5 4 4 0 0 1 4.6-4.6A4 4 0 0 1 12 2.5ZM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>',
+  steps: '<path d="M3 5a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v3a1 1 0 0 0 1 1h0a3 3 0 0 1 3 3v0a1 1 0 0 0 1 1h2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-3a1 1 0 0 0-1-1h0a3 3 0 0 1-3-3v0a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2Z"/>',
+  sparkle: '<path fill-rule="evenodd" d="M2 2h20v20H2Zm10 2.5c-.6 4.6-2.9 6.9-7.5 7.5 4.6.6 6.9 2.9 7.5 7.5.6-4.6 2.9-6.9 7.5-7.5-4.6-.6-6.9-2.9-7.5-7.5Z"/>',
+  phone: '<path fill-rule="evenodd" d="M7 1.5h10a2.5 2.5 0 0 1 2.5 2.5v16a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 20V4A2.5 2.5 0 0 1 7 1.5Zm.5 4v12h9v-12Z"/>',
+  quote: '<path d="M3 6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5c0 4.5-2.5 7.5-6.5 8.5l-.8-2.2C6 16.4 7 14.8 7.3 13H5a2 2 0 0 1-2-2Zm10 0a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5c0 4.5-2.5 7.5-6.5 8.5l-.8-2.2c2.3-.9 3.3-2.5 3.6-4.3H15a2 2 0 0 1-2-2Z"/>',
+  people: '<circle cx="8" cy="7" r="3.5"/><circle cx="17" cy="8" r="3"/><path d="M1.5 20c0-4 2.9-7 6.5-7s6.5 3 6.5 7Zm14 0c0-2.5-.8-4.6-2.1-6.1A5.5 5.5 0 0 1 22.5 18.5V20Z"/>',
+  layers: '<path d="m12 2 10 5-10 5L2 7Z"/><path d="m4.4 10.7 7.6 3.8 7.6-3.8L22 12l-10 5-10-5Z"/><path d="m4.4 15.7 7.6 3.8 7.6-3.8L22 17l-10 5-10-5Z"/>',
+  swatch: '<rect x="2" y="2" width="9" height="9" rx="2.5"/><circle cx="17.5" cy="6.5" r="4.5"/><path d="M6.5 13 11 21H2Z"/><rect x="13" y="13" width="9" height="9" rx="4.5" transform="rotate(45 17.5 17.5)"/>',
+  check: '<path fill-rule="evenodd" d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21Zm4.3 6.3-5.6 5.7-2.9-2.9-1.9 1.9 4.8 4.8 7.5-7.6Z"/>',
+  bulb: '<path d="M12 1.5a7.5 7.5 0 0 1 4.5 13.5c-.8.6-1.2 1.4-1.2 2.3V18H8.7v-.7c0-.9-.4-1.7-1.2-2.3A7.5 7.5 0 0 1 12 1.5ZM8.7 19.5h6.6V21a1.5 1.5 0 0 1-1.5 1.5h-3.6A1.5 1.5 0 0 1 8.7 21Z"/>',
+  alert: '<path fill-rule="evenodd" d="M10.3 2.9a2 2 0 0 1 3.4 0l9 15.6a2 2 0 0 1-1.7 3H3a2 2 0 0 1-1.7-3Zm.4 5.6.4 6h1.8l.4-6Zm1.3 7.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6Z"/>',
+  search: '<path fill-rule="evenodd" d="M10.5 2a8.5 8.5 0 0 1 6.8 13.6l4.6 4.6-2.1 2.1-4.6-4.6A8.5 8.5 0 1 1 10.5 2Zm0 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Z"/>',
+  grid: '<rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="4.5"/>',
+  cross: '<path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm3.2 4.1L6.1 8.2 9.9 12l-3.8 3.8 2.1 2.1 3.8-3.8 3.8 3.8 2.1-2.1-3.8-3.8 3.8-3.8-2.1-2.1-3.8 3.8Z"/>',
+  lock: '<path fill-rule="evenodd" d="M12 1.5A5.5 5.5 0 0 1 17.5 7v3H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2h1.5V7A5.5 5.5 0 0 1 12 1.5Zm0 3A2.5 2.5 0 0 0 9.5 7v3h5V7A2.5 2.5 0 0 0 12 4.5Z"/>',
+  building: '<path fill-rule="evenodd" d="M3 22V8l6-4v4l6-4v4l6-4v18Zm4-9v3h3v-3Zm7 0v3h3v-3Z"/>',
+};
+const NAV_RULES = [
+  [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
+  [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
+  [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
+  [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
+  [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
+  [/private|privacy/, "Privacy", "lock"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],
+];
+function sectionNav(body) {
+  const items = [...body.matchAll(/<h2 data-n="\d+" id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(([, id, h]) => {
+    const text = h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").toLowerCase();
+    const rule = NAV_RULES.find(([re]) => re.test(text));
+    const label = rule ? rule[1] : text.split(/\s+/).slice(0, 2).join(" ");
+    return { id, label, icon: NAV_ICONS[rule ? rule[2] : "flower"] };
+  });
+  if (items.length < 2) return "";
+  return `<nav class="hk-cnav" aria-label="Sections of this case study" data-cnav><ol><li class="hk-cnav-ind" aria-hidden="true"></li>${items.map((it) => `<li><a href="#${it.id}"><svg viewBox="0 0 24 24" aria-hidden="true">${it.icon}</svg><span>${esc(it.label)}</span></a></li>`).join("")}</ol></nav>`;
+}
+
 // ---------------------------------------------------------------- case studies
 const caseShell = shell("case-study.html");
 const cases = load("case-studies");
@@ -414,7 +456,7 @@ for (const c of cases) {
   const block = `<article class="hk hk-case">${draftBar(c)}
 <header class="hk-case-head"><div data-rise><a class="hk-back" href="/case-study"><i>←</i> Case studies</a><h1>${esc(c.title)}</h1><p class="hk-tagline">${esc(c.tagline || "")}</p><p class="hk-tags"><span class="hk-date">${esc(c.year || "")}</span>${(c.tags || "").split(",").filter(Boolean).map((t) => `<span class="hk-tag">${esc(t.trim())}</span>`).join("")}</p>${c.instagram ? `<p class="hk-social"><a href="${esc(c.instagram)}" target="_blank" rel="noopener" aria-label="${esc(c.title)} on Instagram">${IG_SVG}<span>@${esc(c.instagram.replace(/\/$/, "").split("/").pop())}</span></a></p>` : ""}</div>
 <dl class="hk-meta" data-rise style="--i:1">${meta.map((k, i) => `<div class="c-${metaColors[i % metaColors.length]}"><dt>${k}</dt><dd>${esc(c[k])}</dd></div>`).join("")}</dl></header>
-<div class="hk-case-body">${body}</div></article>`;
+<div class="hk-case-body">${body}</div>${sectionNav(body)}</article>`;
   write(`case-study/${c.slug}.html`, page(caseShell, {
     slot: ".framer-jgplzk", block, hide: ".framer-jgplzk>:not(#hk-content){display:none!important}",
     title: `${c.title} | Htoo Myat Kyaw`, description: c.tagline || "", url: `/case-study/${c.slug}`, noindex: c.draft,
