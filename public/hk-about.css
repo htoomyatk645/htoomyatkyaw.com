@@ -1,0 +1,71 @@
+/* Home "about me": a sentence with numbered fixation points. Each marked
+   phrase shows its card. Built by tools/build-content.mjs, moved by hk.js. */
+.hk-about{--hka-size:60px;max-width:1400px;margin:0 auto}
+.hk-about p,.hk-about h2,.hk-about figure{margin:0;font-weight:500}
+.hk-about .hk-hand{font-weight:400}
+.hka-top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.hka-top h2{font-size:clamp(34px,4vw,56px);line-height:1.1;white-space:nowrap;transform:rotate(-4deg)}
+.hka-top p,.hka-note{font-family:var(--hk-mono);font-size:16px;line-height:1.5;letter-spacing:-.02em}
+.hka-top p{text-align:right}
+
+.hka-say{position:relative;isolation:isolate}
+.hka-say>p{font-size:var(--hka-size);line-height:1.3;letter-spacing:-.035em;text-wrap:pretty}
+.hk-about .hka-say button{position:relative;display:inline-block;white-space:nowrap;line-height:1.1;letter-spacing:inherit;padding-right:.05em;border-bottom:4px solid var(--hk-ink);transition:background-color .2s,color .2s}
+.hk-about .hka-say button[aria-pressed=true]{background:var(--hk-ink);color:#fff;box-shadow:-4px 0 0 var(--hk-ink)}
+.hka-path{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+.hka-path path{fill:none;stroke:var(--hk-ink);stroke-width:1.5;stroke-dasharray:5 6;opacity:.7}
+.hka-fix,.hka-num{position:absolute;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.hka-fix{z-index:-1;opacity:.42;transition:transform .35s var(--hk-out),opacity .3s}
+.hka-fix.on{transform:translate(-50%,-50%) scale(1.22);opacity:.9}
+.hka-num{z-index:2;display:grid;place-items:center;width:26px;height:26px;background:#fff;border:1.5px solid var(--hk-ink);font-family:var(--hk-mono);font-size:13px;line-height:1}
+
+.hka-cards{display:grid}
+.hka-card{grid-area:1/1;align-self:center;visibility:hidden;opacity:0;transform:translateY(10px) rotate(1deg);transition:opacity .25s,transform .35s var(--hk-out),visibility .25s}
+.hka-card.on{visibility:visible;opacity:1;transform:none}
+.hka-polaroid{background:#fff;padding:14px 14px 10px;box-shadow:0 14px 34px rgba(17,18,18,.16),0 0 0 1px rgba(17,18,18,.06);transform:rotate(3deg)}
+.hka-card .hk-hand{padding-top:10px;text-align:center;font-size:34px;line-height:1.1}
+.hka-pic{display:grid;place-items:center;height:360px;overflow:hidden;background:#eee}
+.hka-pic img{display:block;width:100%;height:100%;object-fit:cover}
+.hka-pic svg{display:block;width:78%}
+.hka-pink{background:var(--hk-pink)}
+.hka-teal{background:#0b6f89}
+.hk-about .hka-teal p{padding:24px;color:#fff;font-weight:400;font-size:34px;line-height:1.35;letter-spacing:-.02em}
+.hka-teal b{font-weight:700}
+.hka-phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hka-phones figure+figure{padding-top:28px}
+.hka-phones img{display:block;width:100%;height:auto;aspect-ratio:402/874;border:5px solid var(--hk-ink);border-radius:12.5%/5.8%;box-shadow:0 14px 34px rgba(17,18,18,.18)}
+.hk-about .hka-note{padding-top:26px;min-height:122px}
+
+.hka-skills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hka-skills li{padding:9px 14px;font-size:22px;line-height:1.2;letter-spacing:-.03em;background:var(--hk-yellow)}
+.hka-skills li:nth-child(4n+2){background:rgb(46,182,125)}
+.hka-skills li:nth-child(4n+3){background:var(--hk-pink);color:#fff}
+.hka-skills li:nth-child(4n){background:var(--hk-cyan)}
+
+.hk-about{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:56px 72px;align-items:center}
+.hka-top,.hka-skills{grid-column:1/-1}
+@media (max-width:1399.98px){.hk-about{--hka-size:52px;gap:56px 48px}}
+/* The site's own breakpoints: 1200 and 810. */
+@media (max-width:1199.98px){
+  .hk-about{--hka-size:clamp(39px,4.6vw,48px);grid-template-columns:minmax(0,1fr) 270px;gap:44px}
+  .hka-pic{height:260px}
+  .hk-about .hka-teal p{font-size:26px;padding:18px}
+}
+@media (max-width:809.98px){
+  .hk-about{--hka-size:min(35px,8.9vw);grid-template-columns:minmax(0,1fr);gap:32px}
+  .hka-say>p{line-height:1.42}
+  .hk-about .hka-say button{border-bottom-width:3px}
+  .hka-top p,.hka-note{font-size:14px}
+  .hka-num{width:22px;height:22px;font-size:12px}
+  .hka-cards{width:100%;max-width:320px;margin:0 auto}
+  .hka-polaroid{padding:10px 10px 8px}
+  .hka-pic{height:300px}
+  .hka-card .hk-hand{font-size:28px}
+  .hka-phones{gap:14px}
+  .hka-phones figure+figure{padding-top:18px}
+  .hka-phones img{border-width:4px}
+  .hk-about .hka-teal p{font-size:31px;padding:24px}
+  .hk-about .hka-note{padding-top:20px;min-height:0}
+  .hka-skills li{font-size:17px;padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){.hk-about *{transition:none!important}}
