@@ -85,3 +85,21 @@ $('button',box).onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.cl
 const HOW=touch?'Your finger is your eye. Tap or drag.':'Your cursor is your eye. Move it around.';$('.hkl-how').textContent=HOW;
 new ResizeObserver(crop).observe(wall);crop();gaze={x:R.width/2,y:R.height/2};want={...gaze};run=requestAnimationFrame(tick);
 };
+
+// The snow leopard over the game cards: its eyes follow the pointer, it blinks,
+// and it shuts its eyes while you pet it.
+window.hkLeo=function(el){
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,eyes=[...el.querySelectorAll('.hkl-pupil')],glints=[...el.querySelectorAll('.hkl-glint')];
+let x=0,y=0,tx=0,ty=0,run=0,petting=false,seen=false;
+const move=(list,k)=>list.forEach(e=>e.setAttribute('transform',`translate(${(x*k).toFixed(2)} ${(y*k).toFixed(2)})`));
+const draw=()=>{const k=reduce?1:.16;x+=(tx-x)*k;y+=(ty-y)*k;move(eyes,1);move(glints,.6);
+  run=Math.abs(tx-x)+Math.abs(ty-y)>.05?requestAnimationFrame(draw):0};
+// The leopard is flipped, so x is too.
+const look=e=>{if(!seen)return;const b=el.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height*.44,d=Math.hypot(dx,dy)||1,m=Math.min(1,d/220);
+  tx=-dx/d*m*10;ty=dy/d*m*9;if(!run)run=requestAnimationFrame(draw)};
+addEventListener('pointermove',look,{passive:true});addEventListener('pointerdown',look,{passive:true});
+const shut=on=>el.classList.toggle('hkl-closed',on);
+el.addEventListener('pointerenter',()=>{petting=true;shut(true)});el.addEventListener('pointerleave',()=>{petting=false;shut(false)});
+new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(el);
+if(!reduce)(function blink(){setTimeout(()=>{if(seen&&!petting){shut(true);setTimeout(()=>petting||shut(false),130)}blink()},2600+Math.random()*3400)})();
+};
