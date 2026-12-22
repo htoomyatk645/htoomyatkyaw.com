@@ -30,9 +30,9 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const read = (file) => fs.readFileSync(file, "utf8");
 
 // Copy the shared stylesheet, script and media into the site.
-for (const f of ["hk.css", "hk.js", "contact-bridge.js", "hk-greet.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
+for (const f of ["hk.css", "hk.js", "contact-bridge.js", "hk-greet.js", "hk-look.css", "hk-look.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
 if (fs.existsSync(path.join(CONTENT, "media"))) fs.cpSync(path.join(CONTENT, "media"), path.join(SITE, "media"), { recursive: true });
-const version = crypto.createHash("sha1").update(read("public/hk.css") + read("public/hk.js")).digest("hex").slice(0, 8);
+const version = crypto.createHash("sha1").update(read("public/hk.css") + read("public/hk.js") + read("public/hk-look.css") + read("public/hk-look.js")).digest("hex").slice(0, 8);
 
 // ---------------------------------------------------------------- content files
 // A content file is "key: value" front matter between --- lines, then Markdown.
@@ -581,14 +581,23 @@ write("contact.html", page(shell("contact.html"), { slot: ".framer-1smnmk7", pla
 
 // ---------------------------------------------------------------- playground
 const pg = config.playground;
-const playBlock = `<a class="hk hk-pg-jump" href="#mind-games" data-jump>${esc(pg.jump)} <i>↓</i></a>
+const gal = { path: "/media/playground/", ...pg.gallery };
+// The photo wall. hk-look.js builds it from the JSON; without JS the photos show as a plain list.
+const lookBlock = `<link rel="stylesheet" href="/hk-look.css?v=${version}"><script src="/hk-look.js?v=${version}" defer></script>
+<section class="hk hk-look" aria-label="Photo gallery" data-look><script type="application/json">${JSON.stringify(gal).replace(/</g, "\\u003c")}</script>
+<noscript><style>.hkl-wall,.hkl-hud{display:none!important}.hk-look{height:auto!important}</style><h1>${gal.heading.map(esc).join(" ")}</h1>${gal.photos.map((p) => `<figure><img src="${gal.path}${p.id}.jpg" alt="" loading="lazy" style="max-width:100%"><figcaption>${esc(p.cap)}</figcaption></figure>`).join("")}</noscript>
+<div class="hkl-wall"><div class="hkl-layer hkl-lo" aria-hidden="true"></div><div class="hkl-layer hkl-mid" aria-hidden="true"></div><div class="hkl-layer hkl-hi" aria-hidden="true"></div><div class="hkl-layer hkl-hit"></div>
+<svg class="hkl-scan" aria-hidden="true"></svg><div class="hkl-eye" aria-hidden="true"></div><div class="hkl-cap hkl-note" aria-hidden="true"></div></div>
+<div class="hkl-hud"><p class="hkl-how"></p><p class="hkl-seen" role="status"></p><div class="hkl-row"><a class="hkl-act hkl-jump" href="#mind-games" data-jump>${esc(pg.jump)} ↓</a><button class="hkl-act hkl-lights" type="button" aria-pressed="false">Lights on</button><button class="hkl-act hkl-dark hkl-path" type="button" disabled>Show where I looked</button></div></div>
+<dialog class="hkl-box"><img alt=""><div><p class="hkl-bcap"></p><a class="hkl-more" hidden></a><button class="hkl-act hkl-dark" type="button">Close</button></div></dialog></section>`;
+const playBlock = `${lookBlock}
 <section class="hk hk-play" id="mind-games">
 <header data-rise><span class="hk-hand">${esc(pg.kicker)}</span><h2>${pg.heading.map(esc).join("<br>")}</h2><p>${esc(pg.intro)}</p></header>
 <div class="hk-games">${pg.games.map((g, i) => `<article class="hk-game c-${g.color}" data-game="${g.id}" data-rise style="--i:${i}">${HANDLES}
 <h3><span class="hk-mono">${String(i + 1).padStart(2, "0")}</span>${esc(g.name)}</h3><p class="hk-game-rule">${esc(g.rule)}</p>
 <div class="hk-game-stage" data-stage aria-live="polite"><button type="button" class="hk-game-go" data-go>Play</button></div>
 <p class="hk-game-lesson" data-lesson hidden>${g.brain ? `<span class="hk-game-brain">${esc(g.brain)}</span>` : ""}${esc(g.lesson)}</p></article>`).join("")}</div></section>`;
-write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnmk7", place: "before", block: playBlock }));
+write("play-ground.html", page(shell("play-ground.html"), { slot: ".framer-1smnmk7", place: "before", block: playBlock, hide: ".framer-42pi2o-container{display:none!important}" }));
 
 // Render real document links both in the initial HTML and in the two
 // mirrored React bundles that rebuild cards when the viewport changes.

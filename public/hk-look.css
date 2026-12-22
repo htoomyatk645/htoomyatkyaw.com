@@ -1,0 +1,103 @@
+/* First look: the Playground photo wall. It is blurred and grey except where the
+   visitor looks. Behaviour is in hk-look.js; photos and wording are in
+   content/site.json under playground.gallery. */
+.hk-look .hkl-t-cyan{--ct:var(--hk-cyan-t)}.hk-look .hkl-t-yellow{--ct:var(--hk-yellow-t)}.hk-look .hkl-t-pink{--ct:var(--hk-pink-t)}.hk-look .hkl-t-green{--ct:var(--hk-green-t)}
+.hk-look :is(h1,p,dl,dd,dt){margin:0}.hk-look img,.hk-look svg{display:block}.hk-look [hidden]{display:none!important}
+/* The nav and ruler are fixed over the top 88px. */
+.hk-look{margin-top:88px;letter-spacing:-.01em}
+.hk-look .hkl-act{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 18px;border:1.5px solid var(--hk-ink);background:#fff;font:500 14px/1 var(--hk-mono);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;white-space:nowrap;touch-action:manipulation;transition:transform .35s var(--hk-spring),box-shadow .35s var(--hk-out),opacity .3s}
+@media(hover:hover){
+.hk-look .hkl-act:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--hk-ink)}
+.hk-look .hkl-act.hkl-dark:hover{box-shadow:4px 4px 0 var(--hk-cyan)}
+}
+.hk-look .hkl-act:active{transform:scale(.97);box-shadow:none}
+.hk-look .hkl-act.hkl-dark{background:var(--hk-ink);color:#fff}
+.hk-look .hkl-note{font:400 32px/1.05 var(--hk-hand);letter-spacing:-.02em;padding:9px 13px 8px;background:var(--ct)}
+.hk-look{height:clamp(600px,calc(100svh - 88px),1040px);display:flex;flex-direction:column;background:#fff}
+.hk-look .hkl-wall{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;--x:50%;--y:50%;--r:120px;isolation:isolate}
+.hk-look .hkl-layer{position:absolute;inset:0;display:grid;gap:4px;padding:4px;grid-template:repeat(12,minmax(0,1fr))/2.1fr 1.9fr 2.5fr 2fr 1.9fr 1.9fr 2fr;
+grid-template-areas:"or t t gi lily winter oman" "or t t gi lily winter oman" "or t t gi lily winter oman" "or t t gi lily winter oman" "or t t gi lily mibc grad" "eid cannon eeg kick lily mibc grad" "eid cannon eeg kick lily mibc grad" "eid cannon eeg kick ufc mibc grad" "scrubs night eeg kick ufc mibc pak" "scrubs night eeg thanks ufc cure pak" "scrubs night eeg thanks ufc cure pak" "scrubs night eeg thanks ufc cure pak"}
+.hk-look .hkl-layer>*{position:relative;overflow:hidden;min-width:0;min-height:0}
+.hk-look .hkl-layer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hk-look .hkl-lo img+img{opacity:0;transition:opacity 1.2s}
+.hk-look .hkl-lo .hkl-got img+img{opacity:.8}
+.hk-look .hkl-mid{mask-image:radial-gradient(circle calc(var(--r)*2.1) at var(--x) var(--y),#000 45%,transparent);-webkit-mask-image:radial-gradient(circle calc(var(--r)*2.1) at var(--x) var(--y),#000 45%,transparent)}
+.hk-look .hkl-hi{mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,transparent);-webkit-mask-image:radial-gradient(circle var(--r) at var(--x) var(--y),#000 72%,transparent)}
+.hk-look .hkl-all .hkl-hi{mask-image:none;-webkit-mask-image:none}
+.hk-look .hkl-hit>button{width:100%;height:100%;outline-offset:-5px}
+.hk-look .hkl-title{grid-area:t;background:var(--hk-cyan);padding:clamp(12px,1.6vw,24px);display:flex;flex-direction:column;justify-content:space-between;gap:10px;pointer-events:none}
+.hk-look .hkl-title h1{font:1000 clamp(44px,min(6.6vw,11.4svh),118px)/.78 var(--hk-flux);letter-spacing:-.03em;text-transform:uppercase}
+.hk-look .hkl-title p{font-size:clamp(15px,1.25vw,19px);line-height:1.32;max-width:34em}
+.hk-look .hkl-title dl{display:grid;grid-template-columns:auto 1fr;gap:clamp(4px,.7vw,10px) 18px;font-size:clamp(16px,1.9vw,30px);line-height:1.15;align-content:center;flex:1}
+.hk-look .hkl-title dt{font:500 14px/1.6 var(--hk-mono);letter-spacing:-.03em}
+.hk-look .hkl-title dd{font-weight:500}
+.hk-look .hkl-eye{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:4;transition:opacity .25s}
+.hk-look .hkl-eye::before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);left:calc(var(--r)*-1);top:calc(var(--r)*-1);border:2px solid var(--hk-ink);border-radius:50%;box-shadow:0 0 0 2px #fff}
+.hk-look .hkl-all .hkl-eye{opacity:0}
+.hk-look .hkl-scan{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}
+.hk-look .hkl-report .hkl-scan{opacity:1}
+.hk-look .hkl-scan polyline{fill:none;stroke:var(--hk-ink);stroke-width:2;stroke-linejoin:round}
+.hk-look .hkl-scan circle{fill:var(--hk-pink);fill-opacity:.82;stroke:#fff;stroke-width:2}
+.hk-look .hkl-scan text{font:500 14px/1 var(--hk-mono);fill:#fff;text-anchor:middle;dominant-baseline:central}
+.hk-look .hkl-report .hkl-hi::after{content:"";position:absolute;inset:0;background:#fff;opacity:.45}
+.hk-look .hkl-report .hkl-hi .hkl-title{z-index:1}
+.hk-look .hkl-cap{position:absolute;left:0;top:0;z-index:5;pointer-events:none;width:max-content;max-width:min(320px,calc(100% - 24px));opacity:0;scale:.85;rotate:-2deg;transition:opacity .15s,scale .35s var(--hk-spring)}
+.hk-look .hkl-cap.hkl-on{opacity:1;scale:1}
+.hk-look .hkl-hud{display:flex;align-items:center;gap:12px 28px;padding:10px 16px 10px 24px;min-height:64px;border-top:1.5px solid var(--hk-ink)}
+.hk-look .hkl-hud .hkl-row{margin-left:auto;display:flex;gap:8px}
+.hk-look .hkl-how{font-size:17px}
+.hk-look .hkl-seen{font:500 14px/1 var(--hk-mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hk-look .hkl-act:disabled{opacity:.35;pointer-events:none}
+.hk-look .hkl-act[aria-pressed=true]{background:var(--hk-yellow)}
+.hk-look .hkl-box{margin:auto;border:1.5px solid var(--hk-ink);padding:0;background:#fff;max-width:min(94vw,900px);max-height:92svh;color:var(--hk-ink)}
+.hk-look .hkl-box[open]{display:grid;grid-template-columns:auto minmax(200px,320px)}
+.hk-look .hkl-box::backdrop{background:rgba(17,18,18,.8)}
+.hk-look .hkl-box img{max-height:88svh;max-width:100%;width:auto}
+.hk-look .hkl-box>div{padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.hk-look .hkl-box .hkl-act{margin-top:auto}
+.hk-look .hkl-bcap{font:400 44px/1 var(--hk-hand);letter-spacing:-.02em;text-wrap:balance}
+@media(max-width:809.98px){
+.hk-look{height:auto}
+.hk-look .hkl-wall{flex:none;height:auto}
+.hk-look .hkl-layer{position:absolute}
+.hk-look .hkl-layer.hkl-hit{position:relative}
+.hk-look .hkl-layer{gap:3px;padding:3px;grid-template:172px repeat(6,31vw)/repeat(3,minmax(0,1fr));grid-template-areas:"t t t" "or eeg lily" "gi eeg oman" "kick eid ufc" "cannon mibc scrubs" "thanks winter grad" "cure pak night"}
+.hk-look .hkl-title{padding:14px}
+.hk-look .hkl-title h1{font-size:clamp(40px,14.6vw,100px);word-spacing:-.42em}
+.hk-look .hkl-title br{display:none}
+.hk-look .hkl-title p{font-size:15px}
+.hk-look .hkl-hud{position:sticky;bottom:0;z-index:6;background:#fff;flex-wrap:wrap;padding:12px 16px;gap:10px 12px;justify-content:space-between}
+.hk-look .hkl-how{font-size:15px}
+.hk-look .hkl-hud .hkl-row{margin:0;width:100%}
+.hk-look .hkl-hud .hkl-row .hkl-act{flex:1;padding:0 8px;font-size:13px}
+.hk-look .hkl-note{font-size:26px}
+.hk-look .hkl-box[open]{grid-template-columns:1fr}
+.hk-look .hkl-box img{max-height:62svh;margin:auto}
+.hk-look .hkl-box>div{padding:16px;gap:12px}
+.hk-look .hkl-bcap{font-size:34px}
+}
+@media (max-width:809.98px){
+.hk-look .hkl-hud .hkl-row .hkl-jump{display:none}
+}
+
+/* The cursor on this page is a bloom cut from the stargazer lily photo. The
+   upper left petal tip is the hot spot. It opens a little over anything that
+   can be clicked; text fields keep the normal text cursor. */
+@media (hover:hover) and (pointer:fine){
+:root{
+--lily:url(/media/playground/lily-cursor.png) 14 10,auto;
+--lily-on:url(/media/playground/lily-cursor-on.png) 17 12,pointer;
+}
+@supports (cursor:image-set(url(a.png) 1x) 1 1,auto){
+:root{
+--lily:image-set(url(/media/playground/lily-cursor.png) 1x,url(/media/playground/lily-cursor@2x.png) 2x) 14 10,auto;
+--lily-on:image-set(url(/media/playground/lily-cursor-on.png) 1x,url(/media/playground/lily-cursor-on@2x.png) 2x) 17 12,pointer;
+}
+}
+/* The lily replaces the site's "YOU" follower here. */
+#main>.framer-f4iFK{display:none!important}
+html,body,body *{cursor:var(--lily)!important}
+body :is(a,button:enabled,[role=button],label,summary),body :is(a,button:enabled,[role=button],label,summary) *{cursor:var(--lily-on)!important}
+body :is(input,textarea){cursor:text!important}
+.hk-look .hkl-wall:not(.hkl-all) .hkl-hit>button{cursor:var(--lily)!important}
+}

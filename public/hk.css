@@ -267,11 +267,6 @@
 .hk-ct-status{font-size:17px;line-height:1.35}
 
 /* --------------------------------------------------------------- playground */
-.hk-pg-jump{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);z-index:8;width:auto;translate:-50% 0;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;background:var(--hk-ink);color:#fff!important;border:1.5px solid var(--hk-ink);font-family:var(--hk-mono);font-size:14px;line-height:1;text-transform:uppercase;letter-spacing:-.02em;text-decoration:none;box-shadow:4px 4px 0 var(--hk-cyan);transition:transform .4s var(--hk-spring),box-shadow .3s,opacity .3s}
-.hk-pg-jump.gone{opacity:0;pointer-events:none;transform:translateY(20px)}
-.hk-pg-jump:hover{transform:translateY(-3px);box-shadow:6px 7px 0 var(--hk-pink)}
-.hk-pg-jump i{font-style:normal;animation:hk-bob 1.6s ease-in-out infinite}
-@keyframes hk-bob{50%{transform:translateY(4px)}}
 .hk-play{position:relative;z-index:3;background:#fff;border-top:1.5px solid var(--hk-ink);padding:88px max(16px,calc((100% - 1240px)/2)) 120px;background-image:linear-gradient(rgba(17,18,18,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(17,18,18,.05) 1px,transparent 1px);background-size:100px 100px}
 .hk-play header{max-width:640px;margin:0 0 48px}
 .hk-play h2{margin:6px 0 20px;font-family:var(--hk-flux);font-weight:1000;font-size:clamp(64px,11vw,150px);line-height:.8;letter-spacing:-.025em;text-transform:uppercase}
