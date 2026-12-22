@@ -50,7 +50,7 @@
     briefly: [["Role", "Co-founder, product + UI/UX lead"], ["Team", "3 co-founders + AI agents"], ["When", "Mar 2026 to now"], ["Outcome", "Live on the App Store. 140 downloads, 50 beta users"]],
     recursion: [["Role", "Design, brand + build"], ["Team", "Solo, with Claude"], ["When", "2026, four days"], ["Outcome", "Shipped for iPhone, iPad and Mac"]],
     onhand: [["Role", "Founder"], ["Industry", "Healthcare operations"], ["Status", "In progress. More info coming soon"]],
-    "bionic-redr": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2026"], ["Outcome", "v0.3, open source, used by friends and family"]],
+    "bionic-redr": [["Role", "Design + build"], ["Team", "Solo"], ["When", "2025 to now"], ["Outcome", "v0.3, open source, used by friends and family"]],
   };
   const css = document.createElement("style");
   css.textContent = ".framer-4g5dgx,.framer-nzuz47{display:none!important}"
