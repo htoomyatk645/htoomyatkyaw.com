@@ -304,7 +304,7 @@
     },
     {
       "find": "I'm Bejaman",
-      "replace": "I'm Htoo a.k.a Zaid,",
+      "replace": "I'm Htoo Myat,",
       "only": [
         "site/index.html",
         "tKk4BI1IeMOMfz2OeE9Rm5Ng3bq8SlLJDVdOtS2wD04"
@@ -312,7 +312,7 @@
     },
     {
       "find": "a product designer in Chicago who gets excited",
-      "replace": "a Tufts student, Briefly co-founder, and research assistant in the HRI & Trustworthy AI Lab who gets excited",
+      "replace": "a Cognitive & Brain Science student at Tufts and a research assistant in the HRI & Trustworthy AI Lab. I love",
       "only": [
         "site/index.html",
         "tKk4BI1IeMOMfz2OeE9Rm5Ng3bq8SlLJDVdOtS2wD04"
@@ -320,7 +320,7 @@
     },
     {
       "find": "about making complicated things simple",
-      "replace": "about designing products around how attention and memory actually work",
+      "replace": "designing products that make human-technology interaction feel friendly and familiar",
       "only": [
         "site/index.html",
         "tKk4BI1IeMOMfz2OeE9Rm5Ng3bq8SlLJDVdOtS2wD04"

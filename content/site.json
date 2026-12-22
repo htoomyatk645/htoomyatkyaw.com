@@ -279,5 +279,56 @@
     ],
     "doneTitle": "request sent!",
     "doneText": "I'll look at it myself and confirm by email. Once I do, you'll get a Google Meet link for the call. A copy of your request is on its way to your inbox now."
+  },
+  "about": {
+    "title": "about me!",
+    "note": "Where I hope your eyes go",
+    "intro": "I'm [Htoo Myat], a Cognitive & Brain Science student at [Tufts] and a research assistant in the HRI & [Trustworthy AI Lab]. I love [designing products] that make human-technology interaction feel [friendly and familiar].",
+    "cards": [
+      {
+        "image": "/media/about/me.jpg",
+        "alt": "Htoo Myat at graduation",
+        "caption": "wassup",
+        "text": "Tufts, class of 2029. Based in Boston, looking for internships and research roles."
+      },
+      {
+        "image": "/media/about/eeg.jpg",
+        "alt": "Htoo Myat wearing an EEG cap",
+        "face": "50% 40%",
+        "caption": "wired up",
+        "text": "Cognitive & Brain Science, with minors in Computer Science and Legal Studies."
+      },
+      {
+        "art": "eye",
+        "caption": "the lab",
+        "text": "I recruit participants, support studies and analyze trust data in R."
+      },
+      {
+        "phones": [
+          {
+            "image": "/media/briefly-final/light-player.jpg",
+            "alt": "Briefly's For you feed",
+            "caption": "Briefly"
+          },
+          {
+            "image": "/media/recursion/v2-answer.jpg",
+            "alt": "A Recursion flashcard with its answer",
+            "caption": "Recursion"
+          }
+        ],
+        "text": "I like building mobile solutions to my own pain points. One is Briefly, for podcasts. The other is Recursion, for studying."
+      },
+      {
+        "art": "bionic",
+        "caption": "my extension",
+        "text": "Bionic Redr, a Chrome extension I built that guides your eyes through a page."
+      }
+    ],
+    "skills": [
+      "Product Interaction Design",
+      "Prototyping",
+      "User Research",
+      "Brand Systems"
+    ]
   }
 }

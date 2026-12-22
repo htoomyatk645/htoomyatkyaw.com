@@ -30,9 +30,9 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const read = (file) => fs.readFileSync(file, "utf8");
 
 // Copy the shared stylesheet, script and media into the site.
-for (const f of ["hk.css", "hk.js", "contact-bridge.js", "hk-greet.js", "hk-look.css", "hk-look.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
+for (const f of ["hk.css", "hk.js", "contact-bridge.js", "hk-greet.js", "hk-look.css", "hk-look.js", "hk-about.css", "hk-about.js"]) fs.copyFileSync(path.join("public", f), path.join(SITE, f));
 if (fs.existsSync(path.join(CONTENT, "media"))) fs.cpSync(path.join(CONTENT, "media"), path.join(SITE, "media"), { recursive: true });
-const version = crypto.createHash("sha1").update(read("public/hk.css") + read("public/hk.js") + read("public/hk-look.css") + read("public/hk-look.js")).digest("hex").slice(0, 8);
+const version = crypto.createHash("sha1").update(read("public/hk.css") + read("public/hk.js") + read("public/hk-look.css") + read("public/hk-look.js") + read("public/hk-about.css") + read("public/hk-about.js")).digest("hex").slice(0, 8);
 
 // ---------------------------------------------------------------- content files
 // A content file is "key: value" front matter between --- lines, then Markdown.
@@ -578,6 +578,36 @@ ${bookBlock}
 <div class="hk-ct-clock" data-rise style="--i:2" data-clock='${esc(JSON.stringify(ct.status))}'>${HANDLES}<span class="hk-mono">${esc(ct.clockLabel)}</span><span class="hk-ct-time" data-time>--:--</span><span class="hk-ct-status" data-status></span></div>
 </div></section>`;
 write("contact.html", page(shell("contact.html"), { slot: ".framer-1smnmk7", place: "before", block: contactBlock }));
+
+// ---------------------------------------------------------------- home: about me
+// Each [phrase] in the intro is a button that shows the card in the same position.
+// The template's own intro stays in the page and shows if this script never runs.
+const ab = config.about;
+const ABOUT_ART = {
+  eye: `<div class="hka-pic hka-pink"><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M4 60C40 8 160 8 196 60C160 112 40 112 4 60Z" fill="#fff"/><circle cx="100" cy="60" r="33" fill="#111212"/><circle cx="112" cy="48" r="8" fill="#fff"/></svg></div>`,
+  bionic: `<div class="hka-pic hka-teal"><p><b>Bo</b>ld <b>wo</b>rd <b>sta</b>rts <b>gi</b>ve <b>yo</b>ur <b>ey</b>es <b>a pl</b>ace <b>to la</b>nd.</p></div>`,
+};
+const aboutCard = (c, i) => {
+  const top = c.phones
+    ? `<div class="hka-phones">${c.phones.map((p) => `<figure><img src="${esc(p.image)}" alt="${esc(p.alt)}" width="402" height="874" loading="lazy"><figcaption class="hk-hand">${esc(p.caption)}</figcaption></figure>`).join("")}</div>`
+    : `<div class="hka-polaroid">${c.art ? ABOUT_ART[c.art] : `<div class="hka-pic"><img src="${esc(c.image)}" alt="${esc(c.alt)}" loading="lazy"${c.face ? ` style="object-position:${esc(c.face)}"` : ""}></div>`}<p class="hk-hand">${esc(c.caption)}</p></div>`;
+  return `<div class="hka-card${i ? "" : " on"}" data-card>${top}<p class="hka-note">${esc(c.text)}</p></div>`;
+};
+const phraseCount = (ab.intro.match(/\[[^\]]+\]/g) || []).length;
+if (phraseCount !== ab.cards.length) throw new Error(`site.json about: ${phraseCount} [phrases] but ${ab.cards.length} cards`);
+let phraseNo = 0;
+const aboutIntro = esc(ab.intro).replace(/\[([^\]]+)\]/g, (_, text) => {
+  const i = phraseNo++;
+  return `<button type="button" data-look-at="${i}" aria-pressed="${i === 0}">${text}</button>`;
+});
+const aboutBlock = `<link rel="stylesheet" href="/hk-about.css?v=${version}"><script src="/hk-about.js?v=${version}" defer></script><noscript><style>#hk-content{display:none!important}</style></noscript>
+<section class="hk hk-about" aria-label="About me" data-about>
+<div class="hka-top"><h2 class="hk-hand">${esc(ab.title)}</h2><p>${esc(ab.note)}</p></div>
+<div class="hka-say" data-say><p>${aboutIntro}</p></div>
+<div class="hka-cards" data-cards>${ab.cards.map(aboutCard).join("")}</div>
+<ul class="hka-skills">${ab.skills.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>
+</section>`;
+write("index.html", page(shell("index.html"), { slot: "#about", block: aboutBlock, hide: "#about:has(>#hk-content.on)>.framer-1hfxr5x{display:none!important}" }));
 
 // ---------------------------------------------------------------- playground
 const pg = config.playground;
