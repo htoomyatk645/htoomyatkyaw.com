@@ -1,10 +1,10 @@
 ---
 title: Bionic Redr
 tagline: A Chrome extension that makes any web page easier to read, on device, without changing a word.
-year: 2026
+year: 2025
 tags: Product design, Engineering, Accessibility
 role: Design and build
-timeline: May 2026 to now. Version 0.3
+timeline: 2025 to now. Version 0.3
 team: Solo
 platform: Chrome extension. Open source, MIT
 ---

@@ -1619,6 +1619,250 @@
     {
       "find": "/_ext/",
       "replace": "/_v2/"
+    },
+    {
+      "find": "Podcasts briefs that stay audio.",
+      "replace": "Podcast briefs that stay audio.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "A study app I'm designing for students.",
+      "replace": "A study app I designed and built for students.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "My own venture in healthcare operations, in inception.",
+      "replace": "My own early-stage venture in healthcare operations.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "Cognitive & Brain Science at Tufts, open to internships.",
+      "replace": "Cognitive & Brain Science at Tufts, open to internships and research roles.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "<title>Htoo Myat Kyaw | Co-founder of Briefly</title>",
+      "replace": "<title>Htoo Myat Kyaw | Product design and research</title>",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html"
+      ]
+    },
+    {
+      "find": "Networking with Professionals | Htoo Myat Kyaw",
+      "replace": "Playground | Htoo Myat Kyaw",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": ":`Htoo Myat Kyaw | Co-founder of Briefly`}}",
+      "replace": ":typeof location<`u`&&location.pathname.startsWith(`/services`)?`Htoo Myat Kyaw | Co-founder of Briefly`:`Htoo Myat Kyaw | Product design and research`}}",
+      "only": [
+        "shared-lib"
+      ]
+    },
+    {
+      "find": "children:`I love talking about CPG businesses, human psychology, collaborating on ideas, and poetry. If curiosity and action is the main driver of your pursuits, I'd love to chat with you! `",
+      "replace": "children:typeof location<`u`&&location.pathname.startsWith(`/services`)?`I love talking about CPG businesses, human psychology, collaborating on ideas, and poetry. If curiosity and action is the main driver of your pursuits, I'd love to chat with you! `:`I'm looking for internships and research roles in product design, UX research, and neurotechnology. I also love talking about tech policy, CPG businesses, and poetry. If any of that sounds like you, I'd love to chat! `",
+      "only": [
+        "script_main"
+      ]
+    },
+    {
+      "find": "I love talking about CPG businesses, human psychology, collaborating on ideas, and poetry. If curiosity and action is the main driver of your pursuits, I'd love to chat with you! ",
+      "replace": "I'm looking for internships and research roles in product design, UX research, and neurotechnology. I also love talking about tech policy, CPG businesses, and poetry. If any of that sounds like you, I'd love to chat! ",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "searchIndex"
+      ]
+    },
+    {
+      "find": "children:`My most passionate invention, Briefly, is live on the App Store. Give it a chance to enlighten you! `",
+      "replace": "children:typeof location<`u`&&location.pathname.startsWith(`/services`)?`My most passionate invention, Briefly, is live on the App Store. Give it a chance to enlighten you! `:`Briefly, the app I co-founded, is live on iPhone and Android. Give it a listen! `",
+      "only": [
+        "script_main"
+      ]
+    },
+    {
+      "find": "My most passionate invention, Briefly, is live on the App Store. Give it a chance to enlighten you! ",
+      "replace": "Briefly, the app I co-founded, is live on iPhone and Android. Give it a listen! ",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "searchIndex"
+      ]
+    },
+    {
+      "find": "Here's a sneak peek of the surface level behind the scenes",
+      "replace": "A few things I've designed and built, and the thinking behind them.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "Podcasters, press, and partners welcome!",
+      "replace": "Recruiters, labs, and podcasters welcome!",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "that bring the science into everyday life.",
+      "replace": "that bring the science into everyday life. Right now I'm looking for internships and research roles where I can put that interest to work.",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "My non-linear journey so far......",
+      "replace": "My non-linear journey so far",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "a group of people ",
+      "replace": "Briefly mascot wearing headphones",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "a man is thinking about things",
+      "replace": "Recursion app icon",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "two dog in front of the house",
+      "replace": "OnHand logo",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
+    },
+    {
+      "find": "a man in the desert",
+      "replace": "Bionic Redr cover with its reading panel",
+      "only": [
+        "site/index.html",
+        "site/about.html",
+        "site/blog",
+        "site/case-study",
+        "site/contact.html",
+        "site/play-ground.html",
+        "site/404.html",
+        "site/_ext/"
+      ]
     }
   ]
 }
