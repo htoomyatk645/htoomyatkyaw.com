@@ -59,7 +59,7 @@ Mainly, I'm using OnHand to learn the bridge between agents, hardware and softwa
 
 ## The brand
 
-I designed OnHand's identity and style guide myself. The O of the wordmark is a geometric snow leopard, an animal that notices everything and barely makes a sound, which is how I want the product to feel on a hospital floor. The line under it is *Turning spatial intelligence into extraordinary care.* The full book, with a night shift and a day shift, is at [The OnHand Look](/the-onhand-look).
+I designed OnHand's identity and style guide myself. The O of the wordmark is a geometric snow leopard, an animal that notices everything and barely makes a sound, which is how I want the product to feel on a hospital floor. The line under it is *Turning spatial intelligence into extraordinary care.*
 
 :::anim /media/onhand/intro.html 16:9
 The logo intro, coded from my Figma keyframes. The eyes open in the dark and look around, the face assembles piece by piece, then the camera pulls back as the letters rise.
@@ -91,3 +91,9 @@ text: Campaigns lead with the problem and what it costs clinical teams, not with
 :::
 
 More soon.
+
+## Full brand book
+
+:::book /the-onhand-look | /media/looks/onhand.jpg | The OnHand Look
+The identity on its own: mark, palette, type and spatial language, with a night shift and a day shift.
+:::

@@ -93,7 +93,7 @@ pin: 50,52 | The real slide, so the card connects back to the lecture.
 
 ## Brand guidelines
 
-I built the Recursion brand system in Figma: mark, type, colour, gradients, logo assets, voice and usage rules. The interactive version, with a deck that quizzes you on it, is at [The Recursion Look](/the-recursion-look).
+I built the Recursion brand system in Figma: mark, type, colour, gradients, logo assets, voice and usage rules.
 
 :::anim /media/recursion/splash.html 16:9
 The "Cognitive Unfold" splash, coded from my Figma motion spec: the three bands unfold one after another, the R locks in, then the wordmark wipes in from the left. 1.3 seconds in total.
@@ -121,4 +121,10 @@ Motion identity, Cognitive Unfold: the bands unfold with a 90 ms stagger, the wo
 
 :::learned What I learned
 The science told me what to build: recall and spacing. The interface's job was to get out of the way of both, so most of my decisions were about removing steps between a student and their next card.
+:::
+
+## Full brand book
+
+:::book /the-recursion-look | /media/looks/recursion.jpg | The Recursion Look
+Ten folders to pull out, from the logo to the motion spec, and a deck that quizzes you on the brand.
 :::
