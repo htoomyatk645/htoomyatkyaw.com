@@ -122,3 +122,9 @@ Motion identity, Cognitive Unfold: the bands unfold with a 90 ms stagger, the wo
 :::learned What I learned
 The science told me what to build: recall and spacing. The interface's job was to get out of the way of both, so most of my decisions were about removing steps between a student and their next card.
 :::
+
+## Full brand book
+
+:::book /the-recursion-look | /media/looks/recursion.jpg | The Recursion Look
+Ten folders to pull out, from the logo to the motion spec, and a deck that quizzes you on the brand.
+:::

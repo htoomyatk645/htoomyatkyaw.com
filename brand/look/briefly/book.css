@@ -1,0 +1,6 @@
+/* Briefly's own type and colour, for the specimens. */
+@font-face{font-family:Goodly;src:url({{font:goodly.woff}}) format("woff");font-display:swap}
+@font-face{font-family:Onest;src:url({{font:onest-400.woff}}) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:Onest;src:url({{font:onest-500.woff}}) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:Onest;src:url({{font:onest-600.woff}}) format("woff");font-weight:600 700;font-display:swap}
+:root{--violet:#C471ED;--void:#020723;--bf:Onest,sans-serif}

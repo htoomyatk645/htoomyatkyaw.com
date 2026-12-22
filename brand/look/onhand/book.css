@@ -1,0 +1,28 @@
+/* OnHand's own type and colour, for the specimens, and the parts only this book has. */
+@font-face{font-family:"Exo 2";src:url({{font:exo-2-600.woff2}}) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url({{font:ibm-plex-sans-400.woff2}}) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url({{font:ibm-plex-sans-500.woff2}}) format("woff2");font-weight:500 600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url({{font:ibm-plex-mono-400.woff2}}) format("woff2");font-display:swap}
+:root{--bf:"IBM Plex Sans",sans-serif;--phantom:#101310;--radar:#D5F5A3;--ghost:#F1F3EC;--shadow:#343C32;--amber:#D9A441;--io:cubic-bezier(.76,0,.24,1)}
+.statement{font:600 clamp(30px,6.2cqw,46px)/1.1 "Exo 2",sans-serif;letter-spacing:-.02em}
+.wip{font-size:19px;line-height:1.45}.wip .lab-t{margin-right:8px;translate:0 -2px}
+.apart{display:grid;place-items:center;height:360px;background:var(--phantom);overflow:hidden}
+.apart svg{width:200px;overflow:visible}.apart .pc{fill:var(--radar);stroke:var(--radar);stroke-width:.9;translate:calc(var(--dx)*var(--k,0)) calc(var(--dy)*var(--k,0));transition:translate .5s var(--io)}
+.apart.drag .pc{transition:none}.apart+.ctl{margin:16px 0 0}.apart+.ctl .rng{flex:1;grid-template-columns:auto 1fr 74px}
+.intro{aspect-ratio:16/9;background:var(--bg)}.intro iframe{width:100%;height:100%;border:0;display:block}
+.day .n-only,html:not(.day) .d-only{display:none!important}
+.misuse.four{grid-template-columns:1fr 1fr}.misuse .box em{position:absolute;left:34%;top:46%;width:40%;height:26px;background:#D9A441;rotate:-6deg}.misuse .box img{width:62%}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.tiles img{width:100%;transition:transform .5s var(--spring)}.tiles figure:hover img{transform:translateY(-8px)}.tiles figcaption{margin-top:12px;font:500 13px/1 var(--mono);text-transform:uppercase}
+.shot{cursor:zoom-in}.shot img{width:100%}.shot figcaption{margin-top:14px;font-size:15px}.shot .lab-t{margin-right:8px}
+.swatches.five{grid-template-columns:repeat(5,1fr)}.swatches.five .sw{border-left:1px solid var(--line-2)!important;border-top:0!important}.swatches.five .sw:first-child{border-left:0!important}
+.bal{display:flex;height:190px;border:1.5px solid var(--ink)}.bal div{padding:14px 12px;font-size:14px;overflow:hidden;transition:flex .6s var(--spring)}.bal b{display:block;font:600 26px/1 "Exo 2";margin-bottom:6px}.bal div:hover{flex-grow:60!important}
+.d-night .styles{grid-template-columns:repeat(3,1fr)}.d-night .styles button:nth-child(n+4){border-top:1px solid var(--line)}.d-night .styles button:nth-child(3n+1){border-left:0}.d-night .lab .canvas{height:320px}.use-l{padding:14px;border-top:1.5px solid var(--ink);font-size:15px}
+.contrast .big,.d-night .face:nth-child(1) :is(.aa,.glyphs){font-family:"Exo 2";font-weight:600}.d-night .face:nth-child(3) :is(.aa,.glyphs){font-family:"IBM Plex Mono"}.d-night .face .aa{font-size:78px}.d-night .face{padding:22px 18px}.d-night .hier>div{grid-template-columns:130px 1fr}
+.spat{position:relative;height:380px;background:var(--phantom);overflow:hidden;cursor:crosshair}.spat svg{width:100%;height:100%;max-width:none}.spat .g{stroke:#fff;stroke-opacity:.13;fill:none}
+.spat .r{fill:rgba(213,245,163,.05);stroke:var(--radar);transition:r .5s var(--out),stroke-dasharray .3s}.spat .r2{fill:none;stroke:var(--radar);stroke-opacity:.35;transition:r .6s var(--out)}.spat .d{fill:var(--radar);transition:r .4s var(--spring)}
+.spat-l{position:absolute;left:14px;bottom:12px;padding:6px 9px;background:var(--phantom);color:var(--ghost);font:400 13px/1 "IBM Plex Mono",monospace}.spat+.ctl{margin:16px 0 0}
+.gram{display:grid;grid-template-columns:repeat(3,1fr);border:1.5px solid var(--ink)}.gram div{padding:16px 16px 20px;border-left:1px solid var(--line)}.gram div:first-child{border:0}.gram svg{width:100%;margin-bottom:12px;fill:none;stroke:var(--sig);stroke-width:1.2}.gram .f{fill:var(--sig)}.gram b{font-weight:500;font-size:18px}.gram p{font-size:15px;color:var(--ink-2)}
+.rule1{margin-top:18px;padding:18px 20px;background:var(--radar);color:var(--phantom);font:600 24px/1.15 "Exo 2",sans-serif;letter-spacing:-.01em}
+.dl .th.ph{background:var(--phantom)}.dl .th.gh{background:var(--ghost)}.d-night .dl{grid-template-columns:1fr 1fr}.d-night .dl button{border-left:0!important;border-top:1px solid var(--line)!important}.d-night .dl button:nth-child(even){border-left:1px solid var(--line)!important}.d-night .dl button:nth-child(-n+2){border-top:0!important}
+.d-night .pillars,.d-night .principles{grid-template-columns:1fr 1fr}.d-night :is(.pillars article,.principles div):nth-child(odd){border-left:0}.d-night :is(.pillars article,.principles div):nth-child(n+3){border-top:1px solid var(--line)}.pillars h4{margin-top:0}
+@container (max-width:600px){.d-night .variants,.swatches.five{grid-template-columns:1fr 1fr}.swatches.five .sw{border-top:1px solid var(--line-2)!important}.apart{height:280px}.apart svg{width:140px}.spat{height:320px}.bal{flex-direction:column;height:360px}.bal b{display:inline;margin-right:8px}.gram,.d-night .dl,.d-night .hier>div{grid-template-columns:minmax(0,1fr)}.gram div{border-left:0;border-top:1px solid var(--line)}.gram svg{height:90px}.d-night .dl button{border-left:0!important;border-top:1px solid var(--line)!important}.misuse.four{gap:10px;grid-template-columns:1fr 1fr!important}.misuse .box{height:110px}.tiles{gap:10px}.tiles figcaption{font-size:11px}}

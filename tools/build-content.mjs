@@ -91,6 +91,7 @@ function markdown(src) {
       else if (name === "phones") { flush(); parts.push({ block: phones(inner, arg) }); }
       else if (name === "flow") { flush(); parts.push({ block: flow(inner, arg) }); }
       else if (name === "lab") { flush(); parts.push({ block: lab(inner, arg) }); }
+      else if (name === "book") { flush(); parts.push({ block: book(arg, inner) }); }
       else if (name === "anim") { flush(); parts.push({ block: anim(arg, inner) }); }
       else if (name === "video" || name === "image") { flush(); parts.push({ block: framed(name, arg, inner) }); }
       else html += `<div class="hk-note c-${{ note: "yellow", decision: "cyan", learned: "green" }[name] || "yellow"}" data-label="${esc(arg || name)}">${markdown(inner.join("\n")).map((p) => p.html).join("")}</div>`;
@@ -170,6 +171,14 @@ function framed(kind, src, inner) {
   const caption = inner.join(" ").trim();
   const tag = kind === "video" ? `<video src="${esc(src)}" controls muted loop playsinline preload="metadata"></video>` : `<img src="${esc(src)}" alt="${esc(caption)}" loading="lazy">`;
   return `<figure class="hk-framed" data-rise>${HANDLES}${tag}${caption ? `<figcaption>${inline(caption)}</figcaption>` : ""}</figure>`;
+}
+
+// :::book /the-briefly-look | /media/looks/briefly.jpg | The Briefly Look
+// One line on what's inside.    A single link card to a project's full brand book.
+// :::
+function book(arg, inner) {
+  const [href, img, name] = arg.split("|").map((x) => x.trim());
+  return `<a class="hk-bbook" href="${esc(href)}" data-rise><span class="hk-bbook-shot">${HANDLES}<img src="${esc(img)}" width="1600" height="940" alt="" loading="lazy"></span><span class="hk-bbook-copy"><small>Brand book</small><strong>${esc(name)}</strong><span>${inline(inner.join(" ").trim())}</span><b>Open the brand book <i aria-hidden="true">→</i></b></span></a>`;
 }
 
 // :::anim /media/journal/x.html 16:9 [interactive]   A coded animation (its own small HTML
@@ -474,6 +483,7 @@ const NAV_ICONS = {
   grid: '<rect x="2" y="2" width="9" height="9" rx="2"/><rect x="13" y="2" width="9" height="9" rx="2"/><rect x="2" y="13" width="9" height="9" rx="2"/><rect x="13" y="13" width="9" height="9" rx="4.5"/>',
   cross: '<path fill-rule="evenodd" d="M5 2h14a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3Zm3.2 4.1L6.1 8.2 9.9 12l-3.8 3.8 2.1 2.1 3.8-3.8 3.8 3.8 2.1-2.1-3.8-3.8 3.8-3.8-2.1-2.1-3.8 3.8Z"/>',
   lock: '<path fill-rule="evenodd" d="M12 1.5A5.5 5.5 0 0 1 17.5 7v3H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2h1.5V7A5.5 5.5 0 0 1 12 1.5Zm0 3A2.5 2.5 0 0 0 9.5 7v3h5V7A2.5 2.5 0 0 0 12 4.5Z"/>',
+  book: '<path fill-rule="evenodd" d="M6 1.5h14.5v21H6A2.5 2.5 0 0 1 3.5 20V4A2.5 2.5 0 0 1 6 1.5Zm.5 16a1.2 1.2 0 0 0 0 2.5H18v-2.5ZM8 5.5V9h8.5V5.5Z"/>',
   building: '<path fill-rule="evenodd" d="M3 22V8l6-4v4l6-4v4l6-4v18Zm4-9v3h3v-3Zm7 0v3h3v-3Z"/>',
 };
 const NAV_RULES = [
@@ -481,7 +491,7 @@ const NAV_RULES = [
   [/carplay/, "CarPlay", "car"],
   [/app today/, "The app", "phone"], [/in short|overview/, "Summary", "flower"], [/listener|review/, "Reviews", "quote"],
   [/how i design|how it works/, "Process", "steps"], [/decision/, "Decisions", "sparkle"], [/who did|team/, "Team", "people"],
-  [/first build|evolution/, "Evolution", "layers"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
+  [/first build|evolution/, "Evolution", "layers"], [/^full brand book$/, "Brand book", "book"], [/brand/, "Brand", "swatch"], [/outcome|progress/, "Outcome", "check"],
   [/bridge/, "Bridge", "sparkle"], [/learn/, "Learned", "bulb"], [/problem/, "Problem", "alert"], [/research/, "Research", "search"],
   [/wireframe/, "Wireframes", "grid"], [/redesign/, "Redesign", "grid"], [/reject|options/, "Options", "cross"],
   [/private|privacy/, "Privacy", "lock"], [/^why/, "Why", "sparkle"], [/industry/, "Industry", "building"], [/identity/, "Identity", "swatch"],

@@ -24,10 +24,10 @@ import path from "node:path";
 const SITE = path.resolve(process.env.SITE_DIR || "site");
 const config = JSON.parse(await fs.readFile(process.env.REBRAND || "tools/rebrand.json", "utf8"));
 const check = process.argv.includes("--check");
-// The Briefly write-ups are standalone pages, not part of the Framer site: leave
+// The Briefly write-ups and the brand books (brand/look) are standalone pages, not part of the Framer site: leave
 // them exactly as written (a find/replace such as the Instagram link is not
 // idempotent and would be applied again on every run).
-const STANDALONE = ["under-the-hood.html", "the-briefly-look.html", "making-of-briefly.html"];
+const STANDALONE = ["under-the-hood.html", "the-briefly-look.html", "the-recursion-look.html", "the-onhand-look.html", "making-of-briefly.html"];
 
 async function* files(dir) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {

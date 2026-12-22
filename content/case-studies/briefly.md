@@ -256,7 +256,7 @@ note: cyan | Light mode has its own surfaces and ink, not inverted dark mode.
 
 ## Brand guidelines
 
-I wrote The Briefly Look, the brand book that covers voice, logo, colour, type, icons and imagery. Its first edition called Briefly a summary product. Edition 2.0 rewrote the language once the product became real audio: "brief" instead of "summary", "in the host's own voice" instead of "AI-generated". The full book, with the palette, type and logo rules, is at [The Briefly Look](/the-briefly-look).
+I wrote The Briefly Look, the brand book that covers voice, logo, colour, type, icons and imagery. Its first edition called Briefly a summary product. Edition 2.0 rewrote the language once the product became real audio: "brief" instead of "summary", "in the host's own voice" instead of "AI-generated".
 
 ## Outcome
 
@@ -267,4 +267,10 @@ I wrote The Briefly Look, the brand book that covers voice, logo, colour, type, 
 
 :::learned What I learned
 Pick the one thing your product will not do, and say it out loud early. Test where people actually use it, even if that means sitting in a car. And most good design work is removal.
+:::
+
+## Full brand book
+
+:::book /the-briefly-look | /media/looks/briefly.jpg | The Briefly Look
+Voice, logo, colour, type, icons and imagery, laid out on a board you can pan and zoom.
 :::
