@@ -67,10 +67,10 @@
     $$("[data-contact]").forEach(contact);
     $$("[data-book]").forEach(book);
     $$("[data-game]").forEach(game);
+    if (window.hkLook) $$("[data-look]").forEach(window.hkLook);
+    if (window.hkLeo) $$("[data-leo]").forEach(window.hkLeo);
     $$("[data-jump]").forEach(function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); $("#mind-games").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
-      // The button is only useful while the games are off screen.
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { a.classList.toggle("gone", es[0].isIntersecting); }, { threshold: 0.05 }).observe($("#mind-games"));
     });
   }
 

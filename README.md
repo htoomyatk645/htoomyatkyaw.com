@@ -76,7 +76,9 @@ The four cards on `/case-study` still open the standalone write-ups (the `LIVE` 
 
 **Top bar.** The Resume button and the LinkedIn icon in the top bar are added by the site script in `tools/build-rebrand.py` (`RESUME`, `LINKEDIN`). To change the resume, replace `site/Htoo_Myat_Kyaw_Resume.pdf`.
 
-**Contact and Playground.** `npm run content` also adds a section under the contact form (message starters, what happens next, a Boston clock) and six small experiments (colour naming, digit span, reaction time, flanker, 2-back, go/no-go) under the Playground photo board. Their wording is in `content/site.json` under `contact` and `playground`.
+**Contact and Playground.** `npm run content` also adds a section under the contact form (message starters, what happens next, a Boston clock) and six small experiments (colour naming, digit span, reaction time, flanker, 2-back, go/no-go) under the Playground photo wall. Their wording is in `content/site.json` under `contact` and `playground`.
+
+**Playground photo wall.** The wall is sharp only where the visitor looks. Photos, captions and wording are in `content/site.json` under `playground.gallery`; `face` is the point (0 to 1) each crop keeps in view. Every photo needs `ID.jpg`, `ID-mid.jpg` (small, blurred) and `ID-lo.jpg` (grey, blurrier) in `content/media/playground/`, and an area named `ID` in both grids in `public/hk-look.css`. The code is `public/hk-look.js`. The lily cursor (`lily-cursor*.png`) and the snow leopard over the game cards (`leopard*.webp`, eyes drawn in SVG) are styled at the end of `public/hk-look.css`.
 
 **Services.** The four services, the process steps and the FAQ are Framer text, edited in `tools/build-rebrand.py`. The "Free college admissions help" section and its survey come from `content/services/admissions.json`: edit the copy and the `questions` list there. Answers are emailed through `/api/contact` with the subject "College admissions help request". The "Start a project" form that sits after "How I work" comes from `content/services/clients.json`; it uses the same one-question-at-a-time survey, emails you the answers, and sends the person the `auto-clients` confirmation.
 
