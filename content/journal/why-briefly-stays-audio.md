@@ -28,12 +28,12 @@ Staying in audio means Briefly works in the places podcasts already live. It is 
 
 ## What it cost us
 
-Finding briefs is harder than summarizing. The system has to find a moment that makes sense on its own, context-free, brief it cleanly at the start and the end, and do that across thousands of shows. We built the pipeline so that all of the expensive work happens once, when an episode comes in. Nothing heavy runs while you scroll the feed, which is what keeps it fast.
+Finding briefs is harder than summarizing. The system has to find a moment that makes sense on its own, context-free, cut it cleanly at the start and the end, and do that across thousands of shows. We built the pipeline so that all of the expensive work happens once, when an episode comes in. Nothing heavy runs while you scroll the feed, which is what keeps it fast.
 
-I noticed that AI-voiced summaries are not only computationally expensive. As a listener, I get annoyed listening to a semi-robotic voice. It felt creepy, which is why the early pivot was a must.
+I also noticed that AI-voiced summaries are expensive to compute, and as a listener, I get annoyed hearing a semi-robotic voice. It felt creepy, which is why the early pivot was a must.
 
 ## What I'd tell another founder
 
 Pick the one thing your product will not do, and say it out loud early. For us it was "we will not change what people said." A line like that settles a lot of design debates before they start.
 
-Briefly is on the iOS App Store now. If you try it, I'd love to hear which clip made you open the full episode.
+Briefly is on iPhone and Android now. If you try it, I'd love to hear which clip made you open the full episode.

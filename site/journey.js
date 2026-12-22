@@ -13,10 +13,11 @@
       org: "Briefly Apps Inc.", role: "Co-Founder", date: "Mar 2026 - Present", current: true,
       badge: IMG + "aWwxH6dqmUu5jCNRFneN4Z8gLE0.svg",
       roles: [{ bullets: [
-        "Co-founded Briefly, a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. Think Instagram for podcasts.",
-        "Developing interactive features that improve engagement, increase access to information, and combat misinformation in the podcasting space.",
-        "Working with a talented team on a dynamic feed that adapts to each listener's preferences.",
-        "Grew our social presence organically to 2,700 followers and 1.5M+ views."
+        "Co-founded Briefly, a short-form, audio-only podcast app that turns full episodes into a personalized feed of AI-selected highlights. It's live on iPhone and Android.",
+        "Lead product and UI/UX design, from first research and user flows to the CarPlay experience.",
+        "Ran user research and think-aloud sessions with 50 beta testers.",
+        "Co-built the AI pipeline and recommendation engine.",
+        "Grew our social presence organically to 2,600+ followers and about 1.5M views."
       ] }]
     },
     {

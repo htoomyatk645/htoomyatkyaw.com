@@ -52,6 +52,11 @@
         "href": "#book"
       },
       {
+        "label": "Internship or research role",
+        "color": "pink",
+        "text": "Hi Htoo, I'm reaching out about [an internship / a research position] at [company or lab]. The role is "
+      },
+      {
         "label": "I have a project",
         "color": "cyan",
         "text": "Hi Htoo, I'm working on [what it is] for [who it's for]. It's currently [an idea / a prototype / live]. I'd like help with "

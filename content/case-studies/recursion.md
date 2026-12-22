@@ -3,7 +3,7 @@ title: Recursion
 tagline: A study app that turns lecture slides into flashcards and schedules the review, so what you learn in class is still there at the exam.
 year: 2026
 tags: Product design, Brand, Cognitive science
-role: Product and brand designer
+role: Product design, brand and build
 timeline: 2026, four days
 announceLabel: Launch note
 announce: I developed and shipped Recursion in four days.

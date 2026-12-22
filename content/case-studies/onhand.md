@@ -1,6 +1,6 @@
 ---
 title: OnHand
-tagline: My own venture in healthcare operations, in inception, and the hardware project I'm using to learn circuits, ESP32s and how agents reach the physical world. More info coming soon.
+tagline: My own early-stage venture in healthcare operations, and the hardware project I'm using to learn circuits, ESP32s and how agents reach the physical world. More info coming soon.
 year: 2026
 tags: Venture, Hardware, Healthcare, Brand
 role: Founder. Hardware prototyping, brand identity and design
@@ -30,7 +30,7 @@ Hospitals run on mobile equipment like infusion pumps, monitors, ventilators and
 
 ## The solution
 
-I'm working on two ways to help nurses find equipment that's ready to use. I'll share the details here soon.
+I'm working on two ways to help nurses and specialist technicians like myself find equipment that's ready to use. I'll share the details here soon.
 
 :::solutions
 Solution 01
