@@ -57,39 +57,6 @@ The parts on my desk, as cartoon 3D models. Drag to spin one, or pick another fr
 
 Mainly, I'm using OnHand to learn the bridge between agents, hardware and software. An AI agent can reason, but it can't touch anything. Hardware can sense and act, but it can't decide. What I care about is the seam between them: how an agent's decision becomes a signal on a pin, and how what a sensor or camera picks up comes back as data the agent and the app can use. Every part above is a small experiment on that seam.
 
-## The brand
-
-I designed OnHand's identity and style guide myself. The O of the wordmark is a geometric snow leopard, an animal that notices everything and barely makes a sound, which is how I want the product to feel on a hospital floor. The line under it is *Turning spatial intelligence into extraordinary care.*
-
-:::anim /media/onhand/intro.html 16:9
-The logo intro, coded from my Figma keyframes. The eyes open in the dark and look around, the face assembles piece by piece, then the camera pulls back as the letters rise.
-:::
-
-:::anim /media/onhand/intro-day.html 16:9
-The same intro on Ghost White, for light surfaces.
-:::
-
-:::canvas OnHand brand guidelines
-frame: Logo | /media/onhand/mark.jpg | 16:9
-text: The primary identity: the snow leopard is the O, followed by "nHand" in Exo 2.
-frame: App and web marks | /media/onhand/app.jpg | 16:9
-text: The emblem on its own, for app icons, favicons and equipment labels.
-note: green | Flat colour only. No stretching, rotating, glow or gradient on the mark.
-frame: Core palette | /media/onhand/colors.jpg | 16:9
-text: Phantom Black, Radar Green, Ghost White and Shadow Green, with amber kept for the leopard's eyes. Radar is a signal, so it's saved for emphasis.
-frame: Gradients | /media/onhand/gradients.jpg | 16:9
-text: Six gradients for depth and atmosphere behind editorial surfaces. The mark itself stays flat.
-frame: Type | /media/onhand/type.jpg | 16:9
-text: Exo 2 SemiBold for identity and headlines, IBM Plex Sans for reading and IBM Plex Mono for asset IDs and telemetry.
-frame: Spatial language | /media/onhand/spatial.jpg | 16:9
-text: A grid is the environment, a dot is a detection and a ring is range or uncertainty.
-note: yellow | Never draw precision the product can't support.
-frame: Website concept | /media/onhand/website.jpg | 16:9
-text: The headline I'm testing: stop replacing equipment you already own.
-frame: Social concept | /media/onhand/social.jpg | 16:9
-text: Campaigns lead with the problem and what it costs clinical teams, not with unproven numbers.
-:::
-
 More soon.
 
 ## Full brand book

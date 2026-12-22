@@ -91,34 +91,6 @@ pin: 50,52 | The real slide, so the card connects back to the lecture.
 /media/recursion/v2-progress.jpg | v2 Progress, including the memory map of what is strong and what is fading.
 :::
 
-## Brand guidelines
-
-I built the Recursion brand system in Figma: mark, type, colour, gradients, logo assets, voice and usage rules.
-
-:::anim /media/recursion/splash.html 16:9
-The "Cognitive Unfold" splash, coded from my Figma motion spec: the three bands unfold one after another, the R locks in, then the wordmark wipes in from the left. 1.3 seconds in total.
-:::
-
-:::canvas Recursion brand system
-frame: Identity | /media/recursion/brand-identity.jpg | 878:614
-text: "Learn it. Keep it." Intelligent recall for the way you study.
-frame: The Loop R | /media/recursion/brand-logo.jpg | 878:614
-text: The mark is an R built from stacked bands: repeated learning, connected knowledge, forward progress. Primary, Cobalt, Reverse and Outline versions.
-frame: Typography | /media/recursion/brand-type.jpg | 878:614
-text: Sora for distinctive brand geometry, Manrope for comfortable reading, and IBM Plex Mono for study data like due counts and streaks.
-frame: Colour | /media/recursion/brand-color.jpg | 878:614
-text: Cobalt Recall: vivid blue, deep ink and a crisp white foundation. Calm, not clinical.
-frame: Gradients | /media/recursion/brand-gradients.jpg | 878:614
-text: Four gradients for brand moments only. Green and amber are reserved for study feedback.
-note: yellow | Semantic colour means one thing: how well you remembered.
-frame: Voice | /media/recursion/brand-voice.jpg | 878:702
-text: Clear, reassuring, intelligent, never preachy. A personal study companion, not another productivity platform.
-:::
-
-:::image /media/recursion/motion.jpg
-Motion identity, Cognitive Unfold: the bands unfold with a 90 ms stagger, the wordmark follows with a masked reveal, and people who prefer reduced motion see the final lockup straight away.
-:::
-
 :::learned What I learned
 The science told me what to build: recall and spacing. The interface's job was to get out of the way of both, so most of my decisions were about removing steps between a student and their next card.
 :::
